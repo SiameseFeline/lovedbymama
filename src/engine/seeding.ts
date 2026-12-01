@@ -158,16 +158,30 @@ export function parseIngestLines(text: string): IngestLine[] {
   return entries;
 }
 
+function cleanSearchQuery(title: string): string {
+  return title
+    .replace(/\([^)]*\)/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
 function normalizeTokens(text: string): string[] {
-  return text
+  return cleanSearchQuery(text)
     .toLowerCase()
     .replace(/[^a-z0-9\s]/g, " ")
     .split(/\s+/)
-    .filter((t) => t.length >= 2 && !["the", "and", "for", "with", "pack", "set"].includes(t));
+    .filter(
+      (t) =>
+        t.length >= 2 &&
+        !["the", "and", "for", "with", "pack", "set", "gots", "usda", "fsc"].includes(t),
+    );
 }
 
 const ACCESSORY_PHRASES = [
   "compatible with",
+  "fits all",
+  "fits for",
+  "pump bag",
   "replacement",
   "travel case",
   "carrying case",
@@ -271,7 +285,7 @@ export function createSerpApiProvider(
       const url = new URL("https://serpapi.com/search.json");
       url.searchParams.set("engine", "amazon");
       url.searchParams.set("amazon_domain", "amazon.com");
-      url.searchParams.set("k", product.title);
+      url.searchParams.set("k", cleanSearchQuery(product.title));
       url.searchParams.set("api_key", apiKey);
 
       const res = await fetchImpl(url.toString());

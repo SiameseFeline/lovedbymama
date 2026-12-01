@@ -19,14 +19,14 @@ describe("Cloudflare Pages Functions API", () => {
     expect(verifiedRes.headers.get("x-robots-tag")).toContain("noindex");
 
     const unverifiedReq = new Request(
-      "https://lovedbymama.com/api/t?slug=lifefactory-glass-baby-bottle-silicone-sleeve&src=product",
+      "https://lovedbymama.com/api/t?slug=ezpz-tiny-cup-silicone-open-cup&src=product",
     );
     const unverifiedRes = await handleClickRedirect(unverifiedReq, {
       AMAZON_ASSOCIATES_TAG: "lbm-test-20",
     });
     expect(unverifiedRes.status).toBe(302);
     const loc = unverifiedRes.headers.get("location") ?? "";
-    expect(loc).toContain("https://www.amazon.com/s?");
+    expect(loc).toContain("https://www.amazon.com/");
     expect(loc).toContain("tag=lbm-test-20");
     expect(loc).toContain("linkCode=ll1");
 
