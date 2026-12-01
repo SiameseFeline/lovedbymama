@@ -22,8 +22,10 @@ import {
 } from "@engine/seo";
 import {
   buildSitemapEntries,
+  renderLlmsFullTxt,
   renderLlmsTxt,
   renderRobotsTxt,
+  renderRssXml,
   renderSitemapXml,
 } from "@engine/sitemap";
 import { BUDGET_TIERS, CATEGORY_SLUGS } from "@engine/schema";
@@ -178,6 +180,20 @@ describe("LovedByMama Backend Engine", () => {
       "https://lovedbymama.com",
     );
     expect(llms).toContain("# LovedByMama");
-    expect(llms).toContain("https://lovedbymama.com/under-30");
+    expect(llms).toContain("https://lovedbymama.com/llms-full.txt");
+
+    const llmsFull = renderLlmsFullTxt(
+      bundle.products,
+      bundle.guides,
+      bundle.taxonomy,
+      "https://lovedbymama.com",
+    );
+    expect(llmsFull).toContain("Complete Curated Knowledge Base");
+    expect(llmsFull).toContain("Honest Trade-offs:");
+    expect(llmsFull).toContain("https://lovedbymama.com/products/momcozy-wearable-breast-pump");
+
+    const rss = renderRssXml(bundle.guides, bundle.products, "https://lovedbymama.com");
+    expect(rss).toContain("<rss version=\"2.0\">");
+    expect(rss).toContain("https://lovedbymama.com/guides/best-natural-toys-by-age");
   });
 });

@@ -85,6 +85,10 @@ const jsonLd = [buildItemListJsonLd("Complete LovedByMama Vetted Catalog", allPr
 
     if (budgetSel && catSel && stageSel && grid && countEl) {
       const cards = Array.from(grid.querySelectorAll<HTMLElement>("[data-product-card]"));
+      const initialQuery = (new URLSearchParams(window.location.search).get("q") ?? "")
+        .trim()
+        .toLowerCase();
+
       const update = () => {
         const maxBudget = Number(budgetSel.value) || 0;
         const cat = catSel.value;
@@ -95,7 +99,10 @@ const jsonLd = [buildItemListJsonLd("Complete LovedByMama Vetted Catalog", allPr
           const cardBudget = Number(card.dataset.budget ?? 0);
           const cats = (card.dataset.categories ?? "").split(",");
           const stages = (card.dataset.stages ?? "").split(",");
+          const textMatch =
+            !initialQuery || (card.textContent ?? "").toLowerCase().includes(initialQuery);
           const ok =
+            textMatch &&
             (!maxBudget || cardBudget <= maxBudget) &&
             (!cat || cats.includes(cat)) &&
             (!stage || stages.includes(stage));
@@ -108,6 +115,7 @@ const jsonLd = [buildItemListJsonLd("Complete LovedByMama Vetted Catalog", allPr
       budgetSel.addEventListener("change", update);
       catSel.addEventListener("change", update);
       stageSel.addEventListener("change", update);
+      if (initialQuery) update();
     }
   </script>
 </BaseLayout>

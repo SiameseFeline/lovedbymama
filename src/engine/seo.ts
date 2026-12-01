@@ -1,5 +1,5 @@
 import { SITE_CONFIG, getSiteUrl } from "./config";
-import type { FaqItem, Product } from "./schema";
+import type { FaqItem, PillarGuide, Product } from "./schema";
 
 export interface BreadcrumbItem {
   name: string;
@@ -25,13 +25,23 @@ export function buildWebsiteOrganizationJsonLd(siteUrl?: string): Record<string,
         description: SITE_CONFIG.tagline,
         inLanguage: "en-US",
         publisher: { "@id": `${base}/#organization` },
+        potentialAction: {
+          "@type": "SearchAction",
+          target: {
+            "@type": "EntryPoint",
+            urlTemplate: `${base}/complete-list?q={search_term_string}`,
+          },
+          "query-input": "required name=search_term_string",
+        },
       },
       {
         "@type": "Organization",
         "@id": `${base}/#organization`,
         name: SITE_CONFIG.name,
         url: base,
+        logo: `${base}/og-default.png`,
         email: SITE_CONFIG.contactEmail,
+        publishingPrinciples: `${base}/about#how-we-choose`,
         description: SITE_CONFIG.affiliateDisclosureFull,
       },
     ],
@@ -70,6 +80,48 @@ export function buildProductJsonLd(
       suggestedMinAge: minYears,
       suggestedMaxAge: maxYears,
     },
+  };
+}
+
+export function buildArticleJsonLd(
+  guide: PillarGuide,
+  siteUrl?: string,
+): Record<string, unknown> {
+  const base = getSiteUrl(siteUrl);
+  const url = buildCanonicalUrl(`/guides/${guide.slug}`, siteUrl);
+  return {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: guide.title,
+    description: guide.metaDescription,
+    url,
+    mainEntityOfPage: { "@type": "WebPage", "@id": url },
+    image: `${base}/og-default.png`,
+    datePublished: guide.updatedAt,
+    dateModified: guide.updatedAt,
+    inLanguage: "en-US",
+    author: { "@id": `${base}/#organization` },
+    publisher: { "@id": `${base}/#organization` },
+  };
+}
+
+export function buildCollectionPageJsonLd(
+  name: string,
+  description: string,
+  path: string,
+  itemCount: number,
+  siteUrl?: string,
+): Record<string, unknown> {
+  const base = getSiteUrl(siteUrl);
+  return {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    name,
+    description,
+    url: buildCanonicalUrl(path, siteUrl),
+    inLanguage: "en-US",
+    isPartOf: { "@id": `${base}/#website` },
+    numberOfItems: itemCount,
   };
 }
 

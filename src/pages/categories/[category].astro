@@ -5,7 +5,11 @@ import DisclosureBanner from "@components/DisclosureBanner.astro";
 import { loadCatalogBundle } from "@engine/data-loader";
 import { filterProducts, getActiveProducts, sortProducts } from "@engine/catalog";
 import { getIndexableProgrammaticPages } from "@engine/programmatic";
-import { buildBreadcrumbJsonLd, buildItemListJsonLd } from "@engine/seo";
+import {
+  buildBreadcrumbJsonLd,
+  buildCollectionPageJsonLd,
+  buildItemListJsonLd,
+} from "@engine/seo";
 import type { CategoryMeta } from "@engine/schema";
 
 export function getStaticPaths() {
@@ -37,6 +41,12 @@ const breadcrumbs = [
 ];
 
 const jsonLd = [
+  buildCollectionPageJsonLd(
+    `Best Non-Toxic ${categoryMeta.name}`,
+    categoryMeta.description,
+    `/categories/${categoryMeta.slug}`,
+    categoryProducts.length,
+  ),
   buildBreadcrumbJsonLd(breadcrumbs),
   buildItemListJsonLd(categoryMeta.name, categoryProducts),
 ];

@@ -5,6 +5,7 @@ import DisclosureBanner from "@components/DisclosureBanner.astro";
 import { loadCatalogBundle } from "@engine/data-loader";
 import { filterProducts, getActiveProducts, sortProducts } from "@engine/catalog";
 import {
+  buildArticleJsonLd,
   buildBreadcrumbJsonLd,
   buildFaqJsonLd,
   buildItemListJsonLd,
@@ -38,6 +39,7 @@ const breadcrumbs = [
 ];
 
 const jsonLd = [
+  buildArticleJsonLd(guide),
   buildBreadcrumbJsonLd(breadcrumbs),
   buildFaqJsonLd(guide.faqs),
   buildItemListJsonLd(guide.title, guideProducts),

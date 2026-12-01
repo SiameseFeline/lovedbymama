@@ -10,7 +10,11 @@ import {
   sortProducts,
 } from "@engine/catalog";
 import { getIndexableProgrammaticPages } from "@engine/programmatic";
-import { buildBreadcrumbJsonLd, buildItemListJsonLd } from "@engine/seo";
+import {
+  buildBreadcrumbJsonLd,
+  buildCollectionPageJsonLd,
+  buildItemListJsonLd,
+} from "@engine/seo";
 import type { BudgetTierMeta } from "@engine/schema";
 
 export function getStaticPaths() {
@@ -43,6 +47,12 @@ const breadcrumbs = [
 ];
 
 const jsonLd = [
+  buildCollectionPageJsonLd(
+    `Non-Toxic Baby & Kids Picks ${tierMeta.label}`,
+    tierMeta.description,
+    `/${tierMeta.slug}`,
+    tierProducts.length,
+  ),
   buildBreadcrumbJsonLd(breadcrumbs),
   buildItemListJsonLd(`Non-Toxic Kids & Baby Picks ${tierMeta.label}`, tierProducts),
 ];
