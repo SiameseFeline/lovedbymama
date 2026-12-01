@@ -5,16 +5,30 @@ import { handleSearchRequest } from "../../functions/api/search";
 import { handleHealthRequest } from "../../functions/api/health";
 
 describe("Cloudflare Pages Functions API", () => {
-  it("redirects valid catalog slugs via /api/t and blocks unknown slugs (no open redirect)", async () => {
-    const req = new Request(
+  it("redirects verified slugs to /dp/{ASIN}, unverified slugs to tagged search, and blocks unknown slugs", async () => {
+    const verifiedReq = new Request(
+      "https://lovedbymama.com/api/t?slug=sophie-la-girafe-natural-rubber-teether&src=product",
+    );
+    const verifiedRes = await handleClickRedirect(verifiedReq, {
+      AMAZON_ASSOCIATES_TAG: "lbm-test-20",
+    });
+    expect(verifiedRes.status).toBe(302);
+    expect(verifiedRes.headers.get("location")).toBe(
+      "https://www.amazon.com/dp/B000IDSLOG?tag=lbm-test-20&linkCode=ll1",
+    );
+    expect(verifiedRes.headers.get("x-robots-tag")).toContain("noindex");
+
+    const unverifiedReq = new Request(
       "https://lovedbymama.com/api/t?slug=philips-avent-natural-glass-bottles&src=product",
     );
-    const res = await handleClickRedirect(req, { AMAZON_ASSOCIATES_TAG: "lbm-test-20" });
-    expect(res.status).toBe(302);
-    expect(res.headers.get("location")).toBe(
-      "https://www.amazon.com/dp/B098Y7K9G2?tag=lbm-test-20&linkCode=ll1",
-    );
-    expect(res.headers.get("x-robots-tag")).toContain("noindex");
+    const unverifiedRes = await handleClickRedirect(unverifiedReq, {
+      AMAZON_ASSOCIATES_TAG: "lbm-test-20",
+    });
+    expect(unverifiedRes.status).toBe(302);
+    const loc = unverifiedRes.headers.get("location") ?? "";
+    expect(loc).toContain("https://www.amazon.com/s?");
+    expect(loc).toContain("tag=lbm-test-20");
+    expect(loc).toContain("linkCode=ll1");
 
     const badReq = new Request("https://lovedbymama.com/api/t?slug=https://evil.com");
     const badRes = await handleClickRedirect(badReq, {});

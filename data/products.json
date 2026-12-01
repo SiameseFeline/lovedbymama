@@ -6,15 +6,29 @@
     "brand": "Philips Avent",
     "asin": "B098Y7K9G2",
     "asinVerified": false,
-    "categories": ["feeding-bottles", "gift-sets-bundles"],
+    "categories": [
+      "feeding-bottles",
+      "gift-sets-bundles"
+    ],
     "budgetTier": 30,
-    "ageStages": ["newborn", "infants"],
+    "ageStages": [
+      "newborn",
+      "infants"
+    ],
     "audienceMinAgeMonths": 0,
     "audienceMaxAgeMonths": 12,
     "audienceLabel": "0–12 months",
-    "crunchyAttributes": ["borosilicate-glass", "plastic-free"],
+    "crunchyAttributes": [
+      "borosilicate-glass",
+      "plastic-free"
+    ],
     "materialsSummary": "Pharmaceutical-grade borosilicate glass body with wide-neck silicone nipple.",
-    "tags": ["glass-bottles", "newborn-feeding", "registry", "bpa-free"],
+    "tags": [
+      "glass-bottles",
+      "newborn-feeding",
+      "registry",
+      "bpa-free"
+    ],
     "blurb": "Thermal-shock-resistant borosilicate glass keeps warm milk off plastic and washes clean without holding onto sour milk odors.",
     "whyMamasLoveIt": [
       "Handles fridge-to-warmer temperature swings without clouding",
@@ -39,15 +53,30 @@
     "brand": "Lifefactory",
     "asin": "B0047892M4",
     "asinVerified": false,
-    "categories": ["feeding-bottles"],
+    "categories": [
+      "feeding-bottles"
+    ],
     "budgetTier": 30,
-    "ageStages": ["newborn", "infants", "toddlers"],
+    "ageStages": [
+      "newborn",
+      "infants",
+      "toddlers"
+    ],
     "audienceMinAgeMonths": 0,
     "audienceMaxAgeMonths": 24,
     "audienceLabel": "0–24 months",
-    "crunchyAttributes": ["borosilicate-glass", "platinum-silicone", "plastic-free"],
+    "crunchyAttributes": [
+      "borosilicate-glass",
+      "platinum-silicone",
+      "plastic-free"
+    ],
     "materialsSummary": "Borosilicate glass wrapped in a medical-grade silicone protective sleeve.",
-    "tags": ["glass-bottles", "silicone-sleeve", "convertible", "daycare-friendly"],
+    "tags": [
+      "glass-bottles",
+      "silicone-sleeve",
+      "convertible",
+      "daycare-friendly"
+    ],
     "blurb": "A grippy silicone sleeve protects borosilicate glass from kitchen-floor drops and converts into a sippy or flat-cap bottle later.",
     "whyMamasLoveIt": [
       "Protective sleeve stays on right through the dishwasher",
@@ -72,15 +101,31 @@
     "brand": "Elk and Friends",
     "asin": "B0842Y7G9P",
     "asinVerified": false,
-    "categories": ["feeding-bottles", "sustainable-household"],
+    "categories": [
+      "feeding-bottles",
+      "sustainable-household"
+    ],
     "budgetTier": 30,
-    "ageStages": ["toddlers", "preschoolers", "big-kids"],
+    "ageStages": [
+      "toddlers",
+      "preschoolers",
+      "big-kids"
+    ],
     "audienceMinAgeMonths": 12,
     "audienceMaxAgeMonths": 96,
     "audienceLabel": "1–8 years",
-    "crunchyAttributes": ["stainless-steel", "platinum-silicone", "plastic-free"],
+    "crunchyAttributes": [
+      "stainless-steel",
+      "platinum-silicone",
+      "plastic-free"
+    ],
     "materialsSummary": "18/8 food-grade stainless steel cups with food-grade silicone sleeves and straws.",
-    "tags": ["toddler-cup", "smoothie-cup", "stainless-steel", "plastic-free"],
+    "tags": [
+      "toddler-cup",
+      "smoothie-cup",
+      "stainless-steel",
+      "plastic-free"
+    ],
     "blurb": "Wide silicone straws handle thick smoothies and water equally well, and the stainless steel body survives years of high-chair drops.",
     "whyMamasLoveIt": [
       "Silicone sleeve prevents sweaty hands and loud clanging on tables",
@@ -105,15 +150,28 @@
     "brand": "ezpz",
     "asin": "B07N5M734Q",
     "asinVerified": false,
-    "categories": ["feeding-bottles"],
+    "categories": [
+      "feeding-bottles"
+    ],
     "budgetTier": 15,
-    "ageStages": ["infants", "toddlers"],
+    "ageStages": [
+      "infants",
+      "toddlers"
+    ],
     "audienceMinAgeMonths": 4,
     "audienceMaxAgeMonths": 18,
     "audienceLabel": "4–18 months",
-    "crunchyAttributes": ["platinum-silicone", "plastic-free"],
+    "crunchyAttributes": [
+      "platinum-silicone",
+      "plastic-free"
+    ],
     "materialsSummary": "100% food-grade silicone, weighted base, free of BPA, BPS, PVC, and phthalates.",
-    "tags": ["open-cup", "baby-led-weaning", "first-solids", "under-15"],
+    "tags": [
+      "open-cup",
+      "baby-led-weaning",
+      "first-solids",
+      "under-15"
+    ],
     "blurb": "A weighted, palm-sized silicone open cup designed by a feeding specialist so 6-month-olds can learn real sipping without hard plastic.",
     "whyMamasLoveIt": [
       "Weighted base reduces tipping during early meals",
@@ -138,15 +196,31 @@
     "brand": "Pura",
     "asin": "B01N25G7F9",
     "asinVerified": false,
-    "categories": ["feeding-bottles"],
+    "categories": [
+      "feeding-bottles"
+    ],
     "budgetTier": 30,
-    "ageStages": ["infants", "toddlers", "preschoolers"],
+    "ageStages": [
+      "infants",
+      "toddlers",
+      "preschoolers"
+    ],
     "audienceMinAgeMonths": 6,
     "audienceMaxAgeMonths": 60,
     "audienceLabel": "6m–5 years",
-    "crunchyAttributes": ["stainless-steel", "platinum-silicone", "plastic-free", "made-safe"],
+    "crunchyAttributes": [
+      "stainless-steel",
+      "platinum-silicone",
+      "plastic-free",
+      "made-safe"
+    ],
     "materialsSummary": "100% plastic-free 304 stainless steel bottle with medical-grade silicone straw top.",
-    "tags": ["water-bottle", "made-safe", "plastic-free", "insulated"],
+    "tags": [
+      "water-bottle",
+      "made-safe",
+      "plastic-free",
+      "insulated"
+    ],
     "blurb": "One of the rare kids' water bottles with literally zero plastic parts — even the collar and straw are stainless steel and silicone.",
     "whyMamasLoveIt": [
       "MADE SAFE certified with zero plastic touching liquid or lid",
@@ -171,15 +245,29 @@
     "brand": "Avanchy",
     "asin": "B07H4Q3F5K",
     "asinVerified": false,
-    "categories": ["feeding-bottles"],
+    "categories": [
+      "feeding-bottles"
+    ],
     "budgetTier": 30,
-    "ageStages": ["infants", "toddlers"],
+    "ageStages": [
+      "infants",
+      "toddlers"
+    ],
     "audienceMinAgeMonths": 6,
     "audienceMaxAgeMonths": 36,
     "audienceLabel": "6m–3 years",
-    "crunchyAttributes": ["stainless-steel", "platinum-silicone", "plastic-free"],
+    "crunchyAttributes": [
+      "stainless-steel",
+      "platinum-silicone",
+      "plastic-free"
+    ],
     "materialsSummary": "Double-wall 18/8 stainless steel divided plate with removable silicone suction ring.",
-    "tags": ["suction-plate", "baby-led-weaning", "stainless-steel", "soap-taste-free"],
+    "tags": [
+      "suction-plate",
+      "baby-led-weaning",
+      "stainless-steel",
+      "soap-taste-free"
+    ],
     "blurb": "Solves the #1 complaint about silicone plates: zero soap taste, because food only touches smooth 18/8 stainless steel.",
     "whyMamasLoveIt": [
       "Never absorbs dishwasher soap flavor or tomato stains",
@@ -204,15 +292,29 @@
     "brand": "PlanetBox",
     "asin": "B01M24R6K8",
     "asinVerified": false,
-    "categories": ["feeding-bottles", "sustainable-household"],
+    "categories": [
+      "feeding-bottles",
+      "sustainable-household"
+    ],
     "budgetTier": 100,
-    "ageStages": ["preschoolers", "big-kids"],
+    "ageStages": [
+      "preschoolers",
+      "big-kids"
+    ],
     "audienceMinAgeMonths": 36,
     "audienceMaxAgeMonths": 120,
     "audienceLabel": "3–10 years",
-    "crunchyAttributes": ["stainless-steel", "plastic-free"],
+    "crunchyAttributes": [
+      "stainless-steel",
+      "plastic-free"
+    ],
     "materialsSummary": "304 food-grade stainless steel hinged bento tray with stainless dippers.",
-    "tags": ["lunchbox", "back-to-school", "bento", "plastic-free"],
+    "tags": [
+      "lunchbox",
+      "back-to-school",
+      "bento",
+      "plastic-free"
+    ],
     "blurb": "An heirloom stainless bento box that replaces thousands of zip bags and survives five-plus school years without warping or staining.",
     "whyMamasLoveIt": [
       "Single hinged tray makes packing balanced whole-food lunches fast",
@@ -237,15 +339,29 @@
     "brand": "Haakaa",
     "asin": "B07CWK4NLT",
     "asinVerified": false,
-    "categories": ["feeding-bottles", "eco-clothing-gear"],
+    "categories": [
+      "feeding-bottles",
+      "eco-clothing-gear"
+    ],
     "budgetTier": 15,
-    "ageStages": ["newborn", "infants"],
+    "ageStages": [
+      "newborn",
+      "infants"
+    ],
     "audienceMinAgeMonths": 0,
     "audienceMaxAgeMonths": 12,
     "audienceLabel": "0–12 months",
-    "crunchyAttributes": ["platinum-silicone", "plastic-free"],
+    "crunchyAttributes": [
+      "platinum-silicone",
+      "plastic-free"
+    ],
     "materialsSummary": "Single-piece 100% food-grade silicone with suction base and flower stopper.",
-    "tags": ["breastfeeding", "letdown-catcher", "newborn", "under-15"],
+    "tags": [
+      "breastfeeding",
+      "letdown-catcher",
+      "newborn",
+      "under-15"
+    ],
     "blurb": "Catches passive letdown on the opposite side while nursing — one solid piece of food-grade silicone with zero cords or tubing.",
     "whyMamasLoveIt": [
       "Builds a freezer stash effortlessly without a full electric pump session",
@@ -269,16 +385,30 @@
     "title": "Sophie la Girafe 100% Natural Rubber Baby Teether",
     "brand": "Vulli",
     "asin": "B000IDSLOG",
-    "asinVerified": false,
-    "categories": ["non-toxic-toys", "gift-sets-bundles"],
+    "asinVerified": true,
+    "categories": [
+      "non-toxic-toys",
+      "gift-sets-bundles"
+    ],
     "budgetTier": 30,
-    "ageStages": ["newborn", "infants"],
+    "ageStages": [
+      "newborn",
+      "infants"
+    ],
     "audienceMinAgeMonths": 0,
     "audienceMaxAgeMonths": 12,
     "audienceLabel": "0–12 months",
-    "crunchyAttributes": ["plastic-free", "water-based-finish"],
+    "crunchyAttributes": [
+      "plastic-free",
+      "water-based-finish"
+    ],
     "materialsSummary": "100% Hevea natural rubber sap finished with food-grade paint.",
-    "tags": ["teether", "natural-rubber", "baby-shower", "classic"],
+    "tags": [
+      "teether",
+      "natural-rubber",
+      "baby-shower",
+      "classic"
+    ],
     "blurb": "Soft natural Hevea rubber with long legs and ears that reach sore back gums, painted with food-grade pigments.",
     "whyMamasLoveIt": [
       "Lightweight enough for 4-month-olds to grip independently",
@@ -303,15 +433,30 @@
     "brand": "Grimm's",
     "asin": "B00383K4X6",
     "asinVerified": false,
-    "categories": ["non-toxic-toys"],
+    "categories": [
+      "non-toxic-toys"
+    ],
     "budgetTier": 30,
-    "ageStages": ["infants", "toddlers", "preschoolers"],
+    "ageStages": [
+      "infants",
+      "toddlers",
+      "preschoolers"
+    ],
     "audienceMinAgeMonths": 10,
     "audienceMaxAgeMonths": 60,
     "audienceLabel": "10m–5 years",
-    "crunchyAttributes": ["fsc-wood", "water-based-finish", "plastic-free"],
+    "crunchyAttributes": [
+      "fsc-wood",
+      "water-based-finish",
+      "plastic-free"
+    ],
     "materialsSummary": "European lime wood finished with non-toxic water-based color stain and plant oil.",
-    "tags": ["waldorf", "montessori", "wooden-toys", "open-ended"],
+    "tags": [
+      "waldorf",
+      "montessori",
+      "wooden-toys",
+      "open-ended"
+    ],
     "blurb": "Velvety, unvarnished lime wood arches that grip together for bridges, cradles, and towers — zero glossy plastic lacquer.",
     "whyMamasLoveIt": [
       "Matte wood grain actually holds stacks in place instead of slipping",
@@ -336,15 +481,29 @@
     "brand": "Honeysticks",
     "asin": "B01M0G9L7P",
     "asinVerified": false,
-    "categories": ["non-toxic-toys"],
+    "categories": [
+      "non-toxic-toys"
+    ],
     "budgetTier": 30,
-    "ageStages": ["toddlers", "preschoolers"],
+    "ageStages": [
+      "toddlers",
+      "preschoolers"
+    ],
     "audienceMinAgeMonths": 12,
     "audienceMaxAgeMonths": 60,
     "audienceLabel": "1–5 years",
-    "crunchyAttributes": ["clean-ingredients", "plastic-free", "fragrance-free"],
+    "crunchyAttributes": [
+      "clean-ingredients",
+      "plastic-free",
+      "fragrance-free"
+    ],
     "materialsSummary": "100% New Zealand beeswax colored with food-grade pigments; zero paraffin.",
-    "tags": ["art-supplies", "beeswax", "toddler-crafts", "non-toxic-crayons"],
+    "tags": [
+      "art-supplies",
+      "beeswax",
+      "toddler-crafts",
+      "non-toxic-crayons"
+    ],
     "blurb": "Chunky, snap-resistant crayons poured from real beeswax and food-grade pigments so mouthing toddlers skip petroleum paraffin.",
     "whyMamasLoveIt": [
       "Chubby shape fits toddler fist grips and resists snapping in half",
@@ -369,15 +528,29 @@
     "brand": "PlanToys",
     "asin": "B00009YOQK",
     "asinVerified": false,
-    "categories": ["non-toxic-toys"],
+    "categories": [
+      "non-toxic-toys"
+    ],
     "budgetTier": 15,
-    "ageStages": ["newborn", "infants"],
+    "ageStages": [
+      "newborn",
+      "infants"
+    ],
     "audienceMinAgeMonths": 3,
     "audienceMaxAgeMonths": 14,
     "audienceLabel": "3–14 months",
-    "crunchyAttributes": ["fsc-wood", "water-based-finish", "plastic-free"],
+    "crunchyAttributes": [
+      "fsc-wood",
+      "water-based-finish",
+      "plastic-free"
+    ],
     "materialsSummary": "Chemical-free rubberwood, formaldehyde-free glue, organic pigments, water-based dyes.",
-    "tags": ["rattle", "crawling-toy", "rubberwood", "under-15"],
+    "tags": [
+      "rattle",
+      "crawling-toy",
+      "rubberwood",
+      "under-15"
+    ],
     "blurb": "A gentle rolling wooden cage with a captive wooden ball inside that encourages tummy time and early crawling without harsh noise.",
     "whyMamasLoveIt": [
       "Sustainably made from reclaimed rubberwood trees with organic pigments",
@@ -402,15 +575,29 @@
     "brand": "HABA",
     "asin": "B0002HZ2D6",
     "asinVerified": false,
-    "categories": ["non-toxic-toys"],
+    "categories": [
+      "non-toxic-toys"
+    ],
     "budgetTier": 15,
-    "ageStages": ["newborn", "infants"],
+    "ageStages": [
+      "newborn",
+      "infants"
+    ],
     "audienceMinAgeMonths": 3,
     "audienceMaxAgeMonths": 12,
     "audienceLabel": "3–12 months",
-    "crunchyAttributes": ["fsc-wood", "water-based-finish", "plastic-free"],
+    "crunchyAttributes": [
+      "fsc-wood",
+      "water-based-finish",
+      "plastic-free"
+    ],
     "materialsSummary": "PEFC/FSC German beechwood with multi-layer water-based, saliva-resistant finish.",
-    "tags": ["clutching-toy", "beechwood", "made-in-germany", "under-15"],
+    "tags": [
+      "clutching-toy",
+      "beechwood",
+      "made-in-germany",
+      "under-15"
+    ],
     "blurb": "German-made beechwood beads on a sturdy elastic cord that clack gently and survive nonstop teething without chipping.",
     "whyMamasLoveIt": [
       "Water-based saliva-safe lacquer holds up to heavy mouthing",
@@ -434,16 +621,31 @@
     "title": "Melissa & Doug Standard Unit Solid-Wood Building Blocks (60-Piece)",
     "brand": "Melissa & Doug",
     "asin": "B00008W72D",
-    "asinVerified": false,
-    "categories": ["non-toxic-toys", "gift-sets-bundles"],
+    "asinVerified": true,
+    "categories": [
+      "non-toxic-toys",
+      "gift-sets-bundles"
+    ],
     "budgetTier": 50,
-    "ageStages": ["toddlers", "preschoolers", "big-kids"],
+    "ageStages": [
+      "toddlers",
+      "preschoolers",
+      "big-kids"
+    ],
     "audienceMinAgeMonths": 24,
     "audienceMaxAgeMonths": 96,
     "audienceLabel": "2–8 years",
-    "crunchyAttributes": ["fsc-wood", "plastic-free"],
+    "crunchyAttributes": [
+      "fsc-wood",
+      "plastic-free"
+    ],
     "materialsSummary": "Unfinished, finely sanded solid rubberwood blocks with wooden storage crate.",
-    "tags": ["unit-blocks", "heirloom", "unfinished-wood", "open-ended"],
+    "tags": [
+      "unit-blocks",
+      "heirloom",
+      "unfinished-wood",
+      "open-ended"
+    ],
     "blurb": "Sixty heavy, unfinished solid-wood unit blocks with zero paint or varnish — the single highest-mileage open-ended toy on a play shelf.",
     "whyMamasLoveIt": [
       "Zero paint, stain, or plastic coating — just sanded solid wood",
@@ -468,15 +670,28 @@
     "brand": "BRIO",
     "asin": "B00000IWE6",
     "asinVerified": false,
-    "categories": ["non-toxic-toys"],
+    "categories": [
+      "non-toxic-toys"
+    ],
     "budgetTier": 50,
-    "ageStages": ["toddlers", "preschoolers"],
+    "ageStages": [
+      "toddlers",
+      "preschoolers"
+    ],
     "audienceMinAgeMonths": 24,
     "audienceMaxAgeMonths": 72,
     "audienceLabel": "2–6 years",
-    "crunchyAttributes": ["fsc-wood", "water-based-finish"],
+    "crunchyAttributes": [
+      "fsc-wood",
+      "water-based-finish"
+    ],
     "materialsSummary": "FSC-certified European beechwood tracks and magnetic wooden train cars.",
-    "tags": ["wooden-train", "brio", "fsc-wood", "birthday-gift"],
+    "tags": [
+      "wooden-train",
+      "brio",
+      "fsc-wood",
+      "birthday-gift"
+    ],
     "blurb": "Smooth FSC beechwood tracks and magnetic cars that expand effortlessly for years without batteries or plastic track snaps.",
     "whyMamasLoveIt": [
       "Compatible with almost every standard wooden railway brand",
@@ -501,15 +716,30 @@
     "brand": "Kinderfeets",
     "asin": "B07Q6W4R8N",
     "asinVerified": false,
-    "categories": ["non-toxic-toys"],
+    "categories": [
+      "non-toxic-toys"
+    ],
     "budgetTier": 100,
-    "ageStages": ["toddlers", "preschoolers", "big-kids"],
+    "ageStages": [
+      "toddlers",
+      "preschoolers",
+      "big-kids"
+    ],
     "audienceMinAgeMonths": 18,
     "audienceMaxAgeMonths": 120,
     "audienceLabel": "1.5–10 years",
-    "crunchyAttributes": ["fsc-wood", "water-based-finish", "plastic-free"],
+    "crunchyAttributes": [
+      "fsc-wood",
+      "water-based-finish",
+      "plastic-free"
+    ],
     "materialsSummary": "FSC-certified European beechwood with water-based clear lacquer.",
-    "tags": ["balance-board", "gross-motor", "montessori", "indoor-play"],
+    "tags": [
+      "balance-board",
+      "gross-motor",
+      "montessori",
+      "indoor-play"
+    ],
     "blurb": "Seesaw, bridge, reading rocker, and slide in one curved beechwood arc — burns rainy-day energy without ugly plastic climbers.",
     "whyMamasLoveIt": [
       "Supports up to 400+ lbs so parents can use it too",
@@ -534,15 +764,29 @@
     "brand": "Kinderfeets",
     "asin": "B01M9C2J8R",
     "asinVerified": false,
-    "categories": ["non-toxic-toys", "eco-clothing-gear"],
+    "categories": [
+      "non-toxic-toys",
+      "eco-clothing-gear"
+    ],
     "budgetTier": 100,
-    "ageStages": ["toddlers", "preschoolers"],
+    "ageStages": [
+      "toddlers",
+      "preschoolers"
+    ],
     "audienceMinAgeMonths": 24,
     "audienceMaxAgeMonths": 60,
     "audienceLabel": "2–5 years",
-    "crunchyAttributes": ["fsc-wood", "water-based-finish"],
+    "crunchyAttributes": [
+      "fsc-wood",
+      "water-based-finish"
+    ],
     "materialsSummary": "FSC-certified birchwood frame with water-based finishes and biodegradable airless EVA tires.",
-    "tags": ["balance-bike", "outdoor-play", "wooden-bike", "birthday-hero"],
+    "tags": [
+      "balance-bike",
+      "outdoor-play",
+      "wooden-bike",
+      "birthday-hero"
+    ],
     "blurb": "A sustainable birchwood balance bike with built-in footpegs that teaches two-wheel balance without training wheels.",
     "whyMamasLoveIt": [
       "Adjustable cushioned seat grows from age 2 to 5",
@@ -567,15 +811,31 @@
     "brand": "Lily & River",
     "asin": "B08P5L9M2Q",
     "asinVerified": false,
-    "categories": ["non-toxic-toys", "gift-sets-bundles"],
+    "categories": [
+      "non-toxic-toys",
+      "gift-sets-bundles"
+    ],
     "budgetTier": 150,
-    "ageStages": ["infants", "toddlers", "preschoolers"],
+    "ageStages": [
+      "infants",
+      "toddlers",
+      "preschoolers"
+    ],
     "audienceMinAgeMonths": 9,
     "audienceMaxAgeMonths": 60,
     "audienceLabel": "9m–5 years",
-    "crunchyAttributes": ["fsc-wood", "water-based-finish", "plastic-free"],
+    "crunchyAttributes": [
+      "fsc-wood",
+      "water-based-finish",
+      "plastic-free"
+    ],
     "materialsSummary": "Natural birch plywood and hardwood rungs finished with low-VOC clear coat.",
-    "tags": ["pikler-triangle", "montessori", "indoor-climber", "heirloom"],
+    "tags": [
+      "pikler-triangle",
+      "montessori",
+      "indoor-climber",
+      "heirloom"
+    ],
     "blurb": "A foldable Montessori climbing triangle with reversible slide ramp that channels toddler climbing safely indoors.",
     "whyMamasLoveIt": [
       "Folds flat behind a couch or crib when not in use",
@@ -600,15 +860,28 @@
     "brand": "WE Games",
     "asin": "B00000IZL8",
     "asinVerified": false,
-    "categories": ["non-toxic-toys"],
+    "categories": [
+      "non-toxic-toys"
+    ],
     "budgetTier": 30,
-    "ageStages": ["big-kids", "preschoolers"],
+    "ageStages": [
+      "big-kids",
+      "preschoolers"
+    ],
     "audienceMinAgeMonths": 60,
     "audienceMaxAgeMonths": 144,
     "audienceLabel": "5–12 years",
-    "crunchyAttributes": ["fsc-wood", "plastic-free"],
+    "crunchyAttributes": [
+      "fsc-wood",
+      "plastic-free"
+    ],
     "materialsSummary": "Solid hardwood hinged board with polished natural stone gems.",
-    "tags": ["board-game", "screen-free", "wooden-game", "big-kids"],
+    "tags": [
+      "board-game",
+      "screen-free",
+      "wooden-game",
+      "big-kids"
+    ],
     "blurb": "A tactile, plastic-free counting and strategy game that big kids learn in two minutes and parents genuinely enjoy playing.",
     "whyMamasLoveIt": [
       "Real hardwood board and natural stone pieces — zero flimsy plastic",
@@ -633,15 +906,27 @@
     "brand": "MindWare",
     "asin": "B000N5T324",
     "asinVerified": false,
-    "categories": ["non-toxic-toys"],
+    "categories": [
+      "non-toxic-toys"
+    ],
     "budgetTier": 30,
-    "ageStages": ["big-kids"],
+    "ageStages": [
+      "big-kids"
+    ],
     "audienceMinAgeMonths": 72,
     "audienceMaxAgeMonths": 168,
     "audienceLabel": "6–14 years",
-    "crunchyAttributes": ["fsc-wood", "plastic-free"],
+    "crunchyAttributes": [
+      "fsc-wood",
+      "plastic-free"
+    ],
     "materialsSummary": "108 solid wooden tiles with cotton drawstring travel bag.",
-    "tags": ["family-game", "wooden-tiles", "big-kids", "screen-free"],
+    "tags": [
+      "family-game",
+      "wooden-tiles",
+      "big-kids",
+      "screen-free"
+    ],
     "blurb": "Chunky solid-wood tiles instead of plastic pieces in a color-and-shape pattern game that bridges 6-year-olds and grandparents.",
     "whyMamasLoveIt": [
       "Zero reading required, yet real tactical depth for adults",
@@ -666,15 +951,32 @@
     "brand": "ATTITUDE",
     "asin": "B078W2G9K5",
     "asinVerified": false,
-    "categories": ["clean-skincare-bath"],
+    "categories": [
+      "clean-skincare-bath"
+    ],
     "budgetTier": 15,
-    "ageStages": ["newborn", "infants", "toddlers", "preschoolers", "big-kids"],
+    "ageStages": [
+      "newborn",
+      "infants",
+      "toddlers",
+      "preschoolers",
+      "big-kids"
+    ],
     "audienceMinAgeMonths": 0,
     "audienceMaxAgeMonths": 120,
     "audienceLabel": "0–10 years",
-    "crunchyAttributes": ["ewg-verified", "fragrance-free", "clean-ingredients"],
+    "crunchyAttributes": [
+      "ewg-verified",
+      "fragrance-free",
+      "clean-ingredients"
+    ],
     "materialsSummary": "EWG Verified plant- and mineral-based formula with blueberry leaf extract; zero synthetic fragrance.",
-    "tags": ["baby-wash", "ewg-verified", "eczema-friendly", "under-15"],
+    "tags": [
+      "baby-wash",
+      "ewg-verified",
+      "eczema-friendly",
+      "under-15"
+    ],
     "blurb": "An EWG Verified, genuinely unscented wash that rinses clean without sulfates, synthetic perfume, or eye-stinging foamers.",
     "whyMamasLoveIt": [
       "Carries the EWG Verified seal with transparent full-ingredient disclosure",
@@ -699,15 +1001,30 @@
     "brand": "Badger",
     "asin": "B084D7K3M9",
     "asinVerified": false,
-    "categories": ["clean-skincare-bath"],
+    "categories": [
+      "clean-skincare-bath"
+    ],
     "budgetTier": 15,
-    "ageStages": ["infants", "toddlers", "preschoolers", "big-kids"],
+    "ageStages": [
+      "infants",
+      "toddlers",
+      "preschoolers",
+      "big-kids"
+    ],
     "audienceMinAgeMonths": 6,
     "audienceMaxAgeMonths": 120,
     "audienceLabel": "6m–10 years",
-    "crunchyAttributes": ["usda-organic", "clean-ingredients"],
+    "crunchyAttributes": [
+      "usda-organic",
+      "clean-ingredients"
+    ],
     "materialsSummary": "Only 7 ingredients: non-nano uncoated zinc oxide, organic sunflower oil, beeswax, chamomile, calendula, vitamin E.",
-    "tags": ["mineral-sunscreen", "non-nano-zinc", "reef-safe", "under-15"],
+    "tags": [
+      "mineral-sunscreen",
+      "non-nano-zinc",
+      "reef-safe",
+      "under-15"
+    ],
     "blurb": "Seven recognizable ingredients anchored by non-nano zinc oxide and organic sunflower oil — zero oxybenzone, avobenzone, or synthetic fragrance.",
     "whyMamasLoveIt": [
       "One of the shortest, cleanest sunscreen ingredient labels on Amazon",
@@ -732,15 +1049,30 @@
     "brand": "Earth Mama",
     "asin": "B000JVCBBG",
     "asinVerified": false,
-    "categories": ["clean-skincare-bath"],
+    "categories": [
+      "clean-skincare-bath"
+    ],
     "budgetTier": 15,
-    "ageStages": ["newborn", "infants", "toddlers"],
+    "ageStages": [
+      "newborn",
+      "infants",
+      "toddlers"
+    ],
     "audienceMinAgeMonths": 0,
     "audienceMaxAgeMonths": 36,
     "audienceLabel": "0–3 years",
-    "crunchyAttributes": ["usda-organic", "clean-ingredients", "fragrance-free"],
+    "crunchyAttributes": [
+      "usda-organic",
+      "clean-ingredients",
+      "fragrance-free"
+    ],
     "materialsSummary": "USDA Organic olive oil, shea butter, beeswax, calendula, chickweed, and St. John's wort; petroleum-free.",
-    "tags": ["diaper-balm", "cloth-diaper-safe", "calendula", "under-15"],
+    "tags": [
+      "diaper-balm",
+      "cloth-diaper-safe",
+      "calendula",
+      "under-15"
+    ],
     "blurb": "A petroleum-free, zinc-free herbal salve that works with cloth diapers and doubles as a soothing dry-cheek or cuticle balm.",
     "whyMamasLoveIt": [
       "100% cloth-diaper safe without repelling moisture",
@@ -765,15 +1097,31 @@
     "brand": "Babo Botanicals",
     "asin": "B01M0G7X4L",
     "asinVerified": false,
-    "categories": ["clean-skincare-bath"],
+    "categories": [
+      "clean-skincare-bath"
+    ],
     "budgetTier": 15,
-    "ageStages": ["infants", "toddlers", "preschoolers", "big-kids"],
+    "ageStages": [
+      "infants",
+      "toddlers",
+      "preschoolers",
+      "big-kids"
+    ],
     "audienceMinAgeMonths": 6,
     "audienceMaxAgeMonths": 120,
     "audienceLabel": "6m–10 years",
-    "crunchyAttributes": ["ewg-verified", "fragrance-free", "clean-ingredients"],
+    "crunchyAttributes": [
+      "ewg-verified",
+      "fragrance-free",
+      "clean-ingredients"
+    ],
     "materialsSummary": "EWG Verified non-nano zinc oxide with organic shea butter, jojoba, and avocado oil.",
-    "tags": ["sunscreen-stick", "ewg-verified", "diaper-bag", "under-15"],
+    "tags": [
+      "sunscreen-stick",
+      "ewg-verified",
+      "diaper-bag",
+      "under-15"
+    ],
     "blurb": "A mess-free fragrance-free mineral stick that glides over squirmy toddler faces without stinging eyes or leaking in the diaper bag.",
     "whyMamasLoveIt": [
       "EWG Verified and completely fragrance-free",
@@ -798,15 +1146,29 @@
     "brand": "HEVEA",
     "asin": "B005110V3M",
     "asinVerified": false,
-    "categories": ["clean-skincare-bath", "non-toxic-toys"],
+    "categories": [
+      "clean-skincare-bath",
+      "non-toxic-toys"
+    ],
     "budgetTier": 15,
-    "ageStages": ["infants", "toddlers"],
+    "ageStages": [
+      "infants",
+      "toddlers"
+    ],
     "audienceMinAgeMonths": 4,
     "audienceMaxAgeMonths": 36,
     "audienceLabel": "4m–3 years",
-    "crunchyAttributes": ["plastic-free", "clean-ingredients"],
+    "crunchyAttributes": [
+      "plastic-free",
+      "clean-ingredients"
+    ],
     "materialsSummary": "100% upcycled natural Hevea tree rubber with natural plant-based pigments; completely sealed base.",
-    "tags": ["bath-toy", "mold-free", "natural-rubber", "under-15"],
+    "tags": [
+      "bath-toy",
+      "mold-free",
+      "natural-rubber",
+      "under-15"
+    ],
     "blurb": "Zero-hole natural rubber duck that floats cleanly without ever trapping black bathwater mold inside.",
     "whyMamasLoveIt": [
       "Completely sealed bottom eliminates hidden bath-toy mold",
@@ -831,15 +1193,32 @@
     "brand": "Pipette",
     "asin": "B085M9N4P1",
     "asinVerified": false,
-    "categories": ["clean-skincare-bath"],
+    "categories": [
+      "clean-skincare-bath"
+    ],
     "budgetTier": 30,
-    "ageStages": ["newborn", "infants", "toddlers", "preschoolers", "big-kids"],
+    "ageStages": [
+      "newborn",
+      "infants",
+      "toddlers",
+      "preschoolers",
+      "big-kids"
+    ],
     "audienceMinAgeMonths": 0,
     "audienceMaxAgeMonths": 120,
     "audienceLabel": "0–10 years",
-    "crunchyAttributes": ["ewg-verified", "fragrance-free", "clean-ingredients"],
+    "crunchyAttributes": [
+      "ewg-verified",
+      "fragrance-free",
+      "clean-ingredients"
+    ],
     "materialsSummary": "Sugarcane-derived squalane, ceramides, and sterols; EWG Verified and NEA accepted.",
-    "tags": ["baby-lotion", "ewg-verified", "fragrance-free", "sensitive-skin"],
+    "tags": [
+      "baby-lotion",
+      "ewg-verified",
+      "fragrance-free",
+      "sensitive-skin"
+    ],
     "blurb": "Lightweight, fast-absorbing sugarcane squalane lotion that calms dry winter skin without greasy residue or synthetic fragrance.",
     "whyMamasLoveIt": [
       "EWG Verified and accepted by the National Eczema Association",
@@ -864,15 +1243,31 @@
     "brand": "Dr. Bronner's",
     "asin": "B000HK1OOY",
     "asinVerified": false,
-    "categories": ["clean-skincare-bath", "sustainable-household"],
+    "categories": [
+      "clean-skincare-bath",
+      "sustainable-household"
+    ],
     "budgetTier": 30,
-    "ageStages": ["toddlers", "preschoolers", "big-kids"],
+    "ageStages": [
+      "toddlers",
+      "preschoolers",
+      "big-kids"
+    ],
     "audienceMinAgeMonths": 12,
     "audienceMaxAgeMonths": 144,
     "audienceLabel": "1–12 years",
-    "crunchyAttributes": ["usda-organic", "fragrance-free", "clean-ingredients"],
+    "crunchyAttributes": [
+      "usda-organic",
+      "fragrance-free",
+      "clean-ingredients"
+    ],
     "materialsSummary": "Organic coconut, olive, jojoba, and hemp oils; double olive oil for gentler skin feel.",
-    "tags": ["castile-soap", "multi-purpose", "usda-organic", "fragrance-free"],
+    "tags": [
+      "castile-soap",
+      "multi-purpose",
+      "usda-organic",
+      "fragrance-free"
+    ],
     "blurb": "Concentrated organic castile soap with zero essential oils — dilutes into foamy hand soap, toy wash, and gentle big-kid body wash.",
     "whyMamasLoveIt": [
       "One 32 oz bottle makes dozens of foaming hand-soap refills",
@@ -897,15 +1292,30 @@
     "brand": "Burt's Bees Baby",
     "asin": "B014807N4W",
     "asinVerified": false,
-    "categories": ["clean-skincare-bath", "gift-sets-bundles"],
+    "categories": [
+      "clean-skincare-bath",
+      "gift-sets-bundles"
+    ],
     "budgetTier": 30,
-    "ageStages": ["newborn", "infants", "toddlers"],
+    "ageStages": [
+      "newborn",
+      "infants",
+      "toddlers"
+    ],
     "audienceMinAgeMonths": 0,
     "audienceMaxAgeMonths": 24,
     "audienceLabel": "0–24 months",
-    "crunchyAttributes": ["gots-organic", "plastic-free"],
+    "crunchyAttributes": [
+      "gots-organic",
+      "plastic-free"
+    ],
     "materialsSummary": "100% GOTS-certified organic knit terry cotton — zero polyester microfiber.",
-    "tags": ["hooded-towel", "organic-cotton", "bath-time", "baby-shower"],
+    "tags": [
+      "hooded-towel",
+      "organic-cotton",
+      "bath-time",
+      "baby-shower"
+    ],
     "blurb": "Soft GOTS organic cotton terry that actually absorbs bathwater instead of pushing droplets around like synthetic microfiber towels.",
     "whyMamasLoveIt": [
       "True 100% organic cotton with no polyester backing",
@@ -930,15 +1340,29 @@
     "brand": "Burt's Bees Baby",
     "asin": "B07N1X9H8W",
     "asinVerified": false,
-    "categories": ["natural-sleep-nursery"],
+    "categories": [
+      "natural-sleep-nursery"
+    ],
     "budgetTier": 30,
-    "ageStages": ["newborn", "infants", "toddlers"],
+    "ageStages": [
+      "newborn",
+      "infants",
+      "toddlers"
+    ],
     "audienceMinAgeMonths": 0,
     "audienceMaxAgeMonths": 36,
     "audienceLabel": "0–3 years",
-    "crunchyAttributes": ["gots-organic", "plastic-free"],
+    "crunchyAttributes": [
+      "gots-organic",
+      "plastic-free"
+    ],
     "materialsSummary": "100% GOTS-certified organic ring-spun jersey cotton with full elastic wrap.",
-    "tags": ["crib-sheets", "gots-organic", "nursery", "registry"],
+    "tags": [
+      "crib-sheets",
+      "gots-organic",
+      "nursery",
+      "registry"
+    ],
     "blurb": "T-shirt-soft GOTS organic jersey crib sheets with snug corner elastic that stay put all night without polyester blends.",
     "whyMamasLoveIt": [
       "Genuine GOTS certification at an accessible under-$30 two-pack price",
@@ -963,15 +1387,31 @@
     "brand": "Woolino",
     "asin": "B01M25K8W3",
     "asinVerified": false,
-    "categories": ["natural-sleep-nursery", "gift-sets-bundles"],
+    "categories": [
+      "natural-sleep-nursery",
+      "gift-sets-bundles"
+    ],
     "budgetTier": 100,
-    "ageStages": ["newborn", "infants", "toddlers"],
+    "ageStages": [
+      "newborn",
+      "infants",
+      "toddlers"
+    ],
     "audienceMinAgeMonths": 2,
     "audienceMaxAgeMonths": 24,
     "audienceLabel": "2–24 months",
-    "crunchyAttributes": ["gots-organic", "oeko-tex", "plastic-free"],
+    "crunchyAttributes": [
+      "gots-organic",
+      "oeko-tex",
+      "plastic-free"
+    ],
     "materialsSummary": "Australian merino wool lining with GOTS-certified organic cotton outer; OEKO-TEX certified.",
-    "tags": ["sleep-sack", "merino-wool", "4-season", "nursery-hero"],
+    "tags": [
+      "sleep-sack",
+      "merino-wool",
+      "4-season",
+      "nursery-hero"
+    ],
     "blurb": "One universal merino wool and organic cotton sleep sack replaces three sizes and four TOG ratings from 2 months to 2 years.",
     "whyMamasLoveIt": [
       "Merino naturally regulates temperature across summer AC and winter nights",
@@ -996,15 +1436,30 @@
     "brand": "Naturepedic",
     "asin": "B0018Z8F5Y",
     "asinVerified": false,
-    "categories": ["natural-sleep-nursery"],
+    "categories": [
+      "natural-sleep-nursery"
+    ],
     "budgetTier": 50,
-    "ageStages": ["newborn", "infants", "toddlers"],
+    "ageStages": [
+      "newborn",
+      "infants",
+      "toddlers"
+    ],
     "audienceMinAgeMonths": 0,
     "audienceMaxAgeMonths": 36,
     "audienceLabel": "0–3 years",
-    "crunchyAttributes": ["gots-organic", "made-safe", "greenguard-gold"],
+    "crunchyAttributes": [
+      "gots-organic",
+      "made-safe",
+      "greenguard-gold"
+    ],
     "materialsSummary": "Two layers of organic cotton jersey bonded to a thin food-grade polyethylene waterproof barrier; zero PVC/vinyl.",
-    "tags": ["mattress-protector", "vinyl-free", "gots-organic", "nursery"],
+    "tags": [
+      "mattress-protector",
+      "vinyl-free",
+      "gots-organic",
+      "nursery"
+    ],
     "blurb": "Waterproofs the crib without loud crinkly vinyl, phthalates, or polyurethane foam — quiet under organic sheets.",
     "whyMamasLoveIt": [
       "Zero PVC, vinyl, or phthalates directly beneath your baby's sheet",
@@ -1029,15 +1484,32 @@
     "brand": "Levoit",
     "asin": "B07VVK39F7",
     "asinVerified": false,
-    "categories": ["natural-sleep-nursery", "sustainable-household"],
+    "categories": [
+      "natural-sleep-nursery",
+      "sustainable-household"
+    ],
     "budgetTier": 100,
-    "ageStages": ["newborn", "infants", "toddlers", "preschoolers", "big-kids"],
+    "ageStages": [
+      "newborn",
+      "infants",
+      "toddlers",
+      "preschoolers",
+      "big-kids"
+    ],
     "audienceMinAgeMonths": 0,
     "audienceMaxAgeMonths": 120,
     "audienceLabel": "All ages",
-    "crunchyAttributes": ["fragrance-free", "clean-ingredients"],
+    "crunchyAttributes": [
+      "fragrance-free",
+      "clean-ingredients"
+    ],
     "materialsSummary": "Sealed 3-stage True HEPA + activated carbon filter; 100% ozone-free (no UV-C or ionizer).",
-    "tags": ["air-purifier", "hepa", "nursery-air", "ozone-free"],
+    "tags": [
+      "air-purifier",
+      "hepa",
+      "nursery-air",
+      "ozone-free"
+    ],
     "blurb": "Quiet, ozone-free True HEPA filtration that pulls dust, pollen, and nursery odors while doubling as soft white noise.",
     "whyMamasLoveIt": [
       "Zero ionizer and zero ozone — purely mechanical HEPA + carbon",
@@ -1062,15 +1534,30 @@
     "brand": "Yogasleep",
     "asin": "B00HD0ELFK",
     "asinVerified": false,
-    "categories": ["natural-sleep-nursery"],
+    "categories": [
+      "natural-sleep-nursery"
+    ],
     "budgetTier": 50,
-    "ageStages": ["newborn", "infants", "toddlers", "preschoolers"],
+    "ageStages": [
+      "newborn",
+      "infants",
+      "toddlers",
+      "preschoolers"
+    ],
     "audienceMinAgeMonths": 0,
     "audienceMaxAgeMonths": 60,
     "audienceLabel": "0–5 years",
-    "crunchyAttributes": ["fragrance-free", "clean-ingredients"],
+    "crunchyAttributes": [
+      "fragrance-free",
+      "clean-ingredients"
+    ],
     "materialsSummary": "Mechanical dual-speed fan inside an acoustic housing; zero Bluetooth, Wi-Fi, or digital loop.",
-    "tags": ["white-noise", "low-emf", "nursery-sleep", "non-digital"],
+    "tags": [
+      "white-noise",
+      "low-emf",
+      "nursery-sleep",
+      "non-digital"
+    ],
     "blurb": "Real rushing-air sound from an internal fan — no Wi-Fi app, no Bluetooth radio, and no jarring digital loop seam.",
     "whyMamasLoveIt": [
       "True analog sound with zero Wi-Fi or Bluetooth in the crib room",
@@ -1095,15 +1582,30 @@
     "brand": "Burt's Bees Baby",
     "asin": "B07H3F8K9L",
     "asinVerified": false,
-    "categories": ["natural-sleep-nursery", "eco-clothing-gear"],
+    "categories": [
+      "natural-sleep-nursery",
+      "eco-clothing-gear"
+    ],
     "budgetTier": 30,
-    "ageStages": ["newborn", "infants", "toddlers"],
+    "ageStages": [
+      "newborn",
+      "infants",
+      "toddlers"
+    ],
     "audienceMinAgeMonths": 0,
     "audienceMaxAgeMonths": 18,
     "audienceLabel": "0–18 months",
-    "crunchyAttributes": ["gots-organic", "plastic-free"],
+    "crunchyAttributes": [
+      "gots-organic",
+      "plastic-free"
+    ],
     "materialsSummary": "100% GOTS-certified organic breathable cotton with covered interior zipper.",
-    "tags": ["sleep-sack", "summer-sleep", "gots-organic", "under-30"],
+    "tags": [
+      "sleep-sack",
+      "summer-sleep",
+      "gots-organic",
+      "under-30"
+    ],
     "blurb": "A breezy 0.5 TOG organic cotton sleep sack for warm bedrooms — affordable enough to keep two in rotation.",
     "whyMamasLoveIt": [
       "100% GOTS organic cotton without synthetic polyfill",
@@ -1128,15 +1630,30 @@
     "brand": "Lullaby Earth",
     "asin": "B01K9M3P7V",
     "asinVerified": false,
-    "categories": ["natural-sleep-nursery"],
+    "categories": [
+      "natural-sleep-nursery"
+    ],
     "budgetTier": 150,
-    "ageStages": ["newborn", "infants", "toddlers"],
+    "ageStages": [
+      "newborn",
+      "infants",
+      "toddlers"
+    ],
     "audienceMinAgeMonths": 0,
     "audienceMaxAgeMonths": 36,
     "audienceLabel": "0–3 years",
-    "crunchyAttributes": ["gots-organic", "greenguard-gold", "made-safe"],
+    "crunchyAttributes": [
+      "gots-organic",
+      "greenguard-gold",
+      "made-safe"
+    ],
     "materialsSummary": "Food-grade recyclable core with waterproof organic surface; zero polyurethane foam, vinyl, or chemical flame retardants.",
-    "tags": ["crib-mattress", "greenguard-gold", "made-safe", "nursery-anchor"],
+    "tags": [
+      "crib-mattress",
+      "greenguard-gold",
+      "made-safe",
+      "nursery-anchor"
+    ],
     "blurb": "Lightweight, waterproof, and MADE SAFE certified — skips polyurethane foam and chemical flame retardants at a gentler price than luxury mattresses.",
     "whyMamasLoveIt": [
       "Weighs under 8 lbs so 2 a.m. sheet changes take seconds",
@@ -1161,15 +1678,28 @@
     "brand": "HonestBaby",
     "asin": "B089M7K4L2",
     "asinVerified": false,
-    "categories": ["eco-clothing-gear"],
+    "categories": [
+      "eco-clothing-gear"
+    ],
     "budgetTier": 30,
-    "ageStages": ["newborn", "infants"],
+    "ageStages": [
+      "newborn",
+      "infants"
+    ],
     "audienceMinAgeMonths": 0,
     "audienceMaxAgeMonths": 12,
     "audienceLabel": "0–12 months",
-    "crunchyAttributes": ["gots-organic", "plastic-free"],
+    "crunchyAttributes": [
+      "gots-organic",
+      "plastic-free"
+    ],
     "materialsSummary": "100% GOTS-certified organic combed cotton with nickel-free snaps.",
-    "tags": ["bodysuits", "organic-cotton", "newborn-basics", "under-30"],
+    "tags": [
+      "bodysuits",
+      "organic-cotton",
+      "newborn-basics",
+      "under-30"
+    ],
     "blurb": "Tagless GOTS organic cotton onesies with nickel-free snaps and fold-over mittens on newborn sizes — clean everyday basics that don't cost a fortune.",
     "whyMamasLoveIt": [
       "Five GOTS organic basics for under $30",
@@ -1194,15 +1724,30 @@
     "brand": "Burt's Bees Baby",
     "asin": "B07K5M8L2R",
     "asinVerified": false,
-    "categories": ["eco-clothing-gear", "natural-sleep-nursery"],
+    "categories": [
+      "eco-clothing-gear",
+      "natural-sleep-nursery"
+    ],
     "budgetTier": 30,
-    "ageStages": ["newborn", "infants", "toddlers"],
+    "ageStages": [
+      "newborn",
+      "infants",
+      "toddlers"
+    ],
     "audienceMinAgeMonths": 0,
     "audienceMaxAgeMonths": 24,
     "audienceLabel": "0–24 months",
-    "crunchyAttributes": ["gots-organic", "plastic-free"],
+    "crunchyAttributes": [
+      "gots-organic",
+      "plastic-free"
+    ],
     "materialsSummary": "100% GOTS-certified organic cotton; snug-fit design avoids chemical flame retardants.",
-    "tags": ["pajamas", "gots-organic", "flame-retardant-free", "under-30"],
+    "tags": [
+      "pajamas",
+      "gots-organic",
+      "flame-retardant-free",
+      "under-30"
+    ],
     "blurb": "Snug-fit organic cotton sleepers that skip chemical flame retardants entirely, with diagonal zips and no-slip bee grips on walker sizes.",
     "whyMamasLoveIt": [
       "Zero polyester and zero chemical flame-retardant sprays",
@@ -1227,15 +1772,29 @@
     "brand": "Boba",
     "asin": "B005SP2LWW",
     "asinVerified": false,
-    "categories": ["eco-clothing-gear", "gift-sets-bundles"],
+    "categories": [
+      "eco-clothing-gear",
+      "gift-sets-bundles"
+    ],
     "budgetTier": 50,
-    "ageStages": ["newborn", "infants"],
+    "ageStages": [
+      "newborn",
+      "infants"
+    ],
     "audienceMinAgeMonths": 0,
     "audienceMaxAgeMonths": 12,
     "audienceLabel": "0–12 months (7–35 lbs)",
-    "crunchyAttributes": ["gots-organic", "oeko-tex"],
+    "crunchyAttributes": [
+      "gots-organic",
+      "oeko-tex"
+    ],
     "materialsSummary": "95% organic French terry cotton, 5% spandex for supportive stretch; hip-healthy certified.",
-    "tags": ["baby-wrap", "babywearing", "organic-cotton", "newborn"],
+    "tags": [
+      "baby-wrap",
+      "babywearing",
+      "organic-cotton",
+      "newborn"
+    ],
     "blurb": "Hands-free newborn snuggles in soft organic cotton stretch wrap — calms fussy evenings while keeping baby's hips in an ergonomic M-position.",
     "whyMamasLoveIt": [
       "Organic cotton breathes better than synthetic mesh wraps",
@@ -1260,15 +1819,28 @@
     "brand": "Momcozy",
     "asin": "B0B5G8K9M1",
     "asinVerified": false,
-    "categories": ["eco-clothing-gear", "feeding-bottles"],
+    "categories": [
+      "eco-clothing-gear",
+      "feeding-bottles"
+    ],
     "budgetTier": 150,
-    "ageStages": ["newborn", "infants"],
+    "ageStages": [
+      "newborn",
+      "infants"
+    ],
     "audienceMinAgeMonths": 0,
     "audienceMaxAgeMonths": 12,
     "audienceLabel": "Nursing mamas (0–12m)",
-    "crunchyAttributes": ["platinum-silicone"],
+    "crunchyAttributes": [
+      "platinum-silicone"
+    ],
     "materialsSummary": "Food-grade BPA-free silicone double-sealed flanges with rechargeable cordless motors.",
-    "tags": ["wearable-pump", "breastfeeding", "hands-free", "real-mom-tradeoffs"],
+    "tags": [
+      "wearable-pump",
+      "breastfeeding",
+      "hands-free",
+      "real-mom-tradeoffs"
+    ],
     "blurb": "Genuinely hands-free wearable pumping for working, driving, or chasing a toddler — with honest real-mom trade-offs on output and durability.",
     "whyMamasLoveIt": [
       "Genuinely hands-free — pump while caring for a toddler or commuting",
@@ -1294,15 +1866,28 @@
     "brand": "Ergobaby",
     "asin": "B07B45F9N2",
     "asinVerified": false,
-    "categories": ["eco-clothing-gear"],
+    "categories": [
+      "eco-clothing-gear"
+    ],
     "budgetTier": 150,
-    "ageStages": ["newborn", "infants", "toddlers"],
+    "ageStages": [
+      "newborn",
+      "infants",
+      "toddlers"
+    ],
     "audienceMinAgeMonths": 0,
     "audienceMaxAgeMonths": 36,
     "audienceLabel": "0–3 years (7–45 lbs)",
-    "crunchyAttributes": ["oeko-tex"],
+    "crunchyAttributes": [
+      "oeko-tex"
+    ],
     "materialsSummary": "OEKO-TEX Standard 100 certified natural cotton canvas with padded lumbar support.",
-    "tags": ["baby-carrier", "toddler-carrier", "ergonomic", "hiking"],
+    "tags": [
+      "baby-carrier",
+      "toddler-carrier",
+      "ergonomic",
+      "hiking"
+    ],
     "blurb": "Structured cotton carrier that handles newborn chest naps through 35-pound toddler trail carries without wrecking your lower back.",
     "whyMamasLoveIt": [
       "Clip-and-go buckles take 15 seconds — no long wrap tails dragging in parking lots",
@@ -1327,15 +1912,29 @@
     "brand": "Burt's Bees Baby",
     "asin": "B07N4L2M8P",
     "asinVerified": false,
-    "categories": ["eco-clothing-gear"],
+    "categories": [
+      "eco-clothing-gear"
+    ],
     "budgetTier": 15,
-    "ageStages": ["newborn", "infants", "toddlers", "preschoolers"],
+    "ageStages": [
+      "newborn",
+      "infants",
+      "toddlers",
+      "preschoolers"
+    ],
     "audienceMinAgeMonths": 0,
     "audienceMaxAgeMonths": 48,
     "audienceLabel": "0–4 years",
-    "crunchyAttributes": ["gots-organic"],
+    "crunchyAttributes": [
+      "gots-organic"
+    ],
     "materialsSummary": "GOTS-certified organic cotton blend with gentle stay-on cuffs and silicone floor grips.",
-    "tags": ["socks", "organic-cotton", "new-walkers", "under-15"],
+    "tags": [
+      "socks",
+      "organic-cotton",
+      "new-walkers",
+      "under-15"
+    ],
     "blurb": "Soft organic cotton socks with cuffs that actually stay on wiggly ankles and grippy bottoms for hardwood floors.",
     "whyMamasLoveIt": [
       "Organic cotton next to skin with minimal elastane for stretch",
@@ -1360,15 +1959,29 @@
     "brand": "Iksplor",
     "asin": "B08K7M4P9Q",
     "asinVerified": false,
-    "categories": ["eco-clothing-gear"],
+    "categories": [
+      "eco-clothing-gear"
+    ],
     "budgetTier": 100,
-    "ageStages": ["toddlers", "preschoolers", "big-kids"],
+    "ageStages": [
+      "toddlers",
+      "preschoolers",
+      "big-kids"
+    ],
     "audienceMinAgeMonths": 18,
     "audienceMaxAgeMonths": 120,
     "audienceLabel": "1.5–10 years",
-    "crunchyAttributes": ["oeko-tex", "plastic-free"],
+    "crunchyAttributes": [
+      "oeko-tex",
+      "plastic-free"
+    ],
     "materialsSummary": "100% ethically sourced superfine 18.5-micron merino wool; zero synthetic polyester.",
-    "tags": ["merino-wool", "base-layer", "outdoor-kids", "winter-gear"],
+    "tags": [
+      "merino-wool",
+      "base-layer",
+      "outdoor-kids",
+      "winter-gear"
+    ],
     "blurb": "Itch-free superfine merino wool thermals that keep kids warm even when damp from snow or creek play — and resist odors for days.",
     "whyMamasLoveIt": [
       "Zero microplastic shedding — 100% natural merino wool",
@@ -1392,16 +2005,29 @@
     "title": "Serenity Kids Organic Grain-Free Puffs Variety Pack (6-Pack)",
     "brand": "Serenity Kids",
     "asin": "B08N6M4K7R",
-    "asinVerified": false,
-    "categories": ["healthy-snacks-pantry"],
+    "asinVerified": true,
+    "categories": [
+      "healthy-snacks-pantry"
+    ],
     "budgetTier": 30,
-    "ageStages": ["infants", "toddlers"],
+    "ageStages": [
+      "infants",
+      "toddlers"
+    ],
     "audienceMinAgeMonths": 8,
     "audienceMaxAgeMonths": 36,
     "audienceLabel": "8m–3 years",
-    "crunchyAttributes": ["usda-organic", "clean-ingredients"],
+    "crunchyAttributes": [
+      "usda-organic",
+      "clean-ingredients"
+    ],
     "materialsSummary": "Organic cassava root, organic olive oil, organic veggies, and bone broth; zero rice flour or added sugar.",
-    "tags": ["baby-puffs", "rice-free", "no-added-sugar", "savory-snacks"],
+    "tags": [
+      "baby-puffs",
+      "rice-free",
+      "no-added-sugar",
+      "savory-snacks"
+    ],
     "blurb": "Savory cassava-and-veggie puffs made with organic olive oil instead of rice flour, canola oil, or fruit-juice sweeteners.",
     "whyMamasLoveIt": [
       "Avoids rice flour and industrial seed oils common in conventional puffs",
@@ -1426,15 +2052,29 @@
     "brand": "Amara",
     "asin": "B08R9K4M2T",
     "asinVerified": false,
-    "categories": ["healthy-snacks-pantry"],
+    "categories": [
+      "healthy-snacks-pantry"
+    ],
     "budgetTier": 30,
-    "ageStages": ["infants", "toddlers", "preschoolers"],
+    "ageStages": [
+      "infants",
+      "toddlers",
+      "preschoolers"
+    ],
     "audienceMinAgeMonths": 9,
     "audienceMaxAgeMonths": 60,
     "audienceLabel": "9m–5 years",
-    "crunchyAttributes": ["usda-organic", "clean-ingredients"],
+    "crunchyAttributes": [
+      "usda-organic",
+      "clean-ingredients"
+    ],
     "materialsSummary": "Organic fruit, organic coconut milk, and organic veggies; zero added sugar, gums, or concentrates.",
-    "tags": ["smoothie-melts", "no-added-sugar", "dairy-free", "toddler-snacks"],
+    "tags": [
+      "smoothie-melts",
+      "no-added-sugar",
+      "dairy-free",
+      "toddler-snacks"
+    ],
     "blurb": "Three-ingredient organic fruit and coconut milk melts that dissolve easily on the tongue with zero added sugar or tapioca starch fillers.",
     "whyMamasLoveIt": [
       "Literally organic fruit, coconut milk, and lemon juice — nothing hidden",
@@ -1459,15 +2099,28 @@
     "brand": "That's It",
     "asin": "B07N8K5M4P",
     "asinVerified": false,
-    "categories": ["healthy-snacks-pantry"],
+    "categories": [
+      "healthy-snacks-pantry"
+    ],
     "budgetTier": 30,
-    "ageStages": ["toddlers", "preschoolers", "big-kids"],
+    "ageStages": [
+      "toddlers",
+      "preschoolers",
+      "big-kids"
+    ],
     "audienceMinAgeMonths": 18,
     "audienceMaxAgeMonths": 144,
     "audienceLabel": "1.5–12 years",
-    "crunchyAttributes": ["clean-ingredients"],
+    "crunchyAttributes": [
+      "clean-ingredients"
+    ],
     "materialsSummary": "Only two ingredients per bar: whole apples plus one other fruit (mango, blueberry, or strawberry).",
-    "tags": ["fruit-bars", "lunchbox-snack", "allergy-friendly", "school-safe"],
+    "tags": [
+      "fruit-bars",
+      "lunchbox-snack",
+      "allergy-friendly",
+      "school-safe"
+    ],
     "blurb": "Just two whole fruits pressed into a lunchbox-sized bar — zero added sugar, zero juices, zero dyes, and top-9 allergen free.",
     "whyMamasLoveIt": [
       "Two-ingredient label you can read in one second",
@@ -1492,15 +2145,28 @@
     "brand": "LesserEvil",
     "asin": "B07H9L4K2M",
     "asinVerified": false,
-    "categories": ["healthy-snacks-pantry"],
+    "categories": [
+      "healthy-snacks-pantry"
+    ],
     "budgetTier": 30,
-    "ageStages": ["preschoolers", "big-kids"],
+    "ageStages": [
+      "preschoolers",
+      "big-kids"
+    ],
     "audienceMinAgeMonths": 48,
     "audienceMaxAgeMonths": 144,
     "audienceLabel": "4–12 years",
-    "crunchyAttributes": ["usda-organic", "clean-ingredients"],
+    "crunchyAttributes": [
+      "usda-organic",
+      "clean-ingredients"
+    ],
     "materialsSummary": "Organic non-GMO popcorn, organic extra-virgin coconut oil, Himalayan pink salt.",
-    "tags": ["popcorn", "seed-oil-free", "usda-organic", "big-kids"],
+    "tags": [
+      "popcorn",
+      "seed-oil-free",
+      "usda-organic",
+      "big-kids"
+    ],
     "blurb": "Three-ingredient organic popcorn popped in real coconut oil instead of canola or soybean oil — a rare clean crunchy snack kids devour.",
     "whyMamasLoveIt": [
       "Zero seed oils, zero artificial butter flavoring",
@@ -1525,15 +2191,28 @@
     "brand": "Cerebelly",
     "asin": "B085K4M9N7",
     "asinVerified": false,
-    "categories": ["healthy-snacks-pantry"],
+    "categories": [
+      "healthy-snacks-pantry"
+    ],
     "budgetTier": 30,
-    "ageStages": ["infants", "toddlers"],
+    "ageStages": [
+      "infants",
+      "toddlers"
+    ],
     "audienceMinAgeMonths": 6,
     "audienceMaxAgeMonths": 36,
     "audienceLabel": "6m–3 years",
-    "crunchyAttributes": ["usda-organic", "clean-ingredients"],
+    "crunchyAttributes": [
+      "usda-organic",
+      "clean-ingredients"
+    ],
     "materialsSummary": "USDA Organic whole vegetables, seeds, and botanicals; Clean Label Project Purity Award certified.",
-    "tags": ["baby-pouches", "veggie-first", "heavy-metal-tested", "usda-organic"],
+    "tags": [
+      "baby-pouches",
+      "veggie-first",
+      "heavy-metal-tested",
+      "usda-organic"
+    ],
     "blurb": "Veggie-first organic pouches independently tested for heavy metals — useful when you need a real-food backup on travel days.",
     "whyMamasLoveIt": [
       "Holds the Clean Label Project Purity Award for low heavy-metal levels",
@@ -1558,15 +2237,28 @@
     "brand": "Simple Mills",
     "asin": "B01M0K8N5Q",
     "asinVerified": false,
-    "categories": ["healthy-snacks-pantry"],
+    "categories": [
+      "healthy-snacks-pantry"
+    ],
     "budgetTier": 15,
-    "ageStages": ["toddlers", "preschoolers", "big-kids"],
+    "ageStages": [
+      "toddlers",
+      "preschoolers",
+      "big-kids"
+    ],
     "audienceMinAgeMonths": 18,
     "audienceMaxAgeMonths": 144,
     "audienceLabel": "1.5–12 years",
-    "crunchyAttributes": ["clean-ingredients"],
+    "crunchyAttributes": [
+      "clean-ingredients"
+    ],
     "materialsSummary": "Nut and seed flour blend (almonds, sunflower seeds, flax), tapioca, cassava, organic sunflower oil, rosemary extract.",
-    "tags": ["crackers", "grain-free", "real-ingredients", "under-15"],
+    "tags": [
+      "crackers",
+      "grain-free",
+      "real-ingredients",
+      "under-15"
+    ],
     "blurb": "Crispy almond-and-flax crackers with zero enriched white flour, artificial cheese dust, or TBHQ preservatives.",
     "whyMamasLoveIt": [
       "Short, whole-food ingredient list with real protein and fiber",
@@ -1591,15 +2283,28 @@
     "brand": "Chomps",
     "asin": "B089L7K2M4",
     "asinVerified": false,
-    "categories": ["healthy-snacks-pantry"],
+    "categories": [
+      "healthy-snacks-pantry"
+    ],
     "budgetTier": 50,
-    "ageStages": ["toddlers", "preschoolers", "big-kids"],
+    "ageStages": [
+      "toddlers",
+      "preschoolers",
+      "big-kids"
+    ],
     "audienceMinAgeMonths": 24,
     "audienceMaxAgeMonths": 144,
     "audienceLabel": "2–12 years",
-    "crunchyAttributes": ["clean-ingredients"],
+    "crunchyAttributes": [
+      "clean-ingredients"
+    ],
     "materialsSummary": "100% grass-fed and grass-finished beef, sea salt, spices, encapsulated lactic acid; zero added sugar or nitrates.",
-    "tags": ["protein-snack", "grass-fed", "sugar-free", "lunchbox"],
+    "tags": [
+      "protein-snack",
+      "grass-fed",
+      "sugar-free",
+      "lunchbox"
+    ],
     "blurb": "Kid-sized grass-fed beef sticks with zero added sugar, nitrates, or soy — real protein that actually keeps kids full between meals.",
     "whyMamasLoveIt": [
       "Zero sugar and zero synthetic nitrates or nitrites",
@@ -1624,15 +2329,31 @@
     "brand": "Molly's Suds",
     "asin": "B00H9L7M4K",
     "asinVerified": false,
-    "categories": ["sustainable-household"],
+    "categories": [
+      "sustainable-household"
+    ],
     "budgetTier": 30,
-    "ageStages": ["newborn", "infants", "toddlers", "preschoolers", "big-kids"],
+    "ageStages": [
+      "newborn",
+      "infants",
+      "toddlers",
+      "preschoolers",
+      "big-kids"
+    ],
     "audienceMinAgeMonths": 0,
     "audienceMaxAgeMonths": 144,
     "audienceLabel": "Whole family",
-    "crunchyAttributes": ["fragrance-free", "clean-ingredients"],
+    "crunchyAttributes": [
+      "fragrance-free",
+      "clean-ingredients"
+    ],
     "materialsSummary": "Only 4 earth-derived ingredients: sodium carbonate, sodium bicarbonate, magnesium sulfate, unrefined sea salt.",
-    "tags": ["laundry-detergent", "fragrance-free", "baby-laundry", "sensitive-skin"],
+    "tags": [
+      "laundry-detergent",
+      "fragrance-free",
+      "baby-laundry",
+      "sensitive-skin"
+    ],
     "blurb": "Four mineral ingredients and zero optical brighteners or synthetic perfume — keeps organic baby clothes genuinely clean on sensitive skin.",
     "whyMamasLoveIt": [
       "No 1,4-dioxane, SLS, or lingering synthetic fragrance",
@@ -1657,15 +2378,30 @@
     "brand": "Stasher",
     "asin": "B07K8M5L9R",
     "asinVerified": false,
-    "categories": ["sustainable-household", "feeding-bottles"],
+    "categories": [
+      "sustainable-household",
+      "feeding-bottles"
+    ],
     "budgetTier": 50,
-    "ageStages": ["toddlers", "preschoolers", "big-kids"],
+    "ageStages": [
+      "toddlers",
+      "preschoolers",
+      "big-kids"
+    ],
     "audienceMinAgeMonths": 12,
     "audienceMaxAgeMonths": 144,
     "audienceLabel": "Whole family",
-    "crunchyAttributes": ["platinum-silicone", "plastic-free"],
+    "crunchyAttributes": [
+      "platinum-silicone",
+      "plastic-free"
+    ],
     "materialsSummary": "100% pure platinum food-grade silicone with pinch-loc seal; BPA/BPS/phthalate free.",
-    "tags": ["reusable-bags", "platinum-silicone", "lunchbox", "plastic-free"],
+    "tags": [
+      "reusable-bags",
+      "platinum-silicone",
+      "lunchbox",
+      "plastic-free"
+    ],
     "blurb": "Thick platinum-silicone bags that go from freezer to lunchbox to dishwasher and replace hundreds of single-use plastic snack bags.",
     "whyMamasLoveIt": [
       "True platinum silicone passes the pinch test with zero white fillers",
@@ -1690,15 +2426,30 @@
     "brand": "Bee's Wrap",
     "asin": "B0126LMDFK",
     "asinVerified": false,
-    "categories": ["sustainable-household"],
+    "categories": [
+      "sustainable-household"
+    ],
     "budgetTier": 30,
-    "ageStages": ["toddlers", "preschoolers", "big-kids"],
+    "ageStages": [
+      "toddlers",
+      "preschoolers",
+      "big-kids"
+    ],
     "audienceMinAgeMonths": 12,
     "audienceMaxAgeMonths": 144,
     "audienceLabel": "Whole family",
-    "crunchyAttributes": ["gots-organic", "plastic-free", "clean-ingredients"],
+    "crunchyAttributes": [
+      "gots-organic",
+      "plastic-free",
+      "clean-ingredients"
+    ],
     "materialsSummary": "GOTS-certified organic cotton coated with sustainably harvested beeswax, organic plant oil, and tree resin.",
-    "tags": ["beeswax-wrap", "plastic-wrap-swap", "kitchen", "gots-organic"],
+    "tags": [
+      "beeswax-wrap",
+      "plastic-wrap-swap",
+      "kitchen",
+      "gots-organic"
+    ],
     "blurb": "Molds around half an avocado, cheese blocks, or kid sandwiches with the warmth of your hands — no plastic cling wrap required.",
     "whyMamasLoveIt": [
       "Compostable at the end of its 1-year life",
@@ -1723,15 +2474,31 @@
     "brand": "ATTITUDE",
     "asin": "B07N5M9K4L",
     "asinVerified": false,
-    "categories": ["sustainable-household", "feeding-bottles"],
+    "categories": [
+      "sustainable-household",
+      "feeding-bottles"
+    ],
     "budgetTier": 15,
-    "ageStages": ["newborn", "infants", "toddlers"],
+    "ageStages": [
+      "newborn",
+      "infants",
+      "toddlers"
+    ],
     "audienceMinAgeMonths": 0,
     "audienceMaxAgeMonths": 36,
     "audienceLabel": "0–3 years",
-    "crunchyAttributes": ["ewg-verified", "fragrance-free", "clean-ingredients"],
+    "crunchyAttributes": [
+      "ewg-verified",
+      "fragrance-free",
+      "clean-ingredients"
+    ],
     "materialsSummary": "EWG Verified plant- and mineral-derived surfactants; completely unscented.",
-    "tags": ["bottle-soap", "ewg-verified", "silicone-safe", "under-15"],
+    "tags": [
+      "bottle-soap",
+      "ewg-verified",
+      "silicone-safe",
+      "under-15"
+    ],
     "blurb": "Cuts breastmilk fat on glass bottles and pump parts without leaving perfume residue on silicone nipples or plates.",
     "whyMamasLoveIt": [
       "Eliminates the soapy perfume taste on silicone bibs and spoons",
@@ -1756,15 +2523,29 @@
     "brand": "WeeSprout",
     "asin": "B07C9K4M8P",
     "asinVerified": false,
-    "categories": ["sustainable-household", "feeding-bottles"],
+    "categories": [
+      "sustainable-household",
+      "feeding-bottles"
+    ],
     "budgetTier": 30,
-    "ageStages": ["infants", "toddlers"],
+    "ageStages": [
+      "infants",
+      "toddlers"
+    ],
     "audienceMinAgeMonths": 5,
     "audienceMaxAgeMonths": 36,
     "audienceLabel": "5m–3 years",
-    "crunchyAttributes": ["borosilicate-glass", "plastic-free"],
+    "crunchyAttributes": [
+      "borosilicate-glass",
+      "plastic-free"
+    ],
     "materialsSummary": "Thick food-grade glass jars with measurement markings and leakproof screw lids.",
-    "tags": ["baby-food-jars", "glass-storage", "freezer-safe", "purees"],
+    "tags": [
+      "baby-food-jars",
+      "glass-storage",
+      "freezer-safe",
+      "purees"
+    ],
     "blurb": "Freezer-safe 4 oz glass jars with embossed ounce markings — batch-prep purees once and reuse them for berries and dressings for years.",
     "whyMamasLoveIt": [
       "Freezer, microwave, and dishwasher safe (glass base)",
@@ -1789,15 +2570,32 @@
     "brand": "Smart Sheep",
     "asin": "B00GA9P5P0",
     "asinVerified": false,
-    "categories": ["sustainable-household"],
+    "categories": [
+      "sustainable-household"
+    ],
     "budgetTier": 15,
-    "ageStages": ["newborn", "infants", "toddlers", "preschoolers", "big-kids"],
+    "ageStages": [
+      "newborn",
+      "infants",
+      "toddlers",
+      "preschoolers",
+      "big-kids"
+    ],
     "audienceMinAgeMonths": 0,
     "audienceMaxAgeMonths": 144,
     "audienceLabel": "Whole family",
-    "crunchyAttributes": ["plastic-free", "fragrance-free", "clean-ingredients"],
+    "crunchyAttributes": [
+      "plastic-free",
+      "fragrance-free",
+      "clean-ingredients"
+    ],
     "materialsSummary": "100% unbleached New Zealand wool with zero synthetic fillers or fragrance coatings.",
-    "tags": ["dryer-balls", "fragrance-free", "laundry", "under-15"],
+    "tags": [
+      "dryer-balls",
+      "fragrance-free",
+      "laundry",
+      "under-15"
+    ],
     "blurb": "Replaces synthetic-fragrance dryer sheets for 1,000+ loads while softening organic cotton swaddles and cutting drying time.",
     "whyMamasLoveIt": [
       "Eliminates synthetic fabric-softener residue on baby clothes",
@@ -1822,15 +2620,28 @@
     "brand": "Burt's Bees Baby",
     "asin": "B07M8K4N2R",
     "asinVerified": false,
-    "categories": ["gift-sets-bundles", "eco-clothing-gear"],
+    "categories": [
+      "gift-sets-bundles",
+      "eco-clothing-gear"
+    ],
     "budgetTier": 50,
-    "ageStages": ["newborn"],
+    "ageStages": [
+      "newborn"
+    ],
     "audienceMinAgeMonths": 0,
     "audienceMaxAgeMonths": 6,
     "audienceLabel": "0–6 months",
-    "crunchyAttributes": ["gots-organic", "plastic-free"],
+    "crunchyAttributes": [
+      "gots-organic",
+      "plastic-free"
+    ],
     "materialsSummary": "100% GOTS-certified organic cotton sleeper, bodysuit, cap, blanket, and Lovey.",
-    "tags": ["baby-shower-gift", "newborn-set", "gots-organic", "under-50"],
+    "tags": [
+      "baby-shower-gift",
+      "newborn-set",
+      "gots-organic",
+      "under-50"
+    ],
     "blurb": "A cohesive 5-piece GOTS organic cotton newborn bundle in warm neutrals — gift-ready without synthetic fleece or filler trinkets.",
     "whyMamasLoveIt": [
       "Every single piece gets worn in the first 3 months",
@@ -1855,15 +2666,29 @@
     "brand": "Earth Mama",
     "asin": "B0052Y8H7M",
     "asinVerified": false,
-    "categories": ["gift-sets-bundles", "clean-skincare-bath"],
+    "categories": [
+      "gift-sets-bundles",
+      "clean-skincare-bath"
+    ],
     "budgetTier": 30,
-    "ageStages": ["newborn", "infants"],
+    "ageStages": [
+      "newborn",
+      "infants"
+    ],
     "audienceMinAgeMonths": 0,
     "audienceMaxAgeMonths": 12,
     "audienceLabel": "0–12 months",
-    "crunchyAttributes": ["usda-organic", "clean-ingredients"],
+    "crunchyAttributes": [
+      "usda-organic",
+      "clean-ingredients"
+    ],
     "materialsSummary": "Organic calendula baby wash, lotion, diaper balm, baby oil, and nose & cheek balm; zero petroleum or synthetic fragrance.",
-    "tags": ["skincare-gift", "hospital-bag", "calendula", "under-30"],
+    "tags": [
+      "skincare-gift",
+      "hospital-bag",
+      "calendula",
+      "under-30"
+    ],
     "blurb": "Five trial-sized clean skincare staples in a giftable box — ideal for hospital bags or letting new parents test formulas before buying full sizes.",
     "whyMamasLoveIt": [
       "Covers every newborn skin need without harsh preservatives",
@@ -1888,15 +2713,30 @@
     "brand": "Monti Kids / Adena",
     "asin": "B09K4M7L2P",
     "asinVerified": false,
-    "categories": ["gift-sets-bundles", "non-toxic-toys"],
+    "categories": [
+      "gift-sets-bundles",
+      "non-toxic-toys"
+    ],
     "budgetTier": 50,
-    "ageStages": ["infants", "toddlers"],
+    "ageStages": [
+      "infants",
+      "toddlers"
+    ],
     "audienceMinAgeMonths": 6,
     "audienceMaxAgeMonths": 18,
     "audienceLabel": "6–18 months",
-    "crunchyAttributes": ["fsc-wood", "water-based-finish", "plastic-free"],
+    "crunchyAttributes": [
+      "fsc-wood",
+      "water-based-finish",
+      "plastic-free"
+    ],
     "materialsSummary": "Solid beechwood object permanence box, spinning drum, sensory ball, and interlocking discs with water-based finish.",
-    "tags": ["montessori-kit", "first-birthday", "wooden-toys", "gift-set"],
+    "tags": [
+      "montessori-kit",
+      "first-birthday",
+      "wooden-toys",
+      "gift-set"
+    ],
     "blurb": "Six classic Montessori wooden essentials (object permanence box, rainbow drum, grasping discs) in one box — without a $120 subscription.",
     "whyMamasLoveIt": [
       "Covers 6 months of developmental milestones in one cohesive wooden kit",
@@ -1921,15 +2761,29 @@
     "brand": "aden + anais",
     "asin": "B01N4M8K2Q",
     "asinVerified": false,
-    "categories": ["gift-sets-bundles", "natural-sleep-nursery"],
+    "categories": [
+      "gift-sets-bundles",
+      "natural-sleep-nursery"
+    ],
     "budgetTier": 50,
-    "ageStages": ["newborn", "infants"],
+    "ageStages": [
+      "newborn",
+      "infants"
+    ],
     "audienceMinAgeMonths": 0,
     "audienceMaxAgeMonths": 12,
     "audienceLabel": "0–12 months",
-    "crunchyAttributes": ["gots-organic", "plastic-free"],
+    "crunchyAttributes": [
+      "gots-organic",
+      "plastic-free"
+    ],
     "materialsSummary": "100% GOTS-certified organic open-weave cotton muslin (47 x 47 inches).",
-    "tags": ["swaddles", "muslin", "gots-organic", "baby-shower"],
+    "tags": [
+      "swaddles",
+      "muslin",
+      "gots-organic",
+      "baby-shower"
+    ],
     "blurb": "Generously sized 47-inch organic cotton muslin blankets that work as breathable swaddles, stroller shades, nursing covers, and tummy-time mats.",
     "whyMamasLoveIt": [
       "Open-weave organic cotton prevents overheating",
@@ -1954,15 +2808,31 @@
     "brand": "Tiny Land",
     "asin": "B09M7K5P8L",
     "asinVerified": false,
-    "categories": ["gift-sets-bundles", "non-toxic-toys", "natural-sleep-nursery"],
+    "categories": [
+      "gift-sets-bundles",
+      "non-toxic-toys",
+      "natural-sleep-nursery"
+    ],
     "budgetTier": 100,
-    "ageStages": ["newborn", "infants"],
+    "ageStages": [
+      "newborn",
+      "infants"
+    ],
     "audienceMinAgeMonths": 0,
     "audienceMaxAgeMonths": 12,
     "audienceLabel": "0–12 months",
-    "crunchyAttributes": ["gots-organic", "fsc-wood", "water-based-finish"],
+    "crunchyAttributes": [
+      "gots-organic",
+      "fsc-wood",
+      "water-based-finish"
+    ],
     "materialsSummary": "Solid pine/beech wooden arch, machine-washable organic cotton mat, high-contrast cards, and wooden grasping rings.",
-    "tags": ["play-gym", "baby-shower-hero", "wooden-gym", "tummy-time"],
+    "tags": [
+      "play-gym",
+      "baby-shower-hero",
+      "wooden-gym",
+      "tummy-time"
+    ],
     "blurb": "A calm, neutral wooden play gym with a washable organic cotton mat and detachable wooden sensory toys — zero flashing plastic arches.",
     "whyMamasLoveIt": [
       "Machine-washable organic cotton mat survives daily spit-ups",

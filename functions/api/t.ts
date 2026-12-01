@@ -1,4 +1,4 @@
-import { buildAmazonProductUrl } from "../../src/engine/amazon";
+import { buildSafeAmazonOutboundUrl } from "../../src/engine/amazon";
 import { getProductBySlug } from "../../src/engine/catalog";
 import { loadCatalogBundle } from "../../src/engine/data-loader";
 
@@ -41,7 +41,7 @@ export async function handleClickRedirect(
     });
   }
 
-  const destination = buildAmazonProductUrl(product.asin, {
+  const destination = buildSafeAmazonOutboundUrl(product, {
     tag: env.AMAZON_ASSOCIATES_TAG,
   });
 
