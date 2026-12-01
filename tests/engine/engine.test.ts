@@ -33,9 +33,9 @@ import { BUDGET_TIERS, CATEGORY_SLUGS } from "@engine/schema";
 describe("LovedByMama Backend Engine", () => {
   const bundle = loadCatalogBundle();
 
-  it("loads and validates 60 curated products, 6 pillar guides, and full taxonomy", () => {
+  it("loads and validates 60 curated products, pillar guides, and full taxonomy", () => {
     expect(bundle.products.length).toBeGreaterThanOrEqual(60);
-    expect(bundle.guides.length).toBe(6);
+    expect(bundle.guides.length).toBeGreaterThanOrEqual(9);
     expect(bundle.taxonomy.budgetTiers.length).toBe(5);
     expect(bundle.taxonomy.categories.length).toBe(8);
     expect(bundle.taxonomy.ageStages.length).toBe(5);

@@ -82,6 +82,6 @@ describe("Cloudflare Pages Functions API", () => {
     const body = (await res.json()) as { ok: boolean; activeProducts: number; pillarGuides: number };
     expect(body.ok).toBe(true);
     expect(body.activeProducts).toBeGreaterThanOrEqual(60);
-    expect(body.pillarGuides).toBe(6);
+    expect(body.pillarGuides).toBeGreaterThanOrEqual(9);
   });
 });

@@ -221,5 +221,112 @@
     ],
     "relatedGuideSlugs": ["non-toxic-baby-essentials", "organic-baby-shower-gifts", "clean-feeding-and-bottles"],
     "updatedAt": "2026-12-01"
+  },
+  {
+    "slug": "non-toxic-christmas-gifts-for-kids",
+    "title": "Best Non-Toxic & Wooden Christmas Gifts for Kids by Budget (2026)",
+    "shortTitle": "Non-Toxic Christmas Gifts",
+    "metaDescription": "Mama-vetted wooden toys, beeswax art, and heirloom screen-free Christmas gifts for babies, toddlers, and big kids — sorted by budget.",
+    "quickAnswer": "Under $15 covers beeswax art and bath swaps; Under $30 is the sweet spot for wooden games, Grimm's stackers, and classic teethers; Under $50–$150 covers solid-wood unit blocks, BRIO trains, balance boards, and Pikler climbers.",
+    "intro": "Holiday toy aisles are packed with noisy plastic that breaks by New Year's. Every Christmas gift below is hand-checked for solid FSC wood, natural rubber, pure beeswax, or GOTS organic cotton — sorted by exact budget so grandparents and parents can check off their list in one cart.",
+    "icon": "🎄",
+    "sections": [
+      {
+        "heading": "Under $30: Thoughtful Wooden & Beeswax Favorites",
+        "body": "Easy wins for nieces, nephews, and main toddler gifts that feel substantial without synthetic clutter.",
+        "filter": { "categories": ["non-toxic-toys", "gift-sets-bundles"], "budgetMax": 30 }
+      },
+      {
+        "heading": "Under $50: Heirloom Building Sets & Montessori Bundles",
+        "body": "Open-ended wooden blocks, train sets, and Montessori discovery kits that get played with for years.",
+        "filter": { "categories": ["non-toxic-toys", "gift-sets-bundles"], "budgetTier": 50 }
+      },
+      {
+        "heading": "Under $100 & $150: Big-Morning Showstoppers",
+        "body": "Balance boards, wooden balance bikes, and foldable Pikler climbers built to outlast childhood.",
+        "filter": { "categories": ["non-toxic-toys"], "budgetTier": 100 }
+      }
+    ],
+    "filters": { "categories": ["non-toxic-toys", "gift-sets-bundles"] },
+    "faqs": [
+      {
+        "q": "What is the best non-toxic Christmas gift for a 2- or 3-year-old?",
+        "a": "Solid-wood unit blocks, a BRIO wooden train set, or a curved beechwood balance board all grow with toddlers through elementary school without batteries or plastic."
+      },
+      {
+        "q": "What should I send grandparents who ask for a wishlist?",
+        "a": "Share our Under $30 or Under $50 aisle links directly — every listing shows clear material badges and links straight to Amazon for live shipping dates."
+      }
+    ],
+    "relatedGuideSlugs": ["crunchy-stocking-stuffers-under-15", "best-natural-toys-by-age", "best-by-budget"],
+    "updatedAt": "2026-12-01"
+  },
+  {
+    "slug": "crunchy-stocking-stuffers-under-15",
+    "title": "Non-Toxic Stocking Stuffers & Clean Little Gifts Under $15 (2026)",
+    "shortTitle": "Stocking Stuffers Under $15",
+    "metaDescription": "Skip dollar-bin plastic trinkets. Practical, non-toxic stocking stuffers under $15 for babies, toddlers, and kids — all vetted on Amazon.",
+    "quickAnswer": "Fill stockings with useful clean upgrades parents actually want: mold-free natural rubber bath ducks, German beechwood rattles, silicone open cups, EWG-verified mineral sunscreen sticks, and real-ingredient snacks.",
+    "intro": "Stockings are usually where cheap plastic junk sneaks back into the house. Every pick below typically stays under $15 on Amazon, passes our Crunchy Checklist, and actually gets used long after December.",
+    "icon": "🧦",
+    "sections": [
+      {
+        "heading": "Clean Baby & Toddler Stocking Picks Under $15",
+        "body": "Mouth-safe wooden rattles, sealed no-hole rubber bath toys, and first open cups.",
+        "filter": { "budgetTier": 15, "ageStages": ["newborn", "infants", "toddlers"] }
+      },
+      {
+        "heading": "Practical Skin, Bath & Snack Swaps Under $15",
+        "body": "Mineral sunscreen sticks, calendula balms, fragrance-free wash, and clean pantry treats.",
+        "filter": { "budgetTier": 15, "categories": ["clean-skincare-bath", "healthy-snacks-pantry"] }
+      }
+    ],
+    "filters": { "budgetTier": 15 },
+    "faqs": [
+      {
+        "q": "What are the best non-toxic stocking stuffers for babies under 1?",
+        "a": "A HABA beechwood clutching rattle, a sealed HEVEA natural rubber bath duck, and an ezpz silicone Tiny Cup are all mouth-safe and typically under $15."
+      },
+      {
+        "q": "How do I avoid synthetic candy and dyes in kids' stockings?",
+        "a": "Swap dye-heavy candy for real-ingredient snacks like Simple Mills crackers or pair a $15 clean swap (like a mineral sunscreen stick) with a wooden toy."
+      }
+    ],
+    "relatedGuideSlugs": ["non-toxic-christmas-gifts-for-kids", "best-by-budget", "best-natural-toys-by-age"],
+    "updatedAt": "2026-12-01"
+  },
+  {
+    "slug": "best-non-toxic-first-birthday-gifts",
+    "title": "Best Non-Toxic & Wooden 1st Birthday Gifts (2026)",
+    "shortTitle": "Non-Toxic 1st Birthday Gifts",
+    "metaDescription": "Heirloom wooden toys, beeswax crayons, stainless straw cups, and Montessori picks for 1-year-olds — vetted for mouthing safety and sorted by budget.",
+    "quickAnswer": "For a 1st birthday, pick gifts safe for heavy mouthing that grow into toddlerhood: Honeysticks pure beeswax crayons, Montessori wooden discovery sets, Elk and Friends stainless straw cups, or a foldable Pikler climber.",
+    "intro": "One-year-olds still put everything straight into their mouths while starting to walk, stack, and imitate. These mama-vetted 1st birthday gifts skip cheap paint and flashing plastic in favor of solid wood, stainless steel, and pure beeswax.",
+    "icon": "🎂",
+    "sections": [
+      {
+        "heading": "Under $30: The Everyday 1st Birthday Sweet Spot",
+        "body": "Pure beeswax crayons, wooden rollers, and spill-resistant stainless smoothie cups parents use every single day.",
+        "filter": { "ageStages": ["toddlers"], "budgetMax": 30 }
+      },
+      {
+        "heading": "Under $50 & $100: Keepsake Gifts from Parents & Grandparents",
+        "body": "Montessori wooden kits, solid-wood unit blocks, and foldable indoor climbers.",
+        "filter": { "ageStages": ["toddlers"], "categories": ["non-toxic-toys", "gift-sets-bundles"], "budgetMax": 100 }
+      }
+    ],
+    "filters": { "ageStages": ["toddlers"], "categories": ["non-toxic-toys", "feeding-bottles", "gift-sets-bundles"] },
+    "faqs": [
+      {
+        "q": "Are wooden toys safe for a 1-year-old who still mouths everything?",
+        "a": "Yes, when finished with water-based saliva-safe stains or left unfinished solid hardwood — avoid cheap unbranded painted wood with unknown coatings."
+      },
+      {
+        "q": "What is a practical non-toy 1st birthday gift?",
+        "a": "Stainless steel straw cups (Elk and Friends), a stainless suction plate, or a Woolino 4-season sleep sack are daily-use favorites parents rave about."
+      }
+    ],
+    "relatedGuideSlugs": ["best-natural-toys-by-age", "non-toxic-christmas-gifts-for-kids", "organic-baby-shower-gifts"],
+    "updatedAt": "2026-12-01"
   }
 ]
