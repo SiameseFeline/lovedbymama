@@ -19,7 +19,7 @@ describe("Cloudflare Pages Functions API", () => {
     expect(verifiedRes.headers.get("x-robots-tag")).toContain("noindex");
 
     const unverifiedReq = new Request(
-      "https://lovedbymama.com/api/t?slug=philips-avent-natural-glass-bottles&src=product",
+      "https://lovedbymama.com/api/t?slug=lifefactory-glass-baby-bottle-silicone-sleeve&src=product",
     );
     const unverifiedRes = await handleClickRedirect(unverifiedReq, {
       AMAZON_ASSOCIATES_TAG: "lbm-test-20",
