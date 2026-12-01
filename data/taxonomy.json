@@ -1,0 +1,238 @@
+{
+  "budgetTiers": [
+    {
+      "tier": 15,
+      "slug": "under-15",
+      "label": "Under $15",
+      "shortSubtitle": "Everyday clean swaps & little gifts",
+      "description": "Low-risk clean swaps, pantry staples, mineral bath essentials, and stocking stuffers typically under $15.",
+      "aisleIntro": "Starting a lower-tox home does not require a luxury budget. These everyday swaps and small gifts typically stay under $15 on Amazon and are hand-checked for clean materials."
+    },
+    {
+      "tier": 30,
+      "slug": "under-30",
+      "label": "Under $30",
+      "shortSubtitle": "The everyday & gift sweet spot",
+      "description": "Glass bottles, wooden classics, EWG-verified skincare, and baby shower staples typically under $30.",
+      "aisleIntro": "Our busiest aisle: practical glass, stainless, organic cotton, and solid wood picks that feel thoughtful without stretching the monthly budget."
+    },
+    {
+      "tier": 50,
+      "slug": "under-50",
+      "label": "Under $50",
+      "shortSubtitle": "Registry heroes & heirloom toys",
+      "description": "Organic crib bedding, heirloom wooden sets, stainless bento gear, and giftable bundles typically under $50.",
+      "aisleIntro": "Built for baby showers, first birthdays, and high-use daily essentials that last across multiple kids."
+    },
+    {
+      "tier": 100,
+      "slug": "under-100",
+      "label": "Under $100",
+      "shortSubtitle": "Big-moment gifts & nursery upgrades",
+      "description": "Organic sleep sacks, balance bikes, woolen play mats, and multi-piece wooden playsets typically under $100.",
+      "aisleIntro": "Higher-ticket staples worth investing in when materials touch your child's skin, food, or air every single day."
+    },
+    {
+      "tier": 150,
+      "slug": "under-150",
+      "label": "Under $150",
+      "shortSubtitle": "Heirloom splurges & nursery anchors",
+      "description": "Organic mattresses, HEPA nursery purifiers, ergonomic carriers, and heirloom play furniture typically under $150.",
+      "aisleIntro": "Anchor pieces for nurseries and playrooms where durability, certifications, and clean materials pay off over years of daily use."
+    }
+  ],
+  "categories": [
+    {
+      "slug": "feeding-bottles",
+      "name": "Feeding & Bottles",
+      "shortName": "Feeding",
+      "icon": "🍼",
+      "description": "Borosilicate glass bottles, stainless steel cups, and platinum silicone tableware that keep hot food and milk away from plastic.",
+      "crunchyFocus": "Borosilicate glass, 18/8 stainless steel, and food-grade platinum silicone with minimal plastic contact."
+    },
+    {
+      "slug": "non-toxic-toys",
+      "name": "Non-Toxic & Wooden Toys",
+      "shortName": "Wooden Toys",
+      "icon": "🪵",
+      "description": "FSC-certified wood, natural rubber, and open-ended Montessori-inspired toys finished with water-based paints and plant oils.",
+      "crunchyFocus": "Solid hardwood, natural rubber, and water-based non-toxic finishes built for open-ended play."
+    },
+    {
+      "slug": "clean-skincare-bath",
+      "name": "Clean Skincare & Bath",
+      "shortName": "Skincare & Bath",
+      "icon": "🫧",
+      "description": "Fragrance-free washes, non-nano zinc mineral sunscreens, tallow/plant balms, and mold-free natural rubber bath toys.",
+      "crunchyFocus": "EWG Verified or MADE SAFE formulas, non-nano zinc oxide, and zero synthetic fragrance."
+    },
+    {
+      "slug": "natural-sleep-nursery",
+      "name": "Natural Sleep & Nursery",
+      "shortName": "Sleep & Nursery",
+      "icon": "🌙",
+      "description": "GOTS organic cotton crib sheets, wool sleep sacks, HEPA air purifiers, and breathable nursery basics.",
+      "crunchyFocus": "GOTS organic textiles, OEKO-TEX certified fabrics, and low-VOC nursery air and sleep essentials."
+    },
+    {
+      "slug": "eco-clothing-gear",
+      "name": "Eco Clothing & Gear",
+      "shortName": "Clothing & Gear",
+      "icon": "🌿",
+      "description": "Organic cotton everyday layers, merino wool thermals, minimalist carriers, and practical wearable pumping gear.",
+      "crunchyFocus": "GOTS-certified organic cotton, natural fibers, and honest parent-tested wearability."
+    },
+    {
+      "slug": "healthy-snacks-pantry",
+      "name": "Healthy Snacks & Pantry",
+      "shortName": "Snacks & Pantry",
+      "icon": "🥣",
+      "description": "USDA Organic whole-food snacks, zero-added-sugar pouches, and real-ingredient pantry backups available on Amazon.",
+      "crunchyFocus": "USDA Organic ingredients, no seed-oil fillers or artificial dyes, and minimal added sugars."
+    },
+    {
+      "slug": "sustainable-household",
+      "name": "Sustainable Household",
+      "shortName": "Household",
+      "icon": "🏡",
+      "description": "Fragrance-free baby laundry detergent, glass food storage, beeswax wraps, and cleaner home swaps used around kids.",
+      "crunchyFocus": "Plant-derived cleaners, fragrance-free formulas, and reusable glass or stainless storage."
+    },
+    {
+      "slug": "gift-sets-bundles",
+      "name": "Gift Sets & Bundles",
+      "shortName": "Gift Sets",
+      "icon": "🎁",
+      "description": "Thoughtful baby shower sets, first-birthday bundles, and starter kits that feel cohesive without plastic clutter.",
+      "crunchyFocus": "Heirloom-quality bundles with clear certifications and real everyday usefulness."
+    }
+  ],
+  "ageStages": [
+    {
+      "slug": "newborn",
+      "name": "Newborns",
+      "ageRange": "0–6 months",
+      "minMonths": 0,
+      "maxMonths": 6,
+      "description": "Gentle organic fabrics, glass feeding basics, and fragrance-free skin essentials for the earliest months."
+    },
+    {
+      "slug": "infants",
+      "name": "Infants",
+      "ageRange": "6–12 months",
+      "minMonths": 6,
+      "maxMonths": 12,
+      "description": "First-solids feeding gear, natural rubber teethers, and sensory wooden play for sitters and crawlers."
+    },
+    {
+      "slug": "toddlers",
+      "name": "Toddlers",
+      "ageRange": "1–3 years",
+      "minMonths": 12,
+      "maxMonths": 36,
+      "description": "Spill-resistant stainless cups, open-ended wooden toys, mineral sunscreens, and clean on-the-go snacks."
+    },
+    {
+      "slug": "preschoolers",
+      "name": "Preschoolers",
+      "ageRange": "3–5 years",
+      "minMonths": 36,
+      "maxMonths": 60,
+      "description": "Stainless lunchboxes, creative beeswax art supplies, wooden building sets, and outdoor balance gear."
+    },
+    {
+      "slug": "big-kids",
+      "name": "Big Kids",
+      "ageRange": "5–10 years",
+      "minMonths": 60,
+      "maxMonths": 120,
+      "description": "Durable plastic-free lunch gear, screen-free wooden strategy games, and clean bath/body staples."
+    }
+  ],
+  "crunchyAttributes": [
+    {
+      "slug": "gots-organic",
+      "label": "GOTS Organic",
+      "shortLabel": "GOTS Organic",
+      "description": "Certified to the Global Organic Textile Standard for organic fiber and cleaner dye/processing criteria."
+    },
+    {
+      "slug": "usda-organic",
+      "label": "USDA Organic",
+      "shortLabel": "USDA Organic",
+      "description": "Certified organic food or botanical ingredients under USDA Organic standards."
+    },
+    {
+      "slug": "fsc-wood",
+      "label": "FSC-Certified Wood",
+      "shortLabel": "FSC Wood",
+      "description": "Sourced from responsibly managed forests with solid-wood construction."
+    },
+    {
+      "slug": "borosilicate-glass",
+      "label": "Borosilicate Glass",
+      "shortLabel": "Glass",
+      "description": "Thermal-shock-resistant glass that keeps hot milk and food off plastic."
+    },
+    {
+      "slug": "platinum-silicone",
+      "label": "Platinum Silicone",
+      "shortLabel": "Platinum Silicone",
+      "description": "Food-grade platinum-cured silicone without BPA, BPS, or phthalates."
+    },
+    {
+      "slug": "stainless-steel",
+      "label": "18/8 Stainless Steel",
+      "shortLabel": "Stainless Steel",
+      "description": "Durable food-grade stainless steel with zero plastic lining."
+    },
+    {
+      "slug": "ewg-verified",
+      "label": "EWG Verified",
+      "shortLabel": "EWG Verified",
+      "description": "Meets Environmental Working Group ingredient transparency and safety criteria."
+    },
+    {
+      "slug": "made-safe",
+      "label": "MADE SAFE",
+      "shortLabel": "MADE SAFE",
+      "description": "Screened against MADE SAFE's list of restricted chemicals."
+    },
+    {
+      "slug": "oeko-tex",
+      "label": "OEKO-TEX Standard 100",
+      "shortLabel": "OEKO-TEX",
+      "description": "Textiles tested for harmful levels of regulated substances."
+    },
+    {
+      "slug": "plastic-free",
+      "label": "Plastic-Free Contact",
+      "shortLabel": "Plastic-Free",
+      "description": "Food, milk, or skin contact surface avoids conventional plastics."
+    },
+    {
+      "slug": "fragrance-free",
+      "label": "Fragrance-Free",
+      "shortLabel": "Fragrance-Free",
+      "description": "Formulated without synthetic fragrance or masking perfumes."
+    },
+    {
+      "slug": "water-based-finish",
+      "label": "Water-Based Finish",
+      "shortLabel": "Water-Based Paint",
+      "description": "Finished with water-based, low-VOC stains or food-safe plant oils."
+    },
+    {
+      "slug": "greenguard-gold",
+      "label": "GREENGUARD Gold",
+      "shortLabel": "GREENGUARD Gold",
+      "description": "Tested for low chemical and VOC emissions suitable for nurseries."
+    },
+    {
+      "slug": "clean-ingredients",
+      "label": "Clean Ingredients",
+      "shortLabel": "Clean Ingredients",
+      "description": "Short, recognizable ingredient list without synthetic dyes or harsh preservatives."
+    }
+  ]
+}

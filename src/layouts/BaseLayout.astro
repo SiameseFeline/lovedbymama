@@ -1,0 +1,222 @@
+---
+import "../styles/global.css";
+import { SITE_CONFIG } from "@engine/config";
+import { buildCanonicalUrl, buildWebsiteOrganizationJsonLd } from "@engine/seo";
+import { loadCatalogBundle } from "@engine/data-loader";
+import NewsletterBox from "@components/NewsletterBox.astro";
+
+interface Props {
+  title: string;
+  description: string;
+  canonicalPath?: string;
+  noindex?: boolean;
+  jsonLd?: Record<string, unknown>[];
+}
+
+const {
+  title,
+  description,
+  canonicalPath = Astro.url.pathname,
+  noindex = false,
+  jsonLd = [],
+} = Astro.props;
+
+const { taxonomy } = loadCatalogBundle();
+const canonicalUrl = buildCanonicalUrl(canonicalPath);
+const baseGraph = buildWebsiteOrganizationJsonLd();
+const allJsonLd = [baseGraph, ...jsonLd];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    {noindex && <meta name="robots" content="noindex, follow" />}
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={SITE_CONFIG.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400&family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&display=swap"
+      rel="stylesheet"
+    />
+
+    {allJsonLd.map((schema) => (
+      <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+    ))}
+  </head>
+  <body class="min-h-screen flex flex-col bg-cream text-espresso antialiased">
+    <!-- Top Header -->
+    <header class="sticky top-0 z-40 border-b border-oat bg-cream/95 backdrop-blur">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6">
+        <div class="flex h-16 items-center justify-between gap-4">
+          <a href="/" class="flex items-center gap-2.5 shrink-0 group">
+            <img src="/favicon.svg" alt="" class="h-8 w-8 rounded-lg shadow-xs" width="32" height="32" />
+            <span class="font-serif text-xl font-semibold tracking-tight text-espresso group-hover:text-forest transition-colors">
+              LovedByMama
+            </span>
+          </a>
+
+          <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-1 text-sm font-medium">
+            {taxonomy.budgetTiers.map((tier) => (
+              <a
+                href={`/${tier.slug}`}
+                class="rounded-full px-3 py-1.5 text-espresso-muted hover:bg-sand hover:text-espresso transition-colors"
+              >
+                {tier.label}
+              </a>
+            ))}
+            <span class="mx-1 h-4 w-px bg-oat" aria-hidden="true"></span>
+            <a
+              href="/guides"
+              class="rounded-full px-3 py-1.5 text-espresso-muted hover:bg-sand hover:text-espresso transition-colors"
+            >
+              Guides
+            </a>
+            <a
+              href="/complete-list"
+              class="rounded-full px-3 py-1.5 text-espresso-muted hover:bg-sand hover:text-espresso transition-colors"
+            >
+              All Picks
+            </a>
+            <a
+              href="/about"
+              class="rounded-full px-3 py-1.5 text-espresso-muted hover:bg-sand hover:text-espresso transition-colors"
+            >
+              How We Vet
+            </a>
+          </nav>
+
+          <a
+            href="/#daily-picks"
+            class="inline-flex items-center gap-1.5 rounded-full bg-forest px-3.5 py-2 text-xs sm:text-sm font-semibold text-cream hover:bg-espresso transition-colors shrink-0"
+          >
+            <span aria-hidden="true">🌿</span> Today's Picks
+          </a>
+        </div>
+
+        <!-- Mobile budget rail -->
+        <nav
+          aria-label="Budget aisles"
+          class="flex md:hidden items-center gap-1.5 overflow-x-auto pb-2.5 -mx-1 px-1 text-xs font-medium"
+        >
+          {taxonomy.budgetTiers.map((tier) => (
+            <a
+              href={`/${tier.slug}`}
+              class="shrink-0 rounded-full border border-oat bg-sand/70 px-3 py-1 text-espresso hover:bg-sage-pale"
+            >
+              {tier.label}
+            </a>
+          ))}
+          <a
+            href="/guides"
+            class="shrink-0 rounded-full border border-oat bg-cream px-3 py-1 text-espresso-muted"
+          >
+            Guides
+          </a>
+          <a
+            href="/complete-list"
+            class="shrink-0 rounded-full border border-oat bg-cream px-3 py-1 text-espresso-muted"
+          >
+            All Picks
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="flex-1">
+      <slot />
+    </main>
+
+    <!-- Footer -->
+    <footer class="mt-16 border-t border-oat bg-sand/70">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6 py-12">
+        <div class="grid gap-10 md:grid-cols-12">
+          <div class="md:col-span-5 space-y-4">
+            <a href="/" class="inline-flex items-center gap-2.5">
+              <img src="/favicon.svg" alt="" class="h-7 w-7 rounded-lg" width="28" height="28" />
+              <span class="font-serif text-lg font-semibold text-espresso">LovedByMama</span>
+            </a>
+            <p class="text-sm text-espresso-muted leading-relaxed">
+              Curated non-toxic, organic, and natural baby &amp; kids picks sorted by budget. We
+              check materials, certifications, and real-mom trade-offs so you do not have to scroll
+              Amazon for hours.
+            </p>
+            <NewsletterBox source="footer" compact={true} />
+          </div>
+
+          <div class="md:col-span-2 space-y-3">
+            <h3 class="font-sans text-xs font-semibold uppercase tracking-wider text-espresso">
+              Shop by Budget
+            </h3>
+            <ul class="space-y-2 text-sm text-espresso-muted">
+              {taxonomy.budgetTiers.map((tier) => (
+                <li>
+                  <a href={`/${tier.slug}`} class="hover:text-forest transition-colors">
+                    {tier.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div class="md:col-span-3 space-y-3">
+            <h3 class="font-sans text-xs font-semibold uppercase tracking-wider text-espresso">
+              Popular Categories
+            </h3>
+            <ul class="space-y-2 text-sm text-espresso-muted">
+              {taxonomy.categories.slice(0, 6).map((cat) => (
+                <li>
+                  <a href={`/categories/${cat.slug}`} class="hover:text-forest transition-colors">
+                    {cat.name}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div class="md:col-span-2 space-y-3">
+            <h3 class="font-sans text-xs font-semibold uppercase tracking-wider text-espresso">
+              Trust &amp; Guides
+            </h3>
+            <ul class="space-y-2 text-sm text-espresso-muted">
+              <li><a href="/guides" class="hover:text-forest transition-colors">Pillar Guides</a></li>
+              <li><a href="/complete-list" class="hover:text-forest transition-colors">Complete List</a></li>
+              <li><a href="/about" class="hover:text-forest transition-colors">How We Vet</a></li>
+              <li><a href="/disclosure" class="hover:text-forest transition-colors">Affiliate Disclosure</a></li>
+              <li><a href="/privacy" class="hover:text-forest transition-colors">Privacy</a></li>
+              <li><a href="/sitemap.xml" class="hover:text-forest transition-colors">Sitemap</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="mt-10 border-t border-oat pt-6 space-y-2 text-xs text-espresso-muted leading-relaxed">
+          <p>
+            <strong class="text-espresso">Amazon Associate Disclosure:</strong>{" "}
+            {SITE_CONFIG.affiliateDisclosureFull}
+          </p>
+          <p>{SITE_CONFIG.priceDisclaimer} {SITE_CONFIG.healthDisclaimer}</p>
+          <p class="pt-2 text-espresso-muted/80">
+            &copy; {new Date().getUTCFullYear()} {SITE_CONFIG.name} &middot;{" "}
+            <a href={`mailto:${SITE_CONFIG.contactEmail}`} class="underline hover:text-forest">
+              {SITE_CONFIG.contactEmail}
+            </a>
+          </p>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,327 @@
+---
+import BaseLayout from "@layouts/BaseLayout.astro";
+import ProductCard from "@components/ProductCard.astro";
+import SearchBox from "@components/SearchBox.astro";
+import NewsletterBox from "@components/NewsletterBox.astro";
+import DisclosureBanner from "@components/DisclosureBanner.astro";
+import { SITE_CONFIG } from "@engine/config";
+import { loadCatalogBundle } from "@engine/data-loader";
+import {
+  filterProducts,
+  getActiveProducts,
+  getBudgetTierCounts,
+  getCategoryCounts,
+  sortProducts,
+} from "@engine/catalog";
+import { getDailyPicks } from "@engine/daily-picks";
+
+const { products, guides, taxonomy } = loadCatalogBundle();
+const activeProducts = getActiveProducts(products);
+const budgetCounts = getBudgetTierCounts(activeProducts);
+const categoryCounts = getCategoryCounts(activeProducts);
+const dailyPicks = getDailyPicks(activeProducts, new Date(), SITE_CONFIG.dailyPicksCount);
+const mostLoved = sortProducts(
+  filterProducts(activeProducts, { mostLovedOnly: true }),
+  "featured",
+).slice(0, 8);
+---
+
+<BaseLayout
+  title="LovedByMama | Non-Toxic & Organic Baby & Kids Picks Sorted by Budget"
+  description="Curated non-toxic, organic, and natural baby and kids products crunchy mamas actually trust — sorted by budget, with honest pros and trade-offs."
+>
+  <!-- Hero + Budget Aisles -->
+  <section class="border-b border-oat bg-gradient-to-b from-sage-pale/60 via-cream to-cream">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6 py-12 sm:py-16">
+      <div class="max-w-3xl">
+        <p class="inline-flex items-center gap-2 rounded-full border border-sage-light/60 bg-white/80 px-3.5 py-1 text-xs font-semibold text-forest">
+          <span aria-hidden="true">🌿</span> Hand-checked materials &middot; Honest parent trade-offs
+        </p>
+        <h1 class="mt-4 font-serif text-4xl sm:text-5xl font-semibold tracking-tight text-espresso leading-[1.1]">
+          Non-toxic picks crunchy mamas actually trust.{" "}
+          <span class="text-forest">Sorted by budget.</span>
+        </h1>
+        <p class="mt-4 text-base sm:text-lg text-espresso-muted leading-relaxed">
+          {SITE_CONFIG.subTagline}
+        </p>
+        <div class="mt-6 flex flex-wrap gap-3">
+          <a
+            href="#daily-picks"
+            class="inline-flex items-center gap-2 rounded-full bg-forest px-5 py-2.5 text-sm font-semibold text-cream hover:bg-espresso transition-colors"
+          >
+            See today's picks <span aria-hidden="true">&darr;</span>
+          </a>
+          <a
+            href="/guides"
+            class="inline-flex items-center gap-2 rounded-full border border-oat bg-white px-5 py-2.5 text-sm font-semibold text-espresso hover:border-sage transition-colors"
+          >
+            Browse guides by age &amp; stage
+          </a>
+        </div>
+      </div>
+
+      <!-- Budget Aisle Cards -->
+      <div class="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
+        {taxonomy.budgetTiers.map((tier) => (
+          <a
+            href={`/${tier.slug}`}
+            class="group flex flex-col justify-between rounded-2xl border border-oat bg-white/90 p-5 shadow-xs hover:border-forest hover:shadow-md transition-all"
+          >
+            <div>
+              <span class="text-xs font-semibold uppercase tracking-wider text-forest">
+                Budget Aisle
+              </span>
+              <p class="mt-1 font-serif text-2xl font-bold text-espresso group-hover:text-forest transition-colors">
+                {tier.label}
+              </p>
+              <p class="mt-1 text-xs text-espresso-muted leading-snug">
+                {tier.shortSubtitle}
+              </p>
+            </div>
+            <div class="mt-4 flex items-center justify-between text-xs font-semibold text-forest">
+              <span>{budgetCounts[tier.tier]} vetted picks</span>
+              <span class="group-hover:translate-x-0.5 transition-transform" aria-hidden="true">
+                &rarr;
+              </span>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <div class="mx-auto max-w-6xl px-4 sm:px-6 space-y-16 py-12">
+    <DisclosureBanner />
+
+    <!-- Today's Picks -->
+    <section id="daily-picks" class="scroll-mt-24">
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-wider text-forest">
+            Fresh daily rotation
+          </p>
+          <h2 class="mt-1 font-serif text-3xl font-semibold text-espresso">
+            Today's Mama Picks
+          </h2>
+          <p class="mt-1 text-sm text-espresso-muted">
+            A balanced daily mix across feeding, wooden toys, clean bath, and nursery essentials.
+          </p>
+        </div>
+        <div
+          class="inline-flex items-center gap-2 rounded-full border border-oat bg-sand/70 px-3.5 py-1.5 text-xs font-medium text-espresso"
+          aria-live="off"
+        >
+          <span>Next rotation in</span>
+          <span id="utc-countdown" class="font-mono font-semibold text-forest">--:--:--</span>
+        </div>
+      </div>
+
+      <div class="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        {dailyPicks.map((product) => (
+          <ProductCard product={product} taxonomy={taxonomy} source="daily-picks" />
+        ))}
+      </div>
+    </section>
+
+    <!-- Instant Search -->
+    <SearchBox totalCount={activeProducts.length} />
+
+    <!-- Complete Master List CTA -->
+    <section class="rounded-2xl border border-sage-light/70 bg-forest px-6 py-8 sm:px-10 text-cream flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+      <div class="max-w-2xl">
+        <p class="text-xs font-semibold uppercase tracking-wider text-sage-light">
+          The complete vetted catalog
+        </p>
+        <h2 class="mt-1 font-serif text-2xl sm:text-3xl font-semibold">
+          All {activeProducts.length} mama-vetted essentials in one filterable list
+        </h2>
+        <p class="mt-2 text-sm text-cream/85">
+          Filter every glass bottle, wooden toy, organic sleep sack, and clean snack by budget tier, category, or age stage.
+        </p>
+      </div>
+      <a
+        href="/complete-list"
+        class="inline-flex items-center gap-2 rounded-full bg-cream px-5 py-3 text-sm font-semibold text-espresso hover:bg-sand transition-colors shrink-0"
+      >
+        Explore the complete list <span aria-hidden="true">&rarr;</span>
+      </a>
+    </section>
+
+    <!-- Most-Loved Strip -->
+    <section>
+      <div class="flex items-end justify-between gap-4">
+        <div>
+          <h2 class="font-serif text-3xl font-semibold text-espresso">
+            Most-loved by crunchy mamas
+          </h2>
+          <p class="mt-1 text-sm text-espresso-muted">
+            The clean swaps parents repurchase, gift at baby showers, and pass down across siblings.
+          </p>
+        </div>
+        <a
+          href="/complete-list"
+          class="text-sm font-semibold text-forest hover:underline shrink-0"
+        >
+          See all &rarr;
+        </a>
+      </div>
+      <div class="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        {mostLoved.map((product) => (
+          <ProductCard product={product} taxonomy={taxonomy} source="most-loved" />
+        ))}
+      </div>
+    </section>
+
+    <!-- Budget Tier Previews -->
+    {taxonomy.budgetTiers.map((tier) => {
+      const previewItems = sortProducts(
+        filterProducts(activeProducts, { budgetTier: tier.tier }),
+        "featured",
+      ).slice(0, 4);
+      return (
+        <section>
+          <div class="flex items-end justify-between gap-4">
+            <div>
+              <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-espresso">
+                {tier.label}
+              </h2>
+              <p class="mt-1 text-sm text-espresso-muted">{tier.shortSubtitle}</p>
+            </div>
+            <a
+              href={`/${tier.slug}`}
+              class="text-sm font-semibold text-forest hover:underline shrink-0"
+            >
+              See all {budgetCounts[tier.tier]} &rarr;
+            </a>
+          </div>
+          <div class="mt-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {previewItems.map((product) => (
+              <ProductCard product={product} taxonomy={taxonomy} source={`home-${tier.slug}`} />
+            ))}
+          </div>
+        </section>
+      );
+    })}
+
+    <!-- Categories & Guides -->
+    <section class="grid gap-10 lg:grid-cols-12">
+      <div class="lg:col-span-7">
+        <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-espresso">
+          Shop by category
+        </h2>
+        <p class="mt-1 text-sm text-espresso-muted">
+          Eight focused aisles covering the highest-contact items in a baby and kids home.
+        </p>
+        <div class="mt-5 grid gap-3 sm:grid-cols-2">
+          {taxonomy.categories.map((cat) => (
+            <a
+              href={`/categories/${cat.slug}`}
+              class="flex items-start gap-3 rounded-xl border border-oat bg-white/85 p-4 hover:border-sage transition-colors"
+            >
+              <span class="text-2xl leading-none mt-0.5" aria-hidden="true">{cat.icon}</span>
+              <div>
+                <p class="font-serif font-semibold text-espresso">{cat.name}</p>
+                <p class="mt-0.5 text-xs text-espresso-muted">
+                  {categoryCounts[cat.slug]} vetted picks
+                </p>
+              </div>
+            </a>
+          ))}
+        </div>
+      </div>
+
+      <div class="lg:col-span-5">
+        <div class="flex items-end justify-between">
+          <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-espresso">
+            Featured guides
+          </h2>
+          <a href="/guides" class="text-sm font-semibold text-forest hover:underline">
+            All guides &rarr;
+          </a>
+        </div>
+        <p class="mt-1 text-sm text-espresso-muted">
+          Honest starting points by age, stage, and room.
+        </p>
+        <div class="mt-5 space-y-3">
+          {guides.slice(0, 4).map((guide) => (
+            <a
+              href={`/guides/${guide.slug}`}
+              class="block rounded-xl border border-oat bg-white/85 p-4 hover:border-sage transition-colors"
+            >
+              <p class="font-serif font-semibold text-espresso">
+                <span aria-hidden="true" class="mr-1.5">{guide.icon}</span>
+                {guide.shortTitle}
+              </p>
+              <p class="mt-1 text-xs text-espresso-muted line-clamp-2">
+                {guide.metaDescription}
+              </p>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Three Trust Pillars -->
+    <section class="rounded-2xl border border-oat bg-sand/60 p-6 sm:p-10">
+      <div class="grid gap-8 md:grid-cols-3">
+        <div>
+          <p class="text-2xl" aria-hidden="true">🌿</p>
+          <h3 class="mt-2 font-serif text-xl font-semibold text-espresso">
+            Checked for real materials
+          </h3>
+          <p class="mt-1.5 text-sm text-espresso-muted leading-relaxed">
+            We look for GOTS organic cotton, borosilicate glass, 18/8 stainless steel, FSC wood,
+            and EWG Verified formulas — not vague &ldquo;eco-friendly&rdquo; labels.
+          </p>
+        </div>
+        <div>
+          <p class="text-2xl" aria-hidden="true">💬</p>
+          <h3 class="mt-2 font-serif text-xl font-semibold text-espresso">
+            Honest trade-offs included
+          </h3>
+          <p class="mt-1.5 text-sm text-espresso-muted leading-relaxed">
+            Glass bottles are heavier. Mineral sunscreen can leave a white cast. Every product page
+            shows both what mothers love and what frustrates them.
+          </p>
+        </div>
+        <div>
+          <p class="text-2xl" aria-hidden="true">💸</p>
+          <h3 class="mt-2 font-serif text-xl font-semibold text-espresso">
+            Sorted by your budget
+          </h3>
+          <p class="mt-1.5 text-sm text-espresso-muted leading-relaxed">
+            Going lower-tox does not require luxury prices. Pick your aisle ($15 to $150) and click
+            straight to Amazon for today's live price.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Newsletter -->
+    <NewsletterBox source="homepage" />
+  </div>
+
+  <script>
+    const el = document.getElementById("utc-countdown");
+    if (el) {
+      const update = () => {
+        const now = new Date();
+        const next = Date.UTC(
+          now.getUTCFullYear(),
+          now.getUTCMonth(),
+          now.getUTCDate() + 1,
+          0,
+          0,
+          0,
+        );
+        const diff = Math.max(0, Math.floor((next - now.getTime()) / 1000));
+        const h = String(Math.floor(diff / 3600)).padStart(2, "0");
+        const m = String(Math.floor((diff % 3600) / 60)).padStart(2, "0");
+        const s = String(diff % 60).padStart(2, "0");
+        el.textContent = `${h}:${m}:${s}`;
+      };
+      update();
+      window.setInterval(update, 1000);
+    }
+  </script>
+</BaseLayout>

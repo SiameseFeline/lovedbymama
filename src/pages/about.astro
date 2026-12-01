@@ -1,0 +1,78 @@
+---
+import BaseLayout from "@layouts/BaseLayout.astro";
+import { SITE_CONFIG } from "@engine/config";
+import { loadCatalogBundle } from "@engine/data-loader";
+
+const { taxonomy } = loadCatalogBundle();
+---
+
+<BaseLayout
+  title="About & How We Vet Products | LovedByMama"
+  description="How LovedByMama chooses non-toxic, organic, and natural baby and kids products — our Crunchy Checklist, material standards, and honest trade-offs."
+  canonicalPath="/about"
+>
+  <article class="mx-auto max-w-3xl px-4 sm:px-6 py-12 space-y-10">
+    <header class="space-y-3">
+      <p class="text-xs font-semibold uppercase tracking-wider text-forest">
+        About LovedByMama
+      </p>
+      <h1 class="font-serif text-4xl font-semibold text-espresso">
+        Real mothers' standards, without the greenwashing.
+      </h1>
+      <p class="text-base text-espresso-muted leading-relaxed">
+        Parents who care about materials, ingredients, and sustainability should not have to spend
+        four hours reading Amazon labels just to buy a baby bottle or a $25 birthday gift.
+        LovedByMama maintains a finite, hand-checked catalog sorted by realistic budgets.
+      </p>
+    </header>
+
+    <section id="how-we-choose" class="scroll-mt-24 space-y-4">
+      <h2 class="font-serif text-2xl font-semibold text-espresso">
+        How we choose &amp; gather feedback
+      </h2>
+      <p class="text-sm sm:text-base text-espresso-muted leading-relaxed">
+        We combine verifiable material/certification checks with recurring patterns from real
+        mothers' day-to-day experiences. A product is rarely perfect for every family — so every
+        listing explicitly documents both <strong>what mothers love</strong> and{" "}
+        <strong>honest trade-offs</strong>.
+      </p>
+
+      <div class="rounded-2xl border border-oat bg-white/90 p-6 space-y-3">
+        <h3 class="font-serif text-lg font-semibold text-forest">The Crunchy Checklist</h3>
+        <ul class="space-y-2 text-sm text-espresso-muted list-disc pl-5">
+          <li>Transparent materials or recognized certifications (GOTS, USDA Organic, FSC, EWG Verified, MADE SAFE, OEKO-TEX, GREENGUARD Gold).</li>
+          <li>Minimal plastic contact where practical — especially for heated milk, food, and baby sleep surfaces.</li>
+          <li>Fragrance-free or short, recognizable ingredient lists for skin and household care.</li>
+          <li>Strong track record from real parents, not short-lived dropship knockoffs.</li>
+          <li>Fits a clear everyday budget aisle ($15 to $150) with live pricing verified on Amazon.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="space-y-4">
+      <h2 class="font-serif text-2xl font-semibold text-espresso">
+        Certifications &amp; material badges we track
+      </h2>
+      <dl class="grid gap-3 sm:grid-cols-2">
+        {taxonomy.crunchyAttributes.map((attr) => (
+          <div class="rounded-xl border border-oat bg-sand/50 p-4">
+            <dt class="text-sm font-semibold text-forest">✓ {attr.label}</dt>
+            <dd class="mt-1 text-xs text-espresso-muted leading-relaxed">{attr.description}</dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+
+    <section class="rounded-2xl border border-oat bg-sage-pale/60 p-6 space-y-2 text-sm text-espresso-muted">
+      <h2 class="font-serif text-lg font-semibold text-espresso">Independent &amp; reader-supported</h2>
+      <p>
+        {SITE_CONFIG.affiliateDisclosureShort} Affiliate commissions never decide which products
+        pass our checklist or which trade-offs we call out. Have a product suggestion or correction?
+        Email us at{" "}
+        <a href={`mailto:${SITE_CONFIG.contactEmail}`} class="font-semibold text-forest underline">
+          {SITE_CONFIG.contactEmail}
+        </a>.
+      </p>
+    </section>
+  </article>
+</BaseLayout>

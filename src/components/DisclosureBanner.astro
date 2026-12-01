@@ -1,0 +1,12 @@
+---
+import { SITE_CONFIG } from "@engine/config";
+---
+
+<aside
+  aria-label="Affiliate disclosure"
+  class="rounded-xl border border-oat bg-sand/60 px-4 py-3 text-xs text-espresso-muted leading-relaxed"
+>
+  <strong class="text-espresso">Transparent Affiliate Note:</strong>{" "}
+  {SITE_CONFIG.affiliateDisclosureShort} {SITE_CONFIG.priceDisclaimer}{" "}
+  <a href="/disclosure" class="underline hover:text-forest">Full disclosure</a>.
+</aside>

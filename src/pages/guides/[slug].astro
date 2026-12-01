@@ -1,0 +1,146 @@
+---
+import BaseLayout from "@layouts/BaseLayout.astro";
+import ProductCard from "@components/ProductCard.astro";
+import DisclosureBanner from "@components/DisclosureBanner.astro";
+import { loadCatalogBundle } from "@engine/data-loader";
+import { filterProducts, getActiveProducts, sortProducts } from "@engine/catalog";
+import {
+  buildBreadcrumbJsonLd,
+  buildFaqJsonLd,
+  buildItemListJsonLd,
+} from "@engine/seo";
+import type { PillarGuide } from "@engine/schema";
+
+export function getStaticPaths() {
+  const { guides } = loadCatalogBundle();
+  return guides.map((guide) => ({
+    params: { slug: guide.slug },
+    props: { guide },
+  }));
+}
+
+interface Props {
+  guide: PillarGuide;
+}
+
+const { guide } = Astro.props;
+const { products, guides, taxonomy } = loadCatalogBundle();
+const active = getActiveProducts(products);
+const guideProducts = sortProducts(filterProducts(active, guide.filters), "featured").slice(0, 12);
+const relatedGuides = guide.relatedGuideSlugs
+  .map((slug) => guides.find((g) => g.slug === slug))
+  .filter(Boolean);
+
+const breadcrumbs = [
+  { name: "Home", path: "/" },
+  { name: "Guides", path: "/guides" },
+  { name: guide.shortTitle, path: `/guides/${guide.slug}` },
+];
+
+const jsonLd = [
+  buildBreadcrumbJsonLd(breadcrumbs),
+  buildFaqJsonLd(guide.faqs),
+  buildItemListJsonLd(guide.title, guideProducts),
+];
+---
+
+<BaseLayout
+  title={`${guide.title} | LovedByMama`}
+  description={guide.metaDescription}
+  canonicalPath={`/guides/${guide.slug}`}
+  jsonLd={jsonLd}
+>
+  <article class="mx-auto max-w-5xl px-4 sm:px-6 py-10 space-y-10">
+    <nav aria-label="Breadcrumb" class="text-xs text-espresso-muted flex items-center gap-2">
+      <a href="/" class="hover:text-forest">Home</a>
+      <span aria-hidden="true">/</span>
+      <a href="/guides" class="hover:text-forest">Guides</a>
+      <span aria-hidden="true">/</span>
+      <span class="text-espresso font-medium">{guide.shortTitle}</span>
+    </nav>
+
+    <header class="space-y-4">
+      <p class="text-xs font-semibold uppercase tracking-wider text-forest">
+        <span aria-hidden="true">{guide.icon}</span> Pillar Guide &middot; Updated {guide.updatedAt}
+      </p>
+      <h1 class="font-serif text-3xl sm:text-4xl font-semibold text-espresso leading-tight">
+        {guide.title}
+      </h1>
+      <p class="text-base sm:text-lg text-espresso-muted leading-relaxed">
+        {guide.intro}
+      </p>
+
+      <!-- Quick Answer Callout -->
+      <div class="rounded-2xl border border-sage-light/70 bg-sage-pale/70 p-5 sm:p-6">
+        <p class="text-xs font-semibold uppercase tracking-wider text-forest">Quick Answer</p>
+        <p class="mt-1.5 text-sm sm:text-base text-espresso leading-relaxed">
+          {guide.quickAnswer}
+        </p>
+      </div>
+    </header>
+
+    <DisclosureBanner />
+
+    <!-- Editorial Sections with Embedded Filtered Picks -->
+    {guide.sections.map((section) => {
+      const sectionPicks = section.filter
+        ? sortProducts(filterProducts(active, section.filter), "featured").slice(0, 6)
+        : [];
+      return (
+        <section class="space-y-5">
+          <div class="max-w-3xl space-y-2">
+            <h2 class="font-serif text-2xl font-semibold text-espresso">
+              {section.heading}
+            </h2>
+            <p class="text-sm sm:text-base text-espresso-muted leading-relaxed">
+              {section.body}
+            </p>
+          </div>
+          {sectionPicks.length > 0 && (
+            <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+              {sectionPicks.map((product) => (
+                <ProductCard product={product} taxonomy={taxonomy} source={`guide-${guide.slug}`} />
+              ))}
+            </div>
+          )}
+        </section>
+      );
+    })}
+
+    <!-- Parents Also Ask FAQs -->
+    <section class="rounded-2xl border border-oat bg-white/90 p-6 sm:p-8 space-y-5">
+      <h2 class="font-serif text-2xl font-semibold text-espresso">
+        Mamas also ask
+      </h2>
+      <dl class="space-y-5">
+        {guide.faqs.map((faq) => (
+          <div class="border-b border-oat/70 pb-4 last:border-0 last:pb-0">
+            <dt class="font-serif text-base font-semibold text-espresso">{faq.q}</dt>
+            <dd class="mt-1.5 text-sm text-espresso-muted leading-relaxed">{faq.a}</dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+
+    <!-- Related Guides -->
+    {relatedGuides.length > 0 && (
+      <section class="space-y-4">
+        <h2 class="font-serif text-xl font-semibold text-espresso">Keep reading</h2>
+        <div class="grid gap-4 sm:grid-cols-3">
+          {relatedGuides.map((rel) => (
+            <a
+              href={`/guides/${rel!.slug}`}
+              class="rounded-xl border border-oat bg-sand/60 p-4 hover:border-forest transition-colors"
+            >
+              <p class="font-serif font-semibold text-espresso">
+                <span aria-hidden="true" class="mr-1">{rel!.icon}</span>
+                {rel!.shortTitle}
+              </p>
+              <p class="mt-1 text-xs text-espresso-muted line-clamp-2">{rel!.metaDescription}</p>
+            </a>
+          ))}
+        </div>
+      </section>
+    )}
+  </article>
+</BaseLayout>

@@ -1,0 +1,124 @@
+---
+import BaseLayout from "@layouts/BaseLayout.astro";
+import ProductCard from "@components/ProductCard.astro";
+import DisclosureBanner from "@components/DisclosureBanner.astro";
+import { loadCatalogBundle } from "@engine/data-loader";
+import { getActiveProducts } from "@engine/catalog";
+import {
+  getIndexableProgrammaticPages,
+  type ProgrammaticPage,
+} from "@engine/programmatic";
+import {
+  buildBreadcrumbJsonLd,
+  buildFaqJsonLd,
+  buildItemListJsonLd,
+} from "@engine/seo";
+
+export function getStaticPaths() {
+  const { products, taxonomy } = loadCatalogBundle();
+  const pages = getIndexableProgrammaticPages(getActiveProducts(products), taxonomy).filter(
+    (p) => Boolean(p.ageStage),
+  );
+  return pages.map((page) => ({
+    params: {
+      budget: String(page.budgetTier),
+      category: page.category,
+      stage: page.ageStage!,
+    },
+    props: { page },
+  }));
+}
+
+interface Props {
+  page: ProgrammaticPage;
+}
+
+const { page } = Astro.props;
+const { taxonomy } = loadCatalogBundle();
+const catMeta = taxonomy.categories.find((c) => c.slug === page.category);
+const stageMeta = taxonomy.ageStages.find((s) => s.slug === page.ageStage);
+
+const breadcrumbs = [
+  { name: "Home", path: "/" },
+  { name: `Under $${page.budgetTier}`, path: `/under-${page.budgetTier}` },
+  { name: catMeta?.shortName ?? page.category, path: `/under-${page.budgetTier}/${page.category}` },
+  { name: stageMeta?.name ?? page.ageStage!, path: page.path },
+];
+
+const jsonLd = [
+  buildBreadcrumbJsonLd(breadcrumbs),
+  buildFaqJsonLd(page.faqs),
+  buildItemListJsonLd(page.h1, page.products),
+];
+---
+
+<BaseLayout
+  title={page.title}
+  description={page.metaDescription}
+  canonicalPath={page.path}
+  jsonLd={jsonLd}
+>
+  <div class="mx-auto max-w-6xl px-4 sm:px-6 py-10 space-y-8">
+    <nav aria-label="Breadcrumb" class="text-xs text-espresso-muted flex flex-wrap items-center gap-2">
+      <a href="/" class="hover:text-forest">Home</a>
+      <span aria-hidden="true">/</span>
+      <a href={`/under-${page.budgetTier}`} class="hover:text-forest">Under ${page.budgetTier}</a>
+      <span aria-hidden="true">/</span>
+      <a href={`/under-${page.budgetTier}/${page.category}`} class="hover:text-forest">
+        {catMeta?.shortName ?? page.category}
+      </a>
+      <span aria-hidden="true">/</span>
+      <span class="text-espresso font-medium">{stageMeta?.name}</span>
+    </nav>
+
+    <header class="max-w-3xl space-y-4">
+      <p class="text-xs font-semibold uppercase tracking-wider text-forest">
+        {catMeta?.icon} {stageMeta?.name} ({stageMeta?.ageRange}) &middot; {page.products.length} vetted picks
+      </p>
+      <h1 class="font-serif text-3xl sm:text-4xl font-semibold text-espresso">
+        {page.h1}
+      </h1>
+      <p class="text-base text-espresso-muted leading-relaxed">{page.intro}</p>
+
+      <div class="rounded-2xl border border-sage-light/70 bg-sage-pale/70 p-5">
+        <p class="text-xs font-semibold uppercase tracking-wider text-forest">Quick Answer</p>
+        <p class="mt-1 text-sm text-espresso leading-relaxed">{page.quickAnswer}</p>
+      </div>
+    </header>
+
+    <DisclosureBanner />
+
+    <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      {page.products.map((product) => (
+        <ProductCard
+          product={product}
+          taxonomy={taxonomy}
+          source={`prog-${page.budgetTier}-${page.category}-${page.ageStage}`}
+        />
+      ))}
+    </div>
+
+    <section class="rounded-2xl border border-oat bg-white/90 p-6 sm:p-8 space-y-4">
+      <h2 class="font-serif text-2xl font-semibold text-espresso">Frequently asked questions</h2>
+      <dl class="space-y-4">
+        {page.faqs.map((faq) => (
+          <div class="border-b border-oat/70 pb-4 last:border-0 last:pb-0">
+            <dt class="font-serif text-base font-semibold text-espresso">{faq.q}</dt>
+            <dd class="mt-1 text-sm text-espresso-muted leading-relaxed">{faq.a}</dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+
+    <nav aria-label="Related aisles" class="flex flex-wrap gap-2 pt-2">
+      {page.adjacentLinks.map((link) => (
+        <a
+          href={link.href}
+          class="rounded-full border border-oat bg-sand/70 px-4 py-2 text-xs font-semibold text-espresso hover:border-forest hover:text-forest transition-colors"
+        >
+          {link.label} &rarr;
+        </a>
+      ))}
+    </nav>
+  </div>
+</BaseLayout>

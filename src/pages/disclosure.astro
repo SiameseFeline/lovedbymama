@@ -1,0 +1,34 @@
+---
+import BaseLayout from "@layouts/BaseLayout.astro";
+import { SITE_CONFIG } from "@engine/config";
+---
+
+<BaseLayout
+  title="Affiliate Disclosure | LovedByMama"
+  description="How LovedByMama earns commissions through the Amazon Associates Program while keeping recommendations independent and honest."
+  canonicalPath="/disclosure"
+>
+  <article class="mx-auto max-w-3xl px-4 sm:px-6 py-12 space-y-6">
+    <h1 class="font-serif text-4xl font-semibold text-espresso">
+      Amazon Affiliate Disclosure
+    </h1>
+    <p class="text-base text-espresso-muted leading-relaxed">
+      {SITE_CONFIG.affiliateDisclosureFull}
+    </p>
+    <div class="rounded-2xl border border-oat bg-white/90 p-6 space-y-4 text-sm text-espresso-muted leading-relaxed">
+      <h2 class="font-serif text-xl font-semibold text-espresso">What this means for you</h2>
+      <ul class="space-y-2 list-disc pl-5">
+        <li>Clicking an Amazon link on LovedByMama never increases the price you pay.</li>
+        <li>We do not accept paid placements to add products to our catalog or hide negative trade-offs.</li>
+        <li>Budget tiers on LovedByMama (such as &ldquo;Under $30&rdquo;) are editorial guidance based on typical everyday pricing. {SITE_CONFIG.priceDisclaimer}</li>
+        <li>{SITE_CONFIG.healthDisclaimer}</li>
+      </ul>
+    </div>
+    <p class="text-sm text-espresso-muted">
+      Questions about our links or editorial independence? Contact{" "}
+      <a href={`mailto:${SITE_CONFIG.contactEmail}`} class="text-forest underline">
+        {SITE_CONFIG.contactEmail}
+      </a>.
+    </p>
+  </article>
+</BaseLayout>

@@ -1,0 +1,19 @@
+name = "lovedbymama"
+compatibility_date = "2025-04-01"
+pages_build_output_dir = "dist"
+
+[vars]
+PUBLIC_SITE_URL = "https://lovedbymama.com"
+AMAZON_ASSOCIATES_TAG = "lovedbymama-20"
+
+# Optional Cloudflare KV namespaces for edge analytics and weekly picks subscribers.
+# Uncomment and replace IDs after running `wrangler kv namespace create SUBSCRIBERS`
+# and `wrangler kv namespace create CLICK_EVENTS`.
+#
+# [[kv_namespaces]]
+# binding = "SUBSCRIBERS"
+# id = "YOUR_SUBSCRIBERS_KV_ID"
+#
+# [[kv_namespaces]]
+# binding = "CLICK_EVENTS"
+# id = "YOUR_CLICK_EVENTS_KV_ID"

@@ -1,0 +1,39 @@
+---
+import BaseLayout from "@layouts/BaseLayout.astro";
+import { SITE_CONFIG } from "@engine/config";
+---
+
+<BaseLayout
+  title="Privacy Policy | LovedByMama"
+  description="Privacy-respecting data practices for LovedByMama.com."
+  canonicalPath="/privacy"
+>
+  <article class="mx-auto max-w-3xl px-4 sm:px-6 py-12 space-y-6 text-sm sm:text-base text-espresso-muted leading-relaxed">
+    <h1 class="font-serif text-4xl font-semibold text-espresso">Privacy Policy</h1>
+    <p>
+      LovedByMama.com is built to be fast, lightweight, and privacy-respecting. We do not sell
+      personal data or run invasive ad-retargeting pixels.
+    </p>
+    <h2 class="font-serif text-2xl font-semibold text-espresso">Email Newsletter</h2>
+    <p>
+      If you subscribe to our weekly Mama Picks email, we store your email address solely to send
+      periodic curated product updates. You can unsubscribe at any time with one click or by
+      emailing{" "}
+      <a href={`mailto:${SITE_CONFIG.contactEmail}`} class="text-forest underline">
+        {SITE_CONFIG.contactEmail}
+      </a>.
+    </p>
+    <h2 class="font-serif text-2xl font-semibold text-espresso">Outbound Affiliate Links</h2>
+    <p>
+      When you click an outbound product link to Amazon, our redirect records an anonymized click
+      count (product slug, budget tier, and timestamp — no personal profile) so we know which
+      guides help parents most. Once you arrive on Amazon.com, Amazon's own privacy policy and
+      cookie notice apply.
+    </p>
+    <h2 class="font-serif text-2xl font-semibold text-espresso">Hosting &amp; Infrastructure</h2>
+    <p>
+      LovedByMama.com is served over Cloudflare's global edge network, which processes standard
+      HTTP request metadata to protect against abuse and deliver fast pages.
+    </p>
+  </article>
+</BaseLayout>

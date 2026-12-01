@@ -1,0 +1,225 @@
+[
+  {
+    "slug": "best-natural-toys-by-age",
+    "title": "Best Natural & Non-Toxic Toys by Age (2026)",
+    "shortTitle": "Natural Toys by Age",
+    "metaDescription": "Mama-vetted wooden, natural rubber, and open-ended non-toxic toys from newborn through big kids — sorted by stage and budget.",
+    "quickAnswer": "Match natural toys to how your child plays right now: natural rubber teethers and wooden rattles for babies, solid-wood stackers and beeswax crayons for toddlers, and open-ended magnetic or wooden builders for preschoolers and big kids.",
+    "intro": "Plastic toys with flashing lights tend to get ignored after a week and clutter the living room for years. Solid wood, natural rubber, and simple open-ended sets hold up across siblings and stay safer when everything ends up in a baby's mouth. Here is our age-by-age shortlist, with honest trade-offs on weight, price, and cleanup.",
+    "icon": "🪵",
+    "sections": [
+      {
+        "heading": "Newborns & Infants (0–12 months): Mouth-Safe First Toys",
+        "body": "When everything goes straight into the mouth, stick to 100% Hevea natural rubber and unfinished or plant-oiled hardwood. Skip painted knockoffs with unknown coatings.",
+        "filter": { "categories": ["non-toxic-toys"], "ageStages": ["newborn", "infants"] }
+      },
+      {
+        "heading": "Toddlers (1–3 years): Stackers, Push Toys & Beeswax Art",
+        "body": "Toddlers thrive on cause-and-effect play that does not require batteries. Look for FSC-certified wood, water-based stains, and pure beeswax crayons that resist snapping.",
+        "filter": { "categories": ["non-toxic-toys"], "ageStages": ["toddlers"] }
+      },
+      {
+        "heading": "Preschoolers & Big Kids (3–10 years): Open-Ended Builds & Games",
+        "body": "Heirloom wooden blocks, balance boards, and strategy board games grow with kids and double as gifts grandparents feel good giving.",
+        "filter": { "categories": ["non-toxic-toys"], "ageStages": ["preschoolers", "big-kids"] }
+      }
+    ],
+    "filters": { "categories": ["non-toxic-toys"] },
+    "faqs": [
+      {
+        "q": "Are all wooden toys on Amazon automatically non-toxic?",
+        "a": "No. Cheap unbranded wooden toys can use questionable glues or lead-risk paints. We stick to established brands that publish water-based finish details, FSC sourcing, or ASTM/EN71 safety testing."
+      },
+      {
+        "q": "How do I clean unfinished wood or natural rubber toys?",
+        "a": "Wipe with a damp cloth and mild castile soap, then air dry completely. Never soak wooden toys or run natural rubber teethers through a dishwasher, which degrades both materials."
+      },
+      {
+        "q": "What is the best budget tier for non-toxic birthday gifts?",
+        "a": "Under $30 is the sweet spot for solid-wood puzzles, beeswax crayons, and classic games; Under $50 opens up multi-piece building sets and wooden play kitchens accessories."
+      }
+    ],
+    "relatedGuideSlugs": ["best-by-budget", "organic-baby-shower-gifts", "non-toxic-baby-essentials"],
+    "updatedAt": "2026-12-01"
+  },
+  {
+    "slug": "non-toxic-baby-essentials",
+    "title": "Non-Toxic Baby Essentials: The Minimalist Crunchy Registry (2026)",
+    "shortTitle": "Non-Toxic Baby Essentials",
+    "metaDescription": "Skip the 200-item registry clutter. These mama-vetted glass bottles, GOTS organic basics, and clean skincare picks cover what actually matters.",
+    "quickAnswer": "Prioritize the three things that touch your baby longest every day: sleep surfaces (GOTS organic cotton), feeding (borosilicate glass or silicone), and skin care (fragrance-free, EWG-verified formulas).",
+    "intro": "You do not need to replace every object in your house to build a lower-tox nursery. Focus your budget where exposure is highest: heated milk and food, 12+ hours of daily sleep contact, and newborn skin. Every pick below is hand-checked and notes where a crunchy swap is worth it — and where the trade-offs show up.",
+    "icon": "🌱",
+    "sections": [
+      {
+        "heading": "Feeding Without Hot Plastic",
+        "body": "Warming milk in borosilicate glass bottles and storing purees in glass or stainless eliminates the highest-heat plastic contact in a baby's routine.",
+        "filter": { "categories": ["feeding-bottles"], "ageStages": ["newborn", "infants"] }
+      },
+      {
+        "heading": "Breathable Sleep & Nursery Basics",
+        "body": "Babies spend more than half their first year sleeping. GOTS organic cotton sheets and wool-blend sleep sacks keep synthetic fabrics and flame-retardant coatings away from skin.",
+        "filter": { "categories": ["natural-sleep-nursery"], "ageStages": ["newborn", "infants"] }
+      },
+      {
+        "heading": "Gentle, Fragrance-Free Skin & Bath",
+        "body": "Newborn skin rarely needs more than warm water, a gentle fragrance-free wash, and a clean barrier balm with short, recognizable ingredients.",
+        "filter": { "categories": ["clean-skincare-bath"], "ageStages": ["newborn", "infants"] }
+      }
+    ],
+    "filters": { "ageStages": ["newborn", "infants"] },
+    "faqs": [
+      {
+        "q": "Where should I spend more vs. save on a non-toxic baby registry?",
+        "a": "Spend on sleep surfaces, glass feeding sets, and fragrance-free daily skincare. Save on newborn clothes they outgrow in weeks — basic GOTS organic multipacks under $30 work great."
+      },
+      {
+        "q": "Are glass baby bottles allowed at daycare?",
+        "a": "Some daycares disallow glass. If yours does, silicone-sleeved glass bottles or 18/8 stainless steel bottles are the most common compliant alternative."
+      }
+    ],
+    "relatedGuideSlugs": ["clean-feeding-and-bottles", "non-toxic-nursery-sleep-guide", "organic-baby-shower-gifts"],
+    "updatedAt": "2026-12-01"
+  },
+  {
+    "slug": "best-by-budget",
+    "title": "Best Non-Toxic Kids & Baby Picks at Every Budget (2026)",
+    "shortTitle": "Picks by Budget",
+    "metaDescription": "Shop clean, non-toxic baby and kids favorites by exact budget: Under $15, Under $30, Under $50, Under $100, and Under $150.",
+    "quickAnswer": "Under $15 covers clean bath and snack swaps; Under $30 is the everyday gift sweet spot; Under $50 handles baby shower heroes; Under $100 and Under $150 cover nursery anchors and heirloom wooden sets.",
+    "intro": "Most parents shop with a number in mind — whether it is a $25 birthday gift, a $50 baby shower budget, or a $15 clean swap in this week's cart. Use this guide to jump straight to the strongest mama-vetted picks in every aisle.",
+    "icon": "💸",
+    "sections": [
+      {
+        "heading": "Under $15 & Under $30: Everyday Clean Swaps",
+        "body": "High-impact swaps like stainless straw cups, natural rubber bath toys, organic snacks, and fragrance-free washes that make going lower-tox approachable.",
+        "filter": { "budgetMax": 30 }
+      },
+      {
+        "heading": "Under $50: Shower & Birthday Heroes",
+        "body": "Durable wooden toys, GOTS crib sheets, and insulated stainless lunch kits that feel generous without overspending.",
+        "filter": { "budgetTier": 50 }
+      },
+      {
+        "heading": "Under $100 & Under $150: Worth-It Investments",
+        "body": "Heirloom balance bikes, wool sleep sacks, nursery HEPA purifiers, and organic bedding anchors built to last for years.",
+        "filter": { "budgetTier": 100 }
+      }
+    ],
+    "filters": { "featuredOnly": true },
+    "faqs": [
+      {
+        "q": "How do you decide which budget aisle a product belongs in?",
+        "a": "We place each item in the tier that reflects its typical everyday Amazon price. Because Amazon prices fluctuate, every link takes you directly to Amazon for live pricing."
+      },
+      {
+        "q": "Can I build a clean baby shower gift under $30?",
+        "a": "Yes — pairing a natural rubber teether or wooden rattle with a fragrance-free baby balm or organic muslin swaddle easily stays under $30."
+      }
+    ],
+    "relatedGuideSlugs": ["best-natural-toys-by-age", "organic-baby-shower-gifts", "non-toxic-baby-essentials"],
+    "updatedAt": "2026-12-01"
+  },
+  {
+    "slug": "clean-feeding-and-bottles",
+    "title": "Plastic-Free Feeding & Glass Bottles Guide (2026)",
+    "shortTitle": "Clean Feeding & Bottles",
+    "metaDescription": "Borosilicate glass bottles, stainless steel toddler cups, and platinum silicone plates — vetted for parents avoiding hot plastic.",
+    "quickAnswer": "Start with borosilicate glass bottles for newborns, transition to 18/8 stainless steel straw cups and platinum silicone suction plates for solids, and pack stainless bento boxes for preschool.",
+    "intro": "Heat and acidic foods accelerate wear on plastic dishware. Swapping to glass, stainless steel, and true platinum silicone is one of the simplest, highest-impact changes crunchy parents make — and these picks survive real toddler drops.",
+    "icon": "🍼",
+    "sections": [
+      {
+        "heading": "Borosilicate Glass & Stainless Bottles",
+        "body": "Thermal-shock-resistant glass handles bottle warmers and dishwashers cleanly without holding onto milk odors.",
+        "filter": { "categories": ["feeding-bottles"], "ageStages": ["newborn", "infants"] }
+      },
+      {
+        "heading": "Toddler Cups, Plates & Stainless Lunchboxes",
+        "body": "Unbreakable 18/8 stainless steel cups and bento boxes skip plastic liners while surviving backpacks and high-chair drops.",
+        "filter": { "categories": ["feeding-bottles"], "ageStages": ["toddlers", "preschoolers", "big-kids"] }
+      }
+    ],
+    "filters": { "categories": ["feeding-bottles"] },
+    "faqs": [
+      {
+        "q": "Why does silicone sometimes taste like soap?",
+        "a": "Conventional scented dish pods leave fragrance residue on porous silicone. Switching to a fragrance-free dishwasher detergent or boiling silicone briefly in vinegar water removes soap taste."
+      },
+      {
+        "q": "Is borosilicate glass safe to heat from the fridge?",
+        "a": "Borosilicate glass handles temperature swings much better than soda-lime glass, though gradual warming in a bowl of warm water is still gentlest on both milk and glass."
+      }
+    ],
+    "relatedGuideSlugs": ["non-toxic-baby-essentials", "best-by-budget", "non-toxic-nursery-sleep-guide"],
+    "updatedAt": "2026-12-01"
+  },
+  {
+    "slug": "organic-baby-shower-gifts",
+    "title": "Thoughtful Organic & Non-Toxic Baby Shower Gifts (2026)",
+    "shortTitle": "Organic Baby Shower Gifts",
+    "metaDescription": "Gift-ready organic cotton sets, wooden keepsakes, and clean baby essentials at every budget from $15 to $150.",
+    "quickAnswer": "The best crunchy baby shower gifts pair daily usefulness with clear certifications: GOTS organic swaddles, borosilicate bottle starter kits, natural rubber teethers, or a merino sleep sack.",
+    "intro": "If you are shopping for a health-conscious expecting mama, skipping synthetic-fragrance gift baskets and plastic rattles makes your gift stand out immediately. Every option below is practical, genuinely clean, and sorted by budget.",
+    "icon": "🎁",
+    "sections": [
+      {
+        "heading": "Ready-to-Wrap Gift Sets & Bundles",
+        "body": "Cohesive sets that feel special right out of the box without filler items parents end up donating.",
+        "filter": { "categories": ["gift-sets-bundles"] }
+      },
+      {
+        "heading": "Practical Organic Registry Staples",
+        "body": "Daily-use newborn picks in GOTS organic cotton, natural wood, and clean glass that new parents reach for at 2 a.m.",
+        "filter": { "ageStages": ["newborn"], "budgetMax": 50 }
+      }
+    ],
+    "filters": { "categories": ["gift-sets-bundles", "natural-sleep-nursery"] },
+    "faqs": [
+      {
+        "q": "What is a safe gift if I do not know the parents' exact brand preferences?",
+        "a": "GOTS organic burp cloths, natural rubber teethers, and classic solid-wood toys are universally appreciated and rarely clash with feeding or diaper routines."
+      },
+      {
+        "q": "Should I buy skincare for a baby shower?",
+        "a": "Only if it is fragrance-free and EWG Verified or MADE SAFE — many crunchy parents avoid scented washes entirely for newborns."
+      }
+    ],
+    "relatedGuideSlugs": ["non-toxic-baby-essentials", "best-by-budget", "best-natural-toys-by-age"],
+    "updatedAt": "2026-12-01"
+  },
+  {
+    "slug": "non-toxic-nursery-sleep-guide",
+    "title": "Non-Toxic Nursery & Natural Sleep Essentials (2026)",
+    "shortTitle": "Natural Sleep & Nursery",
+    "metaDescription": "GOTS organic crib sheets, wool sleep sacks, and true-HEPA nursery air purifiers vetted for cleaner baby sleep spaces.",
+    "quickAnswer": "Focus on breathable GOTS organic cotton sheets, temperature-regulating organic cotton or merino sleep sacks, a waterproof pad without PVC/vinyl, and a quiet true-HEPA purifier without ozone ionizers.",
+    "intro": "Because babies sleep 12 to 16 hours a day with their faces inches from crib textiles, the nursery is the highest-leverage room for clean materials. Here are the sleep and air essentials crunchy mamas actually keep using.",
+    "icon": "🌙",
+    "sections": [
+      {
+        "heading": "Organic Sheets, Pads & Sleep Sacks",
+        "body": "Breathable natural fibers help regulate temperature without polyester fleece or chemical flame retardants.",
+        "filter": { "categories": ["natural-sleep-nursery"] }
+      },
+      {
+        "heading": "Clean Laundry & Nursery Air Care",
+        "body": "Pairing organic bedding with fragrance-free laundry detergent keeps irritating residues off newborn skin.",
+        "filter": { "categories": ["sustainable-household"], "ageStages": ["newborn", "infants"] }
+      }
+    ],
+    "filters": { "categories": ["natural-sleep-nursery"] },
+    "faqs": [
+      {
+        "q": "Are merino wool sleep sacks too warm for summer?",
+        "a": "Lightweight merino regulates temperature across seasons better than polyester fleece, though many parents still prefer a 0.5 TOG organic cotton sack in hot summer bedrooms."
+      },
+      {
+        "q": "What should I avoid in a nursery air purifier?",
+        "a": "Avoid purifiers with ozone-producing ionizers (or ensure any ionizer is permanently off). Look for a sealed true-HEPA filter with replaceable carbon filtration."
+      }
+    ],
+    "relatedGuideSlugs": ["non-toxic-baby-essentials", "organic-baby-shower-gifts", "clean-feeding-and-bottles"],
+    "updatedAt": "2026-12-01"
+  }
+]

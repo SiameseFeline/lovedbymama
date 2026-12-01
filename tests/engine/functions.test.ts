@@ -1,0 +1,73 @@
+import { describe, expect, it } from "vitest";
+import { handleClickRedirect } from "../../functions/api/t";
+import { handleSubscribe } from "../../functions/api/subscribe";
+import { handleSearchRequest } from "../../functions/api/search";
+import { handleHealthRequest } from "../../functions/api/health";
+
+describe("Cloudflare Pages Functions API", () => {
+  it("redirects valid catalog slugs via /api/t and blocks unknown slugs (no open redirect)", async () => {
+    const req = new Request(
+      "https://lovedbymama.com/api/t?slug=philips-avent-natural-glass-bottles&src=product",
+    );
+    const res = await handleClickRedirect(req, { AMAZON_ASSOCIATES_TAG: "lbm-test-20" });
+    expect(res.status).toBe(302);
+    expect(res.headers.get("location")).toBe(
+      "https://www.amazon.com/dp/B098Y7K9G2?tag=lbm-test-20&linkCode=ll1",
+    );
+    expect(res.headers.get("x-robots-tag")).toContain("noindex");
+
+    const badReq = new Request("https://lovedbymama.com/api/t?slug=https://evil.com");
+    const badRes = await handleClickRedirect(badReq, {});
+    expect(badRes.status).toBe(404);
+  });
+
+  it("validates and accepts newsletter subscriptions via /api/subscribe", async () => {
+    const saved = new Map<string, string>();
+    const fakeKv = {
+      put: async (key: string, value: string) => {
+        saved.set(key, value);
+      },
+    } as unknown as KVNamespace;
+
+    const validReq = new Request("https://lovedbymama.com/api/subscribe", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ email: "Mama@Example.com", source: "homepage" }),
+    });
+    const okRes = await handleSubscribe(validReq, { SUBSCRIBERS: fakeKv });
+    expect(okRes.status).toBe(200);
+    const okBody = (await okRes.json()) as { ok: boolean; persisted: boolean };
+    expect(okBody.ok).toBe(true);
+    expect(okBody.persisted).toBe(true);
+    expect(saved.has("sub:mama@example.com")).toBe(true);
+
+    const invalidReq = new Request("https://lovedbymama.com/api/subscribe", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ email: "not-an-email" }),
+    });
+    const errRes = await handleSubscribe(invalidReq, {});
+    expect(errRes.status).toBe(400);
+  });
+
+  it("returns filtered JSON search results from /api/search", async () => {
+    const req = new Request(
+      "https://lovedbymama.com/api/search?q=beeswax&budget=30",
+    );
+    const res = handleSearchRequest(req);
+    expect(res.status).toBe(200);
+    const data = (await res.json()) as { ok: boolean; count: number; results: { slug: string }[] };
+    expect(data.ok).toBe(true);
+    expect(data.count).toBeGreaterThan(0);
+    expect(data.results.some((r) => r.slug.includes("beeswax"))).toBe(true);
+  });
+
+  it("reports healthy catalog telemetry from /api/health", async () => {
+    const res = handleHealthRequest();
+    expect(res.status).toBe(200);
+    const body = (await res.json()) as { ok: boolean; activeProducts: number; pillarGuides: number };
+    expect(body.ok).toBe(true);
+    expect(body.activeProducts).toBeGreaterThanOrEqual(60);
+    expect(body.pillarGuides).toBe(6);
+  });
+});

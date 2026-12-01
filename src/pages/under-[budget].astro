@@ -1,0 +1,215 @@
+---
+import BaseLayout from "@layouts/BaseLayout.astro";
+import ProductCard from "@components/ProductCard.astro";
+import DisclosureBanner from "@components/DisclosureBanner.astro";
+import { loadCatalogBundle } from "@engine/data-loader";
+import {
+  filterProducts,
+  getActiveProducts,
+  getAdjacentBudgetTiers,
+  sortProducts,
+} from "@engine/catalog";
+import { getIndexableProgrammaticPages } from "@engine/programmatic";
+import { buildBreadcrumbJsonLd, buildItemListJsonLd } from "@engine/seo";
+import type { BudgetTierMeta } from "@engine/schema";
+
+export function getStaticPaths() {
+  const { taxonomy } = loadCatalogBundle();
+  return taxonomy.budgetTiers.map((tierMeta) => ({
+    params: { budget: String(tierMeta.tier) },
+    props: { tierMeta },
+  }));
+}
+
+interface Props {
+  tierMeta: BudgetTierMeta;
+}
+
+const { tierMeta } = Astro.props;
+const { products, taxonomy } = loadCatalogBundle();
+const active = getActiveProducts(products);
+const tierProducts = sortProducts(
+  filterProducts(active, { budgetTier: tierMeta.tier }),
+  "featured",
+);
+const adjacent = getAdjacentBudgetTiers(tierMeta.tier);
+const childPages = getIndexableProgrammaticPages(active, taxonomy).filter(
+  (p) => p.budgetTier === tierMeta.tier && !p.ageStage,
+);
+
+const breadcrumbs = [
+  { name: "Home", path: "/" },
+  { name: tierMeta.label, path: `/${tierMeta.slug}` },
+];
+
+const jsonLd = [
+  buildBreadcrumbJsonLd(breadcrumbs),
+  buildItemListJsonLd(`Non-Toxic Kids & Baby Picks ${tierMeta.label}`, tierProducts),
+];
+---
+
+<BaseLayout
+  title={`Non-Toxic Baby & Kids Picks ${tierMeta.label} | LovedByMama`}
+  description={`${tierProducts.length} mama-vetted organic, glass, wood, and clean-ingredient picks typically ${tierMeta.label.toLowerCase()} on Amazon.`}
+  canonicalPath={`/${tierMeta.slug}`}
+  jsonLd={jsonLd}
+>
+  <div class="mx-auto max-w-6xl px-4 sm:px-6 py-10 space-y-8">
+    <nav aria-label="Breadcrumb" class="text-xs text-espresso-muted flex items-center gap-2">
+      <a href="/" class="hover:text-forest">Home</a>
+      <span aria-hidden="true">/</span>
+      <span class="text-espresso font-medium">{tierMeta.label}</span>
+    </nav>
+
+    <header class="max-w-3xl space-y-3">
+      <p class="text-xs font-semibold uppercase tracking-wider text-forest">
+        Budget Aisle &middot; {tierProducts.length} mama-vetted picks
+      </p>
+      <h1 class="font-serif text-4xl font-semibold text-espresso">
+        Non-Toxic Picks {tierMeta.label}
+      </h1>
+      <p class="text-base text-espresso-muted leading-relaxed">
+        {tierMeta.aisleIntro}
+      </p>
+    </header>
+
+    <DisclosureBanner />
+
+    <!-- Interactive Filter Bar -->
+    <section
+      class="rounded-2xl border border-oat bg-white/90 p-4 sm:p-5 flex flex-wrap items-center gap-3"
+      aria-label="Filter picks"
+    >
+      <div class="flex items-center gap-2">
+        <label for="filter-category" class="text-xs font-semibold text-espresso">Category</label>
+        <select
+          id="filter-category"
+          class="rounded-lg border border-oat bg-cream px-3 py-1.5 text-xs text-espresso"
+        >
+          <option value="">All categories</option>
+          {taxonomy.categories.map((cat) => (
+            <option value={cat.slug}>{cat.name}</option>
+          ))}
+        </select>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <label for="filter-stage" class="text-xs font-semibold text-espresso">Stage</label>
+        <select
+          id="filter-stage"
+          class="rounded-lg border border-oat bg-cream px-3 py-1.5 text-xs text-espresso"
+        >
+          <option value="">All ages &amp; stages</option>
+          {taxonomy.ageStages.map((stage) => (
+            <option value={stage.slug}>{stage.name} ({stage.ageRange})</option>
+          ))}
+        </select>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <label for="filter-sort" class="text-xs font-semibold text-espresso">Sort</label>
+        <select
+          id="filter-sort"
+          class="rounded-lg border border-oat bg-cream px-3 py-1.5 text-xs text-espresso"
+        >
+          <option value="featured">Mama favorites</option>
+          <option value="title">Alphabetical (A–Z)</option>
+        </select>
+      </div>
+
+      <p id="filter-count" class="ml-auto text-xs font-medium text-forest">
+        Showing {tierProducts.length} picks
+      </p>
+    </section>
+
+    <!-- Product Grid -->
+    <div id="product-grid" class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      {tierProducts.map((product) => (
+        <ProductCard product={product} taxonomy={taxonomy} source={tierMeta.slug} />
+      ))}
+    </div>
+
+    <p id="filter-empty" class="hidden rounded-xl border border-oat bg-sand/60 p-6 text-center text-sm text-espresso-muted">
+      No picks in this exact aisle match both filters. Try clearing one filter or browsing adjacent budget aisles below.
+    </p>
+
+    <!-- Programmatic Long-Tail Links for this Budget -->
+    {childPages.length > 0 && (
+      <section class="rounded-2xl border border-oat bg-sand/60 p-6 space-y-4">
+        <h2 class="font-serif text-xl font-semibold text-espresso">
+          Narrow down {tierMeta.label} by category
+        </h2>
+        <div class="flex flex-wrap gap-2">
+          {childPages.map((page) => {
+            const cat = taxonomy.categories.find((c) => c.slug === page.category);
+            return (
+              <a
+                href={page.path}
+                class="rounded-full border border-oat bg-white px-3.5 py-1.5 text-xs font-medium text-espresso hover:border-forest hover:text-forest transition-colors"
+              >
+                {cat?.icon} {cat?.shortName} under ${tierMeta.tier} ({page.products.length})
+              </a>
+            );
+          })}
+        </div>
+      </section>
+    )}
+
+    <!-- Adjacent Budget Tiers -->
+    <nav aria-label="Adjacent budget aisles" class="flex flex-wrap items-center justify-between gap-4 border-t border-oat pt-6 text-sm font-semibold text-forest">
+      {adjacent.lower ? (
+        <a href={`/under-${adjacent.lower}`} class="hover:underline">
+          &larr; Shop Under ${adjacent.lower}
+        </a>
+      ) : (
+        <span></span>
+      )}
+      {adjacent.higher && (
+        <a href={`/under-${adjacent.higher}`} class="hover:underline">
+          Shop Under ${adjacent.higher} &rarr;
+        </a>
+      )}
+    </nav>
+  </div>
+
+  <script>
+    const catSel = document.getElementById("filter-category") as HTMLSelectElement | null;
+    const stageSel = document.getElementById("filter-stage") as HTMLSelectElement | null;
+    const sortSel = document.getElementById("filter-sort") as HTMLSelectElement | null;
+    const grid = document.getElementById("product-grid");
+    const countEl = document.getElementById("filter-count");
+    const emptyEl = document.getElementById("filter-empty");
+
+    if (catSel && stageSel && sortSel && grid && countEl && emptyEl) {
+      const cards = Array.from(grid.querySelectorAll<HTMLElement>("[data-product-card]"));
+      const apply = () => {
+        const cat = catSel.value;
+        const stage = stageSel.value;
+        const sort = sortSel.value;
+
+        const visible: HTMLElement[] = [];
+        for (const card of cards) {
+          const cats = (card.dataset.categories ?? "").split(",");
+          const stages = (card.dataset.stages ?? "").split(",");
+          const matchCat = !cat || cats.includes(cat);
+          const matchStage = !stage || stages.includes(stage);
+          const show = matchCat && matchStage;
+          card.classList.toggle("hidden", !show);
+          if (show) visible.push(card);
+        }
+
+        if (sort === "title") {
+          visible.sort((a, b) => (a.dataset.title ?? "").localeCompare(b.dataset.title ?? ""));
+          visible.forEach((el) => grid.appendChild(el));
+        }
+
+        countEl.textContent = `Showing ${visible.length} pick${visible.length === 1 ? "" : "s"}`;
+        emptyEl.classList.toggle("hidden", visible.length > 0);
+      };
+
+      catSel.addEventListener("change", apply);
+      stageSel.addEventListener("change", apply);
+      sortSel.addEventListener("change", apply);
+    }
+  </script>
+</BaseLayout>

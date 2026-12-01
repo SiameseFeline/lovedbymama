@@ -1,0 +1,91 @@
+---
+import BaseLayout from "@layouts/BaseLayout.astro";
+import { loadCatalogBundle } from "@engine/data-loader";
+import { getActiveProducts } from "@engine/catalog";
+import { getIndexableProgrammaticPages } from "@engine/programmatic";
+
+const { products, guides, taxonomy } = loadCatalogBundle();
+const active = getActiveProducts(products);
+const programmatic = getIndexableProgrammaticPages(active, taxonomy);
+const catBudgetPages = programmatic.filter((p) => !p.ageStage);
+const stagePages = programmatic.filter((p) => Boolean(p.ageStage));
+---
+
+<BaseLayout
+  title="Non-Toxic Baby & Kids Buying Guides | LovedByMama"
+  description="Editorial pillar guides and budget-sorted shortlists for crunchy, health-conscious mothers — organized by age, budget, and room."
+  canonicalPath="/guides"
+>
+  <div class="mx-auto max-w-6xl px-4 sm:px-6 py-10 space-y-12">
+    <header class="max-w-3xl space-y-3">
+      <p class="text-xs font-semibold uppercase tracking-wider text-forest">
+        Editorial Guides &amp; Shortlists
+      </p>
+      <h1 class="font-serif text-4xl font-semibold text-espresso">
+        Crunchy Buying Guides
+      </h1>
+      <p class="text-base text-espresso-muted leading-relaxed">
+        Start with a pillar guide for the big picture, or jump directly into a budget-and-stage
+        shortlist below. Every product linked here passes our Crunchy Checklist and includes honest
+        trade-offs.
+      </p>
+    </header>
+
+    <!-- Pillar Guides -->
+    <section class="grid gap-6 md:grid-cols-2">
+      {guides.map((guide) => (
+        <a
+          href={`/guides/${guide.slug}`}
+          class="group flex flex-col justify-between rounded-2xl border border-oat bg-white/90 p-6 shadow-xs hover:border-forest hover:shadow-md transition-all"
+        >
+          <div>
+            <span class="text-2xl" aria-hidden="true">{guide.icon}</span>
+            <h2 class="mt-2 font-serif text-2xl font-semibold text-espresso group-hover:text-forest transition-colors">
+              {guide.title}
+            </h2>
+            <p class="mt-2 text-sm text-espresso-muted leading-relaxed">
+              {guide.metaDescription}
+            </p>
+          </div>
+          <p class="mt-5 text-sm font-semibold text-forest">
+            Read guide <span aria-hidden="true">&rarr;</span>
+          </p>
+        </a>
+      ))}
+    </section>
+
+    <!-- Programmatic Category x Budget Shortlists -->
+    <section class="space-y-4">
+      <h2 class="font-serif text-2xl font-semibold text-espresso">
+        Shortlists by Budget &amp; Category ({catBudgetPages.length})
+      </h2>
+      <div class="flex flex-wrap gap-2">
+        {catBudgetPages.map((page) => (
+          <a
+            href={page.path}
+            class="rounded-full border border-oat bg-white px-3.5 py-1.5 text-xs font-medium text-espresso hover:border-forest hover:text-forest transition-colors"
+          >
+            {page.h1} ({page.products.length})
+          </a>
+        ))}
+      </div>
+    </section>
+
+    <!-- Programmatic Stage Shortlists -->
+    <section class="space-y-4">
+      <h2 class="font-serif text-2xl font-semibold text-espresso">
+        By Age Stage &amp; Budget ({stagePages.length} vetted shortlists)
+      </h2>
+      <div class="flex flex-wrap gap-2">
+        {stagePages.slice(0, 48).map((page) => (
+          <a
+            href={page.path}
+            class="rounded-full border border-oat bg-sand/60 px-3.5 py-1.5 text-xs font-medium text-espresso hover:border-forest hover:text-forest transition-colors"
+          >
+            {page.h1}
+          </a>
+        ))}
+      </div>
+    </section>
+  </div>
+</BaseLayout>

@@ -1,0 +1,113 @@
+---
+import BaseLayout from "@layouts/BaseLayout.astro";
+import ProductCard from "@components/ProductCard.astro";
+import DisclosureBanner from "@components/DisclosureBanner.astro";
+import { loadCatalogBundle } from "@engine/data-loader";
+import { getActiveProducts, sortProducts } from "@engine/catalog";
+import { buildItemListJsonLd } from "@engine/seo";
+
+const { products, taxonomy } = loadCatalogBundle();
+const allProducts = sortProducts(getActiveProducts(products), "featured");
+const jsonLd = [buildItemListJsonLd("Complete LovedByMama Vetted Catalog", allProducts)];
+---
+
+<BaseLayout
+  title={`Complete List: All ${allProducts.length} Non-Toxic Baby & Kids Picks | LovedByMama`}
+  description={`Browse all ${allProducts.length} mama-vetted organic, glass, wood, and clean-ingredient baby and kids picks — filterable by budget, category, and age stage.`}
+  canonicalPath="/complete-list"
+  jsonLd={jsonLd}
+>
+  <div class="mx-auto max-w-6xl px-4 sm:px-6 py-10 space-y-8">
+    <header class="max-w-3xl space-y-3">
+      <p class="text-xs font-semibold uppercase tracking-wider text-forest">
+        Master Vetted Catalog &middot; {allProducts.length} active picks
+      </p>
+      <h1 class="font-serif text-4xl font-semibold text-espresso">
+        The Complete LovedByMama List
+      </h1>
+      <p class="text-base text-espresso-muted leading-relaxed">
+        Every product that passed our Crunchy Checklist, in one place. Filter by budget cap,
+        category, or child's stage to build a clean registry or gift cart in minutes.
+      </p>
+    </header>
+
+    <DisclosureBanner />
+
+    <section class="rounded-2xl border border-oat bg-white/90 p-4 sm:p-5 flex flex-wrap items-center gap-3">
+      <div class="flex items-center gap-2">
+        <label for="ml-budget" class="text-xs font-semibold text-espresso">Max budget</label>
+        <select id="ml-budget" class="rounded-lg border border-oat bg-cream px-3 py-1.5 text-xs text-espresso">
+          <option value="">Any budget</option>
+          {taxonomy.budgetTiers.map((b) => (
+            <option value={b.tier}>{b.label}</option>
+          ))}
+        </select>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <label for="ml-cat" class="text-xs font-semibold text-espresso">Category</label>
+        <select id="ml-cat" class="rounded-lg border border-oat bg-cream px-3 py-1.5 text-xs text-espresso">
+          <option value="">All categories</option>
+          {taxonomy.categories.map((c) => (
+            <option value={c.slug}>{c.name}</option>
+          ))}
+        </select>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <label for="ml-stage" class="text-xs font-semibold text-espresso">Stage</label>
+        <select id="ml-stage" class="rounded-lg border border-oat bg-cream px-3 py-1.5 text-xs text-espresso">
+          <option value="">All stages</option>
+          {taxonomy.ageStages.map((s) => (
+            <option value={s.slug}>{s.name} ({s.ageRange})</option>
+          ))}
+        </select>
+      </div>
+
+      <p id="ml-count" class="ml-auto text-xs font-semibold text-forest">
+        Showing {allProducts.length} picks
+      </p>
+    </section>
+
+    <div id="ml-grid" class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      {allProducts.map((product) => (
+        <ProductCard product={product} taxonomy={taxonomy} source="complete-list" />
+      ))}
+    </div>
+  </div>
+
+  <script>
+    const budgetSel = document.getElementById("ml-budget") as HTMLSelectElement | null;
+    const catSel = document.getElementById("ml-cat") as HTMLSelectElement | null;
+    const stageSel = document.getElementById("ml-stage") as HTMLSelectElement | null;
+    const grid = document.getElementById("ml-grid");
+    const countEl = document.getElementById("ml-count");
+
+    if (budgetSel && catSel && stageSel && grid && countEl) {
+      const cards = Array.from(grid.querySelectorAll<HTMLElement>("[data-product-card]"));
+      const update = () => {
+        const maxBudget = Number(budgetSel.value) || 0;
+        const cat = catSel.value;
+        const stage = stageSel.value;
+        let shown = 0;
+
+        for (const card of cards) {
+          const cardBudget = Number(card.dataset.budget ?? 0);
+          const cats = (card.dataset.categories ?? "").split(",");
+          const stages = (card.dataset.stages ?? "").split(",");
+          const ok =
+            (!maxBudget || cardBudget <= maxBudget) &&
+            (!cat || cats.includes(cat)) &&
+            (!stage || stages.includes(stage));
+          card.classList.toggle("hidden", !ok);
+          if (ok) shown += 1;
+        }
+        countEl.textContent = `Showing ${shown} pick${shown === 1 ? "" : "s"}`;
+      };
+
+      budgetSel.addEventListener("change", update);
+      catSel.addEventListener("change", update);
+      stageSel.addEventListener("change", update);
+    }
+  </script>
+</BaseLayout>
