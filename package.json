@@ -14,6 +14,8 @@
     "catalog:validate": "tsx scripts/catalog-cli.ts validate",
     "catalog:stats": "tsx scripts/catalog-cli.ts stats",
     "catalog:export-search": "tsx scripts/catalog-cli.ts export-search",
+    "catalog:ingest": "tsx scripts/catalog-seed.ts ingest",
+    "catalog:resolve": "tsx scripts/catalog-seed.ts resolve",
     "check": "pnpm run typecheck && pnpm run catalog:validate && pnpm run test && pnpm run build"
   },
   "dependencies": {
