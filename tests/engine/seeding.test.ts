@@ -80,8 +80,13 @@ describe("Catalog Seeding & ASIN Resolution Engine", () => {
       { brand: "Badger", title: "Badger Baby Mineral Sunscreen Cream SPF 40" },
       "Generic Plastic Beach Sand Shovel Toy",
     );
+    const accessory = scoreCandidateMatch(
+      { brand: "MindWare", title: "MindWare Qwirkle Solid Wood Tile Strategy Game" },
+      "Travel Case for Mindware Qwirkle Board Game (Not Including Board Game)",
+    );
     expect(good).toBeGreaterThan(0.75);
     expect(bad).toBeLessThan(0.2);
+    expect(accessory).toBe(0);
 
     expect(suggestBudgetTier(12.99)).toBe(15);
     expect(suggestBudgetTier(27.5)).toBe(30);

@@ -166,15 +166,34 @@ function normalizeTokens(text: string): string[] {
     .filter((t) => t.length >= 2 && !["the", "and", "for", "with", "pack", "set"].includes(t));
 }
 
+const ACCESSORY_PHRASES = [
+  "compatible with",
+  "replacement",
+  "travel case",
+  "carrying case",
+  "not including",
+  "case for",
+  "spare parts",
+];
+
 /**
  * Scores how closely an Amazon search result matches our curated product.
- * Returns a 0..1 confidence score; brand match + keyword overlap are weighted heavily.
+ * Returns a 0..1 confidence score; brand match + keyword overlap are weighted heavily,
+ * and third-party accessory/replacement listings are penalized to 0.
  */
 export function scoreCandidateMatch(
   product: Pick<Product, "title" | "brand">,
   candidateTitle: string,
 ): number {
   const candLower = candidateTitle.toLowerCase();
+  const prodLower = product.title.toLowerCase();
+
+  for (const phrase of ACCESSORY_PHRASES) {
+    if (candLower.includes(phrase) && !prodLower.includes(phrase)) {
+      return 0;
+    }
+  }
+
   const brandTokens = normalizeTokens(product.brand);
   const titleTokens = normalizeTokens(product.title);
 
