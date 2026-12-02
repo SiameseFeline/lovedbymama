@@ -32,6 +32,7 @@ export function buildSitemapEntries(
 
   const entries: SitemapEntry[] = [
     { loc: `${base}/`, priority: 1.0, changefreq: "daily", lastmod: latestDate },
+    { loc: `${base}/cheat-sheet`, priority: 0.9, changefreq: "weekly", lastmod: latestDate },
     { loc: `${base}/complete-list`, priority: 0.9, changefreq: "weekly", lastmod: latestDate },
     { loc: `${base}/guides`, priority: 0.9, changefreq: "weekly", lastmod: latestDate },
   ];

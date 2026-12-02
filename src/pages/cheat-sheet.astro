@@ -1,0 +1,419 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import DisclosureBanner from "../components/DisclosureBanner.astro";
+import NewsletterBox from "../components/NewsletterBox.astro";
+import { loadCatalogBundle } from "../engine/data-loader";
+import { getActiveProducts } from "../engine/catalog";
+import { buildTrackedOutboundPath } from "../engine/amazon";
+import { buildBreadcrumbJsonLd, buildFaqJsonLd } from "../engine/seo";
+import { getSiteUrl } from "../engine/config";
+import type { Product } from "../engine/schema";
+
+const bundle = loadCatalogBundle();
+const activeProducts = getActiveProducts(bundle.products);
+const productBySlug = new Map<string, Product>(activeProducts.map((p) => [p.slug, p]));
+const siteUrl = getSiteUrl();
+
+interface SwapRow {
+  ditch: string;
+  whyDitch: string;
+  slug: string;
+}
+
+interface SwapGroup {
+  id: string;
+  emoji: string;
+  title: string;
+  subtitle: string;
+  rows: SwapRow[];
+}
+
+const SWAP_GROUPS: SwapGroup[] = [
+  {
+    id: "feeding",
+    emoji: "🍼",
+    title: "Feeding & Cups",
+    subtitle: "Avoid warming milk or hot food in conventional plastic.",
+    rows: [
+      {
+        ditch: "Standard plastic baby bottles",
+        whyDitch: "Warming milk in polypropylene releases microplastics over time.",
+        slug: "philips-avent-natural-glass-bottles",
+      },
+      {
+        ditch: "Plastic toddler sippy & straw cups",
+        whyDitch: "Scratched plastic spouts trap odors and shed with daily washing.",
+        slug: "elk-and-friends-stainless-steel-straw-cups",
+      },
+      {
+        ditch: "Hard-spout plastic training cups",
+        whyDitch: "Open cups support oral motor development without plastic spouts.",
+        slug: "ezpz-tiny-cup-silicone-open-cup",
+      },
+      {
+        ditch: "Melamine or mystery plastic plates",
+        whyDitch: "Melamine can leach with hot/acidic foods and isn't microwave-safe.",
+        slug: "avanchy-stainless-steel-suction-plate",
+      },
+    ],
+  },
+  {
+    id: "bath-skin",
+    emoji: "🫧",
+    title: "Bath & Skincare",
+    subtitle: "Ditch undisclosed synthetic \"fragrance/parfum\" and mold-trapping bath toys.",
+    rows: [
+      {
+        ditch: "Scented baby wash & shampoo",
+        whyDitch: "Generic \"fragrance\" can hide phthalates and common skin irritants.",
+        slug: "attitude-baby-leaves-fragrance-free-wash",
+      },
+      {
+        ditch: "Squirting rubber bath toys with holes",
+        whyDitch: "Trapped bathwater grows black mold inside within weeks.",
+        slug: "hevea-natural-rubber-bath-duck-no-hole",
+      },
+      {
+        ditch: "Chemical spray sunscreens",
+        whyDitch: "Aerosols risk inhalation and use chemical UV filters instead of zinc.",
+        slug: "babobotanicals-sheer-zinc-sunscreen-stick",
+      },
+      {
+        ditch: "Petroleum-based diaper ointments",
+        whyDitch: "Plant-based calendula & organic oils soothe without petrolatum.",
+        slug: "earth-mama-organic-diaper-balm",
+      },
+    ],
+  },
+  {
+    id: "toys-play",
+    emoji: "🪵",
+    title: "Toys & Play",
+    subtitle: "Mouth-safe wood, pure beeswax, and natural rubber built to last.",
+    rows: [
+      {
+        ditch: "Paraffin wax crayons with synthetic dyes",
+        whyDitch: "Toddlers constantly mouth crayons; pure beeswax is food-grade.",
+        slug: "honeysticks-100-pure-beeswax-crayons",
+      },
+      {
+        ditch: "PVC or mystery-painted plastic teethers",
+        whyDitch: "100% Hevea natural rubber with food-grade paint is safer for chewing.",
+        slug: "sophie-la-girafe-natural-rubber-teether",
+      },
+      {
+        ditch: "Flashing battery plastic rattles",
+        whyDitch: "Unfinished German beechwood encourages calm, open-ended sensory play.",
+        slug: "haba-clutching-wooden-rattle-klapperli",
+      },
+    ],
+  },
+  {
+    id: "sleep-basics",
+    emoji: "🌙",
+    title: "Sleep & Organic Basics",
+    subtitle: "Prioritize what touches baby's skin 12+ hours every single day.",
+    rows: [
+      {
+        ditch: "Conventional cotton or polyester crib sheets",
+        whyDitch: "GOTS organic cotton skips chlorine bleach and synthetic finishes.",
+        slug: "burts-bees-organic-cotton-crib-sheets-2pack",
+      },
+      {
+        ditch: "Polyester fleece sleep sacks",
+        whyDitch: "Breathable 100% organic cotton reduces overheating risk.",
+        slug: "burts-bees-organic-cotton-wearable-blanket",
+      },
+      {
+        ditch: "Synthetic-blend baby pajamas",
+        whyDitch: "Soft GOTS cotton footies breathe better on sensitive skin.",
+        slug: "burts-bees-organic-cotton-footie-pajamas-2pack",
+      },
+    ],
+  },
+  {
+    id: "snacks",
+    emoji: "🍎",
+    title: "Clean Snacks & Pantry",
+    subtitle: "Real-food toddler snacks without seed oils, artificial dyes, or added sugar.",
+    rows: [
+      {
+        ditch: "Rice-based puffs with added sugar",
+        whyDitch: "Grain-free cassava puffs with avocado oil & bone broth/veggies.",
+        slug: "once-upon-a-farm-organic-puffs-variety",
+      },
+      {
+        ditch: "Dye-heavy fruit snacks & gummies",
+        whyDitch: "Just 2 ingredients: real fruit — zero syrups, dyes, or concentrates.",
+        slug: "thats-it-mini-fruit-bars-24-pack",
+      },
+      {
+        ditch: "Conventional crackers with refined seed oils",
+        whyDitch: "Almond-flour crackers with simple pantry ingredients.",
+        slug: "simple-mills-almond-flour-crackers",
+      },
+    ],
+  },
+  {
+    id: "household",
+    emoji: "🧺",
+    title: "Laundry & Kitchen Swaps",
+    subtitle: "Cut indoor fragrance and single-use plastic in one afternoon.",
+    rows: [
+      {
+        ditch: "Scented conventional laundry detergent",
+        whyDitch: "Synthetic fragrance residue sits directly against baby's skin.",
+        slug: "mollys-suds-unscented-laundry-powder",
+      },
+      {
+        ditch: "Fragrance-coated dryer sheets",
+        whyDitch: "100% New Zealand wool balls soften clothes naturally for 1,000+ loads.",
+        slug: "wool-dryer-balls-organic-new-zealand-6pack",
+      },
+      {
+        ditch: "Single-use plastic wrap & baggies",
+        whyDitch: "Reusable organic cotton beeswax wraps seal snacks without PVC.",
+        slug: "bees-wrap-organic-beeswax-food-wraps",
+      },
+      {
+        ditch: "Plastic baby food tubs",
+        whyDitch: "Tempered glass jars go freezer-to-warmer with zero leaching.",
+        slug: "glass-baby-food-storage-jars-12pack",
+      },
+    ],
+  },
+];
+
+const totalSwaps = SWAP_GROUPS.reduce((sum, g) => sum + g.rows.length, 0);
+
+const FAQS = [
+  {
+    q: "Where should I start if I can only make 3 non-toxic swaps right now?",
+    a: "Start with what touches your child longest or gets heated: (1) borosilicate glass bottles or stainless steel straw cups, (2) fragrance-free EWG-verified baby wash and laundry powder, and (3) GOTS organic cotton crib sheets.",
+  },
+  {
+    q: "Are all of these clean swaps really under $30?",
+    a: "Yes — every item on this cheat sheet sits in our Under $15 or Under $30 budget tier. Live Amazon prices fluctuate, so click any \"View on Amazon\" button to check today's price and shipping.",
+  },
+  {
+    q: "Can I save or print this cheat sheet for later?",
+    a: "Yes! Click the \"Save / Print PDF\" button at the top of the page. It formats cleanly onto ink-friendly pages you can save to your phone or stick on the fridge.",
+  },
+];
+
+const structuredData = [
+  buildBreadcrumbJsonLd(
+    [
+      { name: "Home", path: "/" },
+      { name: "Under $30 Clean Swap Cheat Sheet", path: "/cheat-sheet" },
+    ],
+    siteUrl,
+  ),
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: "Under $30 Clean Swap Cheat Sheet (2026)",
+    description:
+      "A printable, mobile-friendly Ditch-This-Swap-That cheat sheet of 21 mama-vetted non-toxic baby, toddler, and household swaps under $30 on Amazon.",
+    url: `${siteUrl}/cheat-sheet`,
+    datePublished: "2026-12-01T12:00:00Z",
+    dateModified: "2026-12-01T12:00:00Z",
+    author: { "@type": "Organization", name: "LovedByMama", url: siteUrl },
+    publisher: { "@type": "Organization", name: "LovedByMama", url: siteUrl },
+  },
+  buildFaqJsonLd(FAQS),
+];
+---
+
+<BaseLayout
+  title="Under $30 Clean Swap Cheat Sheet (2026)"
+  description="21 practical non-toxic baby, toddler, and home swaps under $30 on Amazon. Clear Ditch-This-Swap-That guide with honest parent trade-offs and printable PDF layout."
+  canonicalPath="/cheat-sheet"
+  ogType="article"
+  publishedTime="2026-12-01T12:00:00Z"
+  structuredData={structuredData}
+>
+  <article class="mx-auto max-w-4xl px-4 sm:px-6 pt-6 sm:pt-10">
+    <!-- Breadcrumb -->
+    <nav aria-label="Breadcrumb" class="mb-4 text-xs text-espresso-muted print:hidden">
+      <a href="/" class="hover:text-terracotta">Home</a>
+      <span class="mx-1.5">/</span>
+      <span class="text-espresso font-medium">Under $30 Clean Swap Cheat Sheet</span>
+    </nav>
+
+    <!-- Hero Header -->
+    <header class="rounded-3xl border border-oat bg-sand/60 p-6 sm:p-8 print:border-0 print:bg-white print:p-0">
+      <div class="flex flex-wrap items-center gap-2 text-xs font-semibold">
+        <span class="rounded-full bg-sage-pale px-3 py-1 text-forest border border-sage/30">
+          ✓ Crunchy Checklist Vetted
+        </span>
+        <span class="rounded-full bg-sky-pale px-3 py-1 text-sky-ink border border-sky/40">
+          {totalSwaps} Easy Swaps Under $30
+        </span>
+        <time datetime="2026-12-01" class="text-espresso-muted">Updated Dec 2026</time>
+      </div>
+
+      <h1 class="mt-3 font-serif text-3xl sm:text-4xl font-bold tracking-tight text-espresso">
+        The Under $30 Clean Swap Cheat Sheet
+      </h1>
+      <p class="mt-3 text-base sm:text-lg text-espresso-muted leading-relaxed">
+        Progress over perfection. Skip the 2-hour Amazon label rabbit holes — here are{" "}
+        <strong class="text-espresso">{totalSwaps} high-impact everyday swaps under $30</strong>{" "}
+        (glass, 18/8 stainless, GOTS cotton, solid wood &amp; fragrance-free essentials), complete with honest parent trade-offs.
+      </p>
+
+      <!-- Action Row -->
+      <div class="mt-5 flex flex-wrap items-center gap-3 print:hidden">
+        <button
+          type="button"
+          onclick="window.print()"
+          class="inline-flex items-center justify-center gap-2 rounded-full bg-terracotta px-5 py-3 text-sm font-semibold text-white shadow-xs hover:bg-terracotta-dark transition-colors min-h-[46px] cursor-pointer"
+        >
+          <span aria-hidden="true">🖨️</span> Save / Print PDF Cheat Sheet
+        </button>
+        <a
+          href="/under-30"
+          class="inline-flex items-center justify-center gap-1.5 rounded-full border border-oat bg-white px-5 py-3 text-sm font-semibold text-espresso hover:border-terracotta hover:text-terracotta transition-colors min-h-[46px]"
+        >
+          Browse All Under $30 Picks →
+        </a>
+      </div>
+
+      <!-- Quick Jump Pills -->
+      <nav aria-label="Jump to swap section" class="mt-5 flex flex-wrap gap-2 print:hidden">
+        {SWAP_GROUPS.map((group) => (
+          <a
+            href={`#${group.id}`}
+            class="inline-flex items-center gap-1 rounded-full border border-oat bg-white px-3.5 py-1.5 text-xs font-semibold text-espresso hover:border-terracotta hover:text-terracotta transition-colors min-h-[36px]"
+          >
+            <span aria-hidden="true">{group.emoji}</span> {group.title}
+          </a>
+        ))}
+      </nav>
+    </header>
+
+    <div class="mt-5 print:hidden">
+      <DisclosureBanner />
+    </div>
+
+    <!-- Printable Disclaimer -->
+    <p class="hidden print:block mt-2 text-xs text-espresso-muted">
+      Source: lovedbymama.com/cheat-sheet · Links on LovedByMama.com earn an Amazon Associates commission at no extra cost to you.
+    </p>
+
+    <!-- Swap Sections -->
+    <div class="mt-8 space-y-10">
+      {SWAP_GROUPS.map((group) => (
+        <section id={group.id} class="scroll-mt-24 break-inside-avoid-page">
+          <div class="flex items-baseline justify-between gap-2 border-b border-oat pb-2.5">
+            <div>
+              <h2 class="font-serif text-2xl font-bold text-espresso flex items-center gap-2">
+                <span aria-hidden="true">{group.emoji}</span> {group.title}
+              </h2>
+              <p class="mt-1 text-sm text-espresso-muted">{group.subtitle}</p>
+            </div>
+            <span class="shrink-0 rounded-full bg-sand px-3 py-1 text-xs font-semibold text-espresso-muted">
+              {group.rows.length} swaps
+            </span>
+          </div>
+
+          <div class="mt-4 space-y-3">
+            {group.rows.map((row) => {
+              const product = productBySlug.get(row.slug);
+              if (!product) return null;
+              const amazonUrl = buildTrackedOutboundPath(product.slug, "cheat_sheet");
+              return (
+                <div class="rounded-2xl border border-oat bg-white p-4 sm:p-5 shadow-2xs print:shadow-none print:border-gray-300 print:p-3 break-inside-avoid">
+                  <div class="grid gap-4 sm:grid-cols-12 sm:items-center">
+                    <!-- Ditch This -->
+                    <div class="sm:col-span-4 rounded-xl bg-blush/25 border border-blush/50 p-3 print:bg-gray-50">
+                      <p class="text-[11px] font-bold uppercase tracking-wider text-terracotta">
+                        Ditch This
+                      </p>
+                      <p class="mt-1 text-sm font-semibold text-espresso">{row.ditch}</p>
+                      <p class="mt-1 text-xs text-espresso-muted leading-snug">{row.whyDitch}</p>
+                    </div>
+
+                    <!-- Swap For This -->
+                    <div class="sm:col-span-5 space-y-1.5">
+                      <div class="flex flex-wrap items-center gap-1.5">
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-forest">
+                          ✓ Clean Swap
+                        </span>
+                        <span class="rounded-full bg-sage-pale px-2.5 py-0.5 text-[11px] font-semibold text-forest">
+                          Under ${product.budgetTier}
+                        </span>
+                      </div>
+                      <h3 class="font-serif text-base sm:text-lg font-bold text-espresso leading-snug">
+                        <a
+                          href={`/products/${product.slug}`}
+                          class="hover:text-terracotta transition-colors"
+                        >
+                          {product.title}
+                        </a>
+                      </h3>
+                      <p class="text-xs text-espresso-muted">
+                        <strong class="text-espresso">Materials:</strong> {product.materialsSummary}
+                      </p>
+                      <p class="text-xs text-espresso-muted">
+                        <strong class="text-espresso">Honest trade-off:</strong> {product.tradeoffs[0]}
+                      </p>
+                    </div>
+
+                    <!-- CTA -->
+                    <div class="sm:col-span-3 flex sm:flex-col gap-2 print:hidden">
+                      <a
+                        href={amazonUrl}
+                        target="_blank"
+                        rel="nofollow sponsored noopener noreferrer"
+                        class="flex-1 inline-flex items-center justify-center rounded-full bg-terracotta px-4 py-2.5 text-xs sm:text-sm font-semibold text-white hover:bg-terracotta-dark transition-colors min-h-[44px] text-center"
+                      >
+                        View on Amazon →
+                      </a>
+                      <a
+                        href={`/products/${product.slug}`}
+                        class="inline-flex items-center justify-center rounded-full border border-oat bg-cream px-3 py-2 text-xs font-semibold text-espresso-muted hover:text-terracotta hover:border-terracotta transition-colors min-h-[40px] text-center"
+                      >
+                        Full Notes
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </section>
+      ))}
+    </div>
+
+    <!-- FAQs -->
+    <section id="faqs" class="mt-12 rounded-3xl border border-oat bg-sand/50 p-6 sm:p-8 print:hidden">
+      <h2 class="font-serif text-2xl font-bold text-espresso">Quick Questions</h2>
+      <div class="mt-4 divide-y divide-oat">
+        {FAQS.map((faq) => (
+          <div class="py-4 first:pt-0 last:pb-0">
+            <h3 class="font-semibold text-espresso">{faq.q}</h3>
+            <p class="mt-1.5 text-sm text-espresso-muted leading-relaxed">{faq.a}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- Email Capture -->
+    <div class="mt-10 print:hidden">
+      <NewsletterBox source="cheat_sheet" />
+    </div>
+  </article>
+</BaseLayout>
+
+<style>
+  @media print {
+    header,
+    footer {
+      display: none !important;
+    }
+    body {
+      background: #ffffff !important;
+    }
+  }
+</style>

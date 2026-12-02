@@ -12,9 +12,10 @@
 |---|---|---|---|
 | 1 | Q4 Holiday Gifts | `https://lovedbymama.com/guides/non-toxic-christmas-gifts-for-kids` | Peak December forced spend + grandparent wishlists |
 | 2 | Stocking Stuffers | `https://lovedbymama.com/guides/crunchy-stocking-stuffers-under-15` | High multi-item Amazon cart stacking |
-| 3 | Everyday Sweet Spot | `https://lovedbymama.com/under-30` | Highest-volume budget aisle (25 verified picks) |
-| 4 | 1st Birthday Gifts | `https://lovedbymama.com/guides/best-non-toxic-first-birthday-gifts` | Evergreen forced-spend occasion |
-| 5 | Crunchy Baby Registry | `https://lovedbymama.com/guides/non-toxic-baby-essentials` | High-AOV multi-item carts ($80–$150+) |
+| 3 | Clean Swap Cheat Sheet | `https://lovedbymama.com/cheat-sheet` | FB Group lead magnet & printable Ditch-This-Swap-That guide (21 swaps under $30) |
+| 4 | Everyday Sweet Spot | `https://lovedbymama.com/under-30` | Highest-volume budget aisle (25 verified picks) |
+| 5 | 1st Birthday Gifts | `https://lovedbymama.com/guides/best-non-toxic-first-birthday-gifts` | Evergreen forced-spend occasion |
+| 6 | Crunchy Baby Registry | `https://lovedbymama.com/guides/non-toxic-baby-essentials` | High-AOV multi-item carts ($80–$150+) |
 
 ---
 
