@@ -30,6 +30,16 @@ describe("Cloudflare Pages Functions API", () => {
     expect(loc).toContain("tag=lbm-test-20");
     expect(loc).toContain("linkCode=ll1");
 
+    const fallbackReq = new Request(
+      "https://lovedbymama.com/api/t?slug=sophie-la-girafe-natural-rubber-teether&fallback=search",
+    );
+    const fallbackRes = await handleClickRedirect(fallbackReq, {
+      AMAZON_ASSOCIATES_TAG: "lbm-test-20",
+    });
+    expect(fallbackRes.status).toBe(302);
+    expect(fallbackRes.headers.get("location")).toContain("https://www.amazon.com/s?");
+    expect(fallbackRes.headers.get("location")).toContain("tag=lbm-test-20");
+
     const badReq = new Request("https://lovedbymama.com/api/t?slug=https://evil.com");
     const badRes = await handleClickRedirect(badReq, {});
     expect(badRes.status).toBe(404);

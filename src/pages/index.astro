@@ -31,61 +31,70 @@ const mostLoved = sortProducts(
   description="Curated non-toxic, organic, and natural baby and kids products crunchy mamas actually trust — sorted by budget, with honest pros and trade-offs."
 >
   <!-- Hero + Budget Aisles -->
-  <section class="border-b border-oat bg-gradient-to-b from-sage-pale/60 via-cream to-cream">
-    <div class="mx-auto max-w-6xl px-4 sm:px-6 py-12 sm:py-16">
+  <section class="border-b border-oat bg-gradient-to-br from-sand via-cream to-sky-pale/45">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6 py-10 sm:py-16">
       <div class="max-w-3xl">
-        <p class="inline-flex items-center gap-2 rounded-full border border-sage-light/60 bg-white/80 px-3.5 py-1 text-xs font-semibold text-forest">
+        <p class="inline-flex items-center gap-2 rounded-full border border-coral/70 bg-white/90 px-4 py-1.5 text-xs font-bold text-terracotta-dark shadow-xs">
           <span aria-hidden="true">🌿</span> Hand-checked materials &middot; Honest parent trade-offs
         </p>
-        <h1 class="mt-4 font-serif text-4xl sm:text-5xl font-semibold tracking-tight text-espresso leading-[1.1]">
+        <h1 class="mt-4 font-serif text-3xl sm:text-5xl font-bold tracking-tight text-espresso leading-[1.12]">
           Non-toxic picks crunchy mamas actually trust.{" "}
-          <span class="text-forest">Sorted by budget.</span>
+          <span class="text-terracotta">Sorted by budget.</span>
         </h1>
         <p class="mt-4 text-base sm:text-lg text-espresso-muted leading-relaxed">
           {SITE_CONFIG.subTagline}
         </p>
-        <div class="mt-6 flex flex-wrap gap-3">
+        <div class="mt-6 flex flex-col sm:flex-row gap-3">
           <a
             href="#daily-picks"
-            class="inline-flex items-center gap-2 rounded-full bg-forest px-5 py-2.5 text-sm font-semibold text-cream hover:bg-espresso transition-colors"
+            class="inline-flex items-center justify-center gap-2 min-h-[48px] rounded-full bg-terracotta px-6 py-3 text-sm font-bold text-white shadow-xs hover:bg-terracotta-dark transition-colors"
           >
             See today's picks <span aria-hidden="true">&darr;</span>
           </a>
           <a
-            href="/guides"
-            class="inline-flex items-center gap-2 rounded-full border border-oat bg-white px-5 py-2.5 text-sm font-semibold text-espresso hover:border-sage transition-colors"
+            href="/guides/non-toxic-christmas-gifts-for-kids"
+            class="inline-flex items-center justify-center gap-2 min-h-[48px] rounded-full border border-sage bg-sage-pale px-6 py-3 text-sm font-bold text-forest hover:bg-mint/70 transition-colors"
           >
-            Browse guides by age &amp; stage
+            🎄 Holiday Gift Guide
           </a>
         </div>
       </div>
 
       <!-- Budget Aisle Cards -->
-      <div class="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
-        {taxonomy.budgetTiers.map((tier) => (
-          <a
-            href={`/${tier.slug}`}
-            class="group flex flex-col justify-between rounded-2xl border border-oat bg-white/90 p-5 shadow-xs hover:border-forest hover:shadow-md transition-all"
-          >
-            <div>
-              <span class="text-xs font-semibold uppercase tracking-wider text-forest">
-                Budget Aisle
-              </span>
-              <p class="mt-1 font-serif text-2xl font-bold text-espresso group-hover:text-forest transition-colors">
-                {tier.label}
-              </p>
-              <p class="mt-1 text-xs text-espresso-muted leading-snug">
-                {tier.shortSubtitle}
-              </p>
-            </div>
-            <div class="mt-4 flex items-center justify-between text-xs font-semibold text-forest">
-              <span>{budgetCounts[tier.tier]} vetted picks</span>
-              <span class="group-hover:translate-x-0.5 transition-transform" aria-hidden="true">
-                &rarr;
-              </span>
-            </div>
-          </a>
-        ))}
+      <div class="mt-10 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
+        {taxonomy.budgetTiers.map((tier, idx) => {
+          const pillBg = [
+            "bg-sage-pale text-forest",
+            "bg-sky-pale text-sky-ink",
+            "bg-blush text-terracotta-dark",
+            "bg-sand text-espresso",
+            "bg-sky-pale text-sky-ink",
+          ][idx % 5];
+          return (
+            <a
+              href={`/${tier.slug}`}
+              class="group coastal-card flex flex-col justify-between rounded-3xl p-4 sm:p-5 transition-all"
+            >
+              <div>
+                <span class={`inline-block rounded-full px-2.5 py-0.5 text-[11px] font-bold ${pillBg}`}>
+                  {budgetCounts[tier.tier]} picks
+                </span>
+                <p class="mt-2.5 font-serif text-xl sm:text-2xl font-bold text-espresso group-hover:text-terracotta transition-colors">
+                  {tier.label}
+                </p>
+                <p class="mt-1 text-xs sm:text-sm text-espresso-muted leading-snug">
+                  {tier.shortSubtitle}
+                </p>
+              </div>
+              <div class="mt-4 flex items-center justify-between text-xs font-bold text-terracotta">
+                <span>Browse aisle</span>
+                <span class="group-hover:translate-x-0.5 transition-transform" aria-hidden="true">
+                  &rarr;
+                </span>
+              </div>
+            </a>
+          );
+        })}
       </div>
     </div>
   </section>

@@ -1,4 +1,4 @@
-import { buildSafeAmazonOutboundUrl } from "../../src/engine/amazon";
+import { buildAmazonSearchUrl, buildSafeAmazonOutboundUrl } from "../../src/engine/amazon";
 import { getProductBySlug } from "../../src/engine/catalog";
 import { loadCatalogBundle } from "../../src/engine/data-loader";
 
@@ -10,6 +10,7 @@ export interface ClickTrackEnv {
 /**
  * Outbound affiliate click tracker & safe redirect.
  * Prevents open redirects by only accepting slugs present in the vetted catalog.
+ * Supports `?fallback=search` for graceful out-of-stock alternative discovery.
  */
 export async function handleClickRedirect(
   request: Request,
@@ -18,6 +19,7 @@ export async function handleClickRedirect(
   const url = new URL(request.url);
   const slug = (url.searchParams.get("slug") ?? "").trim();
   const source = (url.searchParams.get("src") ?? "site").slice(0, 48);
+  const useSearchFallback = url.searchParams.get("fallback") === "search";
 
   if (!slug) {
     return new Response(JSON.stringify({ ok: false, error: "Missing slug" }), {
@@ -41,9 +43,13 @@ export async function handleClickRedirect(
     });
   }
 
-  const destination = buildSafeAmazonOutboundUrl(product, {
-    tag: env.AMAZON_ASSOCIATES_TAG,
-  });
+  const destination = useSearchFallback
+    ? buildAmazonSearchUrl(`${product.brand} ${product.title}`, {
+        tag: env.AMAZON_ASSOCIATES_TAG,
+      })
+    : buildSafeAmazonOutboundUrl(product, {
+        tag: env.AMAZON_ASSOCIATES_TAG,
+      });
 
   if (env.CLICK_EVENTS) {
     const dayKey = new Date().toISOString().slice(0, 10);

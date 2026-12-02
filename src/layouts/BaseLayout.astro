@@ -59,7 +59,7 @@ const allJsonLd = [baseGraph, ...jsonLd];
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400&family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
       rel="stylesheet"
     />
 
@@ -68,13 +68,13 @@ const allJsonLd = [baseGraph, ...jsonLd];
     ))}
   </head>
   <body class="min-h-screen flex flex-col bg-cream text-espresso antialiased">
-    <!-- Top Header -->
-    <header class="sticky top-0 z-40 border-b border-oat bg-cream/95 backdrop-blur">
+    <!-- Top Glassmorphic Header -->
+    <header class="sticky top-0 z-40 border-b border-oat/80 coastal-glass">
       <div class="mx-auto max-w-6xl px-4 sm:px-6">
-        <div class="flex h-16 items-center justify-between gap-4">
+        <div class="flex h-16 items-center justify-between gap-3">
           <a href="/" class="flex items-center gap-2.5 shrink-0 group">
-            <img src="/favicon.svg" alt="" class="h-8 w-8 rounded-lg shadow-xs" width="32" height="32" />
-            <span class="font-serif text-xl font-semibold tracking-tight text-espresso group-hover:text-forest transition-colors">
+            <img src="/favicon.svg" alt="" class="h-9 w-9 rounded-xl shadow-xs" width="36" height="36" />
+            <span class="font-serif text-xl font-bold tracking-tight text-espresso group-hover:text-terracotta transition-colors">
               LovedByMama
             </span>
           </a>
@@ -83,7 +83,7 @@ const allJsonLd = [baseGraph, ...jsonLd];
             {taxonomy.budgetTiers.map((tier) => (
               <a
                 href={`/${tier.slug}`}
-                class="rounded-full px-3 py-1.5 text-espresso-muted hover:bg-sand hover:text-espresso transition-colors"
+                class="rounded-full px-3.5 py-2 text-espresso-muted hover:bg-sand hover:text-espresso transition-colors"
               >
                 {tier.label}
               </a>
@@ -91,19 +91,19 @@ const allJsonLd = [baseGraph, ...jsonLd];
             <span class="mx-1 h-4 w-px bg-oat" aria-hidden="true"></span>
             <a
               href="/guides"
-              class="rounded-full px-3 py-1.5 text-espresso-muted hover:bg-sand hover:text-espresso transition-colors"
+              class="rounded-full px-3.5 py-2 text-espresso-muted hover:bg-sand hover:text-espresso transition-colors"
             >
               Guides
             </a>
             <a
               href="/complete-list"
-              class="rounded-full px-3 py-1.5 text-espresso-muted hover:bg-sand hover:text-espresso transition-colors"
+              class="rounded-full px-3.5 py-2 text-espresso-muted hover:bg-sand hover:text-espresso transition-colors"
             >
               All Picks
             </a>
             <a
               href="/about"
-              class="rounded-full px-3 py-1.5 text-espresso-muted hover:bg-sand hover:text-espresso transition-colors"
+              class="rounded-full px-3.5 py-2 text-espresso-muted hover:bg-sand hover:text-espresso transition-colors"
             >
               How We Vet
             </a>
@@ -111,36 +111,36 @@ const allJsonLd = [baseGraph, ...jsonLd];
 
           <a
             href="/#daily-picks"
-            class="inline-flex items-center gap-1.5 rounded-full bg-forest px-3.5 py-2 text-xs sm:text-sm font-semibold text-cream hover:bg-espresso transition-colors shrink-0"
+            class="inline-flex items-center gap-1.5 rounded-full bg-terracotta px-4 py-2.5 text-xs sm:text-sm font-semibold text-white shadow-xs hover:bg-terracotta-dark transition-colors shrink-0 min-h-[40px]"
           >
-            <span aria-hidden="true">🌿</span> Today's Picks
+            <span aria-hidden="true">✨</span> Today's Picks
           </a>
         </div>
 
-        <!-- Mobile budget rail -->
+        <!-- Mobile Thumb-Friendly Budget Rail (44px+ targets) -->
         <nav
           aria-label="Budget aisles"
-          class="flex md:hidden items-center gap-1.5 overflow-x-auto pb-2.5 -mx-1 px-1 text-xs font-medium"
+          class="flex md:hidden items-center gap-2 overflow-x-auto pb-3 pt-0.5 -mx-1 px-1 text-sm font-semibold"
         >
           {taxonomy.budgetTiers.map((tier) => (
             <a
               href={`/${tier.slug}`}
-              class="shrink-0 rounded-full border border-oat bg-sand/70 px-3 py-1 text-espresso hover:bg-sage-pale"
+              class="shrink-0 inline-flex items-center min-h-[40px] rounded-full border border-oat bg-sand px-4 py-1.5 text-espresso active:bg-blush"
             >
               {tier.label}
             </a>
           ))}
           <a
             href="/guides"
-            class="shrink-0 rounded-full border border-oat bg-cream px-3 py-1 text-espresso-muted"
+            class="shrink-0 inline-flex items-center min-h-[40px] rounded-full border border-sky bg-sky-pale px-4 py-1.5 text-sky-ink"
           >
             Guides
           </a>
           <a
             href="/complete-list"
-            class="shrink-0 rounded-full border border-oat bg-cream px-3 py-1 text-espresso-muted"
+            class="shrink-0 inline-flex items-center min-h-[40px] rounded-full border border-sage bg-sage-pale px-4 py-1.5 text-forest"
           >
-            All Picks
+            All 60
           </a>
         </nav>
       </div>
