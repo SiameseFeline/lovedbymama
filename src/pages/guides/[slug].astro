@@ -51,42 +51,74 @@ const jsonLd = [
   title={`${guide.title} | LovedByMama`}
   description={guide.metaDescription}
   canonicalPath={`/guides/${guide.slug}`}
+  ogType="article"
+  publishedTime={guide.updatedAt}
   jsonLd={jsonLd}
 >
-  <article class="mx-auto max-w-5xl px-4 sm:px-6 py-10 space-y-10">
-    <nav aria-label="Breadcrumb" class="text-xs text-espresso-muted flex items-center gap-2">
-      <a href="/" class="hover:text-forest">Home</a>
+  <article class="mx-auto max-w-5xl px-4 sm:px-6 py-8 sm:py-10 space-y-9">
+    <nav aria-label="Breadcrumb" class="text-xs sm:text-sm text-espresso-muted flex items-center gap-2">
+      <a href="/" class="hover:text-terracotta">Home</a>
       <span aria-hidden="true">/</span>
-      <a href="/guides" class="hover:text-forest">Guides</a>
+      <a href="/guides" class="hover:text-terracotta">Guides</a>
       <span aria-hidden="true">/</span>
       <span class="text-espresso font-medium">{guide.shortTitle}</span>
     </nav>
 
     <header class="space-y-4">
-      <p class="text-xs font-semibold uppercase tracking-wider text-forest">
-        <span aria-hidden="true">{guide.icon}</span> Pillar Guide &middot; Updated {guide.updatedAt}
-      </p>
-      <h1 class="font-serif text-3xl sm:text-4xl font-semibold text-espresso leading-tight">
+      <div class="flex flex-wrap items-center gap-2 text-xs font-semibold">
+        <span class="rounded-full bg-blush px-3 py-1 text-terracotta-dark">
+          <span aria-hidden="true">{guide.icon}</span> Pillar Guide
+        </span>
+        <span class="rounded-full bg-sage-pale px-3 py-1 text-forest">
+          ✓ Crunchy Checklist Vetted
+        </span>
+        <span class="text-espresso-muted">
+          Updated <time datetime={guide.updatedAt}>{guide.updatedAt}</time>
+        </span>
+      </div>
+
+      <h1 class="font-serif text-3xl sm:text-4xl font-bold text-espresso leading-tight">
         {guide.title}
       </h1>
       <p class="text-base sm:text-lg text-espresso-muted leading-relaxed">
         {guide.intro}
       </p>
 
-      <!-- Quick Answer Callout -->
-      <div class="rounded-2xl border border-sage-light/70 bg-sage-pale/70 p-5 sm:p-6">
-        <p class="text-xs font-semibold uppercase tracking-wider text-forest">Quick Answer</p>
-        <p class="mt-1.5 text-sm sm:text-base text-espresso leading-relaxed">
+      <!-- AIEO Quick Answer Callout -->
+      <div class="rounded-2xl border border-sage bg-sage-pale/70 p-5 sm:p-6">
+        <p class="text-xs font-bold uppercase tracking-wider text-forest">
+          Quick Answer (TL;DR)
+        </p>
+        <p class="mt-1.5 text-[15px] sm:text-base text-espresso leading-relaxed">
           {guide.quickAnswer}
         </p>
       </div>
+
+      <!-- Jump-to-Section Table of Contents -->
+      <nav aria-label="In this guide" class="flex flex-wrap items-center gap-2 pt-1 text-xs font-semibold">
+        <span class="text-espresso-muted">Jump to:</span>
+        <a href="#quick-shortlist" class="rounded-full border border-oat bg-white px-3 py-1.5 text-espresso hover:border-terracotta">
+          Top {Math.min(5, guideProducts.length)} Table
+        </a>
+        {guide.sections.map((section, idx) => (
+          <a
+            href={`#section-${idx + 1}`}
+            class="rounded-full border border-oat bg-white px-3 py-1.5 text-espresso hover:border-terracotta"
+          >
+            {section.heading.split(":")[0]}
+          </a>
+        ))}
+        <a href="#faqs" class="rounded-full border border-oat bg-white px-3 py-1.5 text-espresso hover:border-terracotta">
+          FAQs ({guide.faqs.length})
+        </a>
+      </nav>
     </header>
 
     <DisclosureBanner />
 
     <!-- High-Converting Top Picks Quick-Compare Table -->
     {guideProducts.length > 0 && (
-      <section class="rounded-2xl border border-oat bg-white/95 overflow-hidden shadow-xs">
+      <section id="quick-shortlist" class="scroll-mt-24 coastal-card rounded-3xl overflow-hidden">
         <div class="border-b border-oat bg-sand/60 px-5 py-3.5 flex items-center justify-between gap-2">
           <h2 class="font-serif text-lg font-semibold text-espresso">
             Quick shortlist: top {Math.min(5, guideProducts.length)} vetted picks
@@ -140,17 +172,17 @@ const jsonLd = [
     )}
 
     <!-- Editorial Sections with Embedded Filtered Picks -->
-    {guide.sections.map((section) => {
+    {guide.sections.map((section, idx) => {
       const sectionPicks = section.filter
         ? sortProducts(filterProducts(active, section.filter), "featured").slice(0, 6)
         : [];
       return (
-        <section class="space-y-5">
+        <section id={`section-${idx + 1}`} class="scroll-mt-24 space-y-5">
           <div class="max-w-3xl space-y-2">
-            <h2 class="font-serif text-2xl font-semibold text-espresso">
+            <h2 class="font-serif text-2xl font-bold text-espresso">
               {section.heading}
             </h2>
-            <p class="text-sm sm:text-base text-espresso-muted leading-relaxed">
+            <p class="text-[15px] sm:text-base text-espresso-muted leading-relaxed">
               {section.body}
             </p>
           </div>
@@ -166,7 +198,7 @@ const jsonLd = [
     })}
 
     <!-- Parents Also Ask FAQs -->
-    <section class="rounded-2xl border border-oat bg-white/90 p-6 sm:p-8 space-y-5">
+    <section id="faqs" class="scroll-mt-24 coastal-card rounded-3xl p-6 sm:p-8 space-y-5">
       <h2 class="font-serif text-2xl font-semibold text-espresso">
         Mamas also ask
       </h2>

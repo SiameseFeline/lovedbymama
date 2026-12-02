@@ -22,15 +22,15 @@
 
 1. **Pin Title:** Non-Toxic Stocking Stuffers Under $15 (No Plastic Junk!)
    **Description:** Skip dollar-bin plastic this Christmas. 9 mama-vetted stocking stuffers under $15 on Amazon — beechwood rattles, mold-free natural rubber bath ducks, mineral sunscreen sticks & clean snacks, with honest trade-offs.
-   **Link:** `https://lovedbymama.com/guides/crunchy-stocking-stuffers-under-15?utm_source=pinterest`
+   **Link:** `https://lovedbymama.com/guides/crunchy-stocking-stuffers-under-15`
 
-2. **Pin Title:** Best Non-Toxic & Wooden Christmas Gifts for Kids by Budget (2026)
+2. **Pin Title:** Best Non-Toxic Christmas Gifts for Kids by Budget (2026)
    **Description:** Solid FSC wood toys, pure beeswax crayons, and screen-free heirloom gifts sorted by budget ($15, $30, $50, $100+). Hand-checked materials and honest parent pros & cons.
-   **Link:** `https://lovedbymama.com/guides/non-toxic-christmas-gifts-for-kids?utm_source=pinterest`
+   **Link:** `https://lovedbymama.com/guides/non-toxic-christmas-gifts-for-kids`
 
 3. **Pin Title:** Minimalist Non-Toxic Baby Registry (Glass Bottles, GOTS Organic & Clean Bath)
    **Description:** You don't need 200 registry items. Here are the clean feeding, sleep, and fragrance-free bath essentials crunchy mamas actually use — sorted by budget.
-   **Link:** `https://lovedbymama.com/guides/non-toxic-baby-essentials?utm_source=pinterest`
+   **Link:** `https://lovedbymama.com/guides/non-toxic-baby-essentials`
 
 ---
 
@@ -38,11 +38,11 @@
 
 - **Hook 1 (Story Link Sticker):**
   > "I spent hours filtering Amazon for non-toxic stocking stuffers under $15 so you don't have to — zero plastic junk, plus the honest trade-offs on every item."
-  > Link sticker: `https://lovedbymama.com/guides/crunchy-stocking-stuffers-under-15?utm_source=instagram`
+  > Link sticker: `https://lovedbymama.com/guides/crunchy-stocking-stuffers-under-15`
 
 - **Hook 2 (Carousel / Reel):**
   > "5 non-toxic Amazon swaps under $30 that actually hold up (and the 1 annoying trade-off nobody tells you about each)."
-  > Link in bio / DM keyword: `https://lovedbymama.com/under-30?utm_source=instagram`
+  > Link in bio / DM keyword: `https://lovedbymama.com/under-30`
 
 ---
 
@@ -56,7 +56,7 @@ The problem: crunchy & health-conscious moms waste hours filtering Amazon for no
 
 The fix: 60 hand-checked essentials sorted by budget ($15–$150), with honest "what worked / what didn't" trade-offs on every item.
 
-Holiday list: https://lovedbymama.com/guides/non-toxic-christmas-gifts-for-kids?utm_source=x
+Holiday list: https://lovedbymama.com/guides/non-toxic-christmas-gifts-for-kids
 ```
 
 ---

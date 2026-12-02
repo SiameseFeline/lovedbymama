@@ -10,6 +10,8 @@ interface Props {
   description: string;
   canonicalPath?: string;
   noindex?: boolean;
+  ogType?: "website" | "article";
+  publishedTime?: string;
   jsonLd?: Record<string, unknown>[];
 }
 
@@ -18,6 +20,8 @@ const {
   description,
   canonicalPath = Astro.url.pathname,
   noindex = false,
+  ogType = "website",
+  publishedTime,
   jsonLd = [],
 } = Astro.props;
 
@@ -38,7 +42,13 @@ const allJsonLd = [baseGraph, ...jsonLd];
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     {noindex && <meta name="robots" content="noindex, follow" />}
 
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={ogType} />
+    {publishedTime && ogType === "article" && (
+      <>
+        <meta property="article:published_time" content={`${publishedTime}T12:00:00Z`} />
+        <meta property="article:modified_time" content={`${publishedTime}T12:00:00Z`} />
+      </>
+    )}
     <meta property="og:site_name" content={SITE_CONFIG.name} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
