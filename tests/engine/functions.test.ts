@@ -1,8 +1,12 @@
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { handleClickRedirect } from "../../functions/api/t";
 import { handleSubscribe } from "../../functions/api/subscribe";
 import { handleSearchRequest } from "../../functions/api/search";
 import { handleHealthRequest } from "../../functions/api/health";
+
+afterEach(() => {
+  vi.restoreAllMocks();
+});
 
 describe("Cloudflare Pages Functions API", () => {
   it("redirects verified slugs to /dp/{ASIN}, unverified slugs to tagged search, and blocks unknown slugs", async () => {
@@ -48,6 +52,7 @@ describe("Cloudflare Pages Functions API", () => {
   it("validates and accepts newsletter subscriptions via /api/subscribe", async () => {
     const saved = new Map<string, string>();
     const fakeKv = {
+      get: async (key: string) => saved.get(key) ?? null,
       put: async (key: string, value: string) => {
         saved.set(key, value);
       },
@@ -60,9 +65,16 @@ describe("Cloudflare Pages Functions API", () => {
     });
     const okRes = await handleSubscribe(validReq, { SUBSCRIBERS: fakeKv });
     expect(okRes.status).toBe(200);
-    const okBody = (await okRes.json()) as { ok: boolean; persisted: boolean };
+    const okBody = (await okRes.json()) as {
+      ok: boolean;
+      persisted: boolean;
+      emailSent: boolean;
+      cheatSheetUrl: string;
+    };
     expect(okBody.ok).toBe(true);
     expect(okBody.persisted).toBe(true);
+    expect(okBody.emailSent).toBe(false);
+    expect(okBody.cheatSheetUrl).toBe("/cheat-sheet");
     expect(saved.has("sub:mama@example.com")).toBe(true);
 
     const invalidReq = new Request("https://lovedbymama.com/api/subscribe", {
@@ -72,6 +84,54 @@ describe("Cloudflare Pages Functions API", () => {
     });
     const errRes = await handleSubscribe(invalidReq, {});
     expect(errRes.status).toBe(400);
+  });
+
+  it("sends welcome Cheat Sheet email via Resend once and deduplicates repeat signups", async () => {
+    const saved = new Map<string, string>();
+    const fakeKv = {
+      get: async (key: string) => saved.get(key) ?? null,
+      put: async (key: string, value: string) => {
+        saved.set(key, value);
+      },
+    } as unknown as KVNamespace;
+
+    const fetchSpy = vi.spyOn(globalThis, "fetch").mockResolvedValue(
+      new Response(JSON.stringify({ id: "re_123" }), { status: 200 }),
+    );
+
+    const req1 = new Request("https://lovedbymama.com/api/subscribe", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ email: "crunchy@example.com", source: "fb_group" }),
+    });
+    const res1 = await handleSubscribe(req1, {
+      SUBSCRIBERS: fakeKv,
+      RESEND_API_KEY: "re_test_key",
+      RESEND_FROM_EMAIL: "LovedByMama <hello@lovedbymama.com>",
+    });
+    expect(res1.status).toBe(200);
+    const body1 = (await res1.json()) as { ok: boolean; emailSent: boolean; message: string };
+    expect(body1.ok).toBe(true);
+    expect(body1.emailSent).toBe(true);
+    expect(body1.message).toContain("Check your inbox");
+    expect(fetchSpy).toHaveBeenCalledTimes(1);
+    const [, init] = fetchSpy.mock.calls[0]!;
+    expect(String(init?.body)).toContain("https://lovedbymama.com/cheat-sheet");
+
+    // Repeat signup should NOT trigger a duplicate Resend email.
+    const req2 = new Request("https://lovedbymama.com/api/subscribe", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ email: "crunchy@example.com", source: "homepage" }),
+    });
+    const res2 = await handleSubscribe(req2, {
+      SUBSCRIBERS: fakeKv,
+      RESEND_API_KEY: "re_test_key",
+    });
+    const body2 = (await res2.json()) as { ok: boolean; emailSent: boolean };
+    expect(body2.ok).toBe(true);
+    expect(body2.emailSent).toBe(false);
+    expect(fetchSpy).toHaveBeenCalledTimes(1);
   });
 
   it("returns filtered JSON search results from /api/search", async () => {
