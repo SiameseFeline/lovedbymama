@@ -1,149 +1,87 @@
 ---
-import type { CategorySlug } from "@engine/schema";
+import type { CategorySlug, Product } from "@engine/schema";
+import { resolveProductVisual } from "@engine/visuals";
 
 interface Props {
   category: CategorySlug;
+  product?: Pick<Product, "slug" | "title" | "categories" | "tags">;
   size?: "card" | "hero";
 }
 
-const { category, size = "card" } = Astro.props;
+const { category, product, size = "card" } = Astro.props;
+const artwork = product ? resolveProductVisual(product) : null;
 
 const paletteMap: Record<
   CategorySlug,
   { bg: string; accent: string; stroke: string; label: string }
 > = {
-  "feeding-bottles": {
-    bg: "from-sky-pale to-sand",
-    accent: "#bee1ff",
-    stroke: "#40627b",
-    label: "Clean Feeding",
-  },
-  "non-toxic-toys": {
-    bg: "from-blush/70 to-sand",
-    accent: "#ffb7b2",
-    stroke: "#874f4c",
-    label: "Natural Play",
-  },
-  "clean-skincare-bath": {
-    bg: "from-sky-pale to-sage-pale",
-    accent: "#bee1ff",
-    stroke: "#3c6845",
-    label: "Clean Bath & Skin",
-  },
-  "natural-sleep-nursery": {
-    bg: "from-sand to-sky-pale/80",
-    accent: "#cae6ff",
-    stroke: "#40627b",
-    label: "Natural Sleep",
-  },
-  "eco-clothing-gear": {
-    bg: "from-sage-pale to-sand",
-    accent: "#bdefc2",
-    stroke: "#3c6845",
-    label: "Organic Cotton & Gear",
-  },
-  "healthy-snacks-pantry": {
-    bg: "from-blush/60 to-sage-pale/70",
-    accent: "#ffb7b2",
-    stroke: "#874f4c",
-    label: "Real-Food Snacks",
-  },
-  "sustainable-household": {
-    bg: "from-sage-pale to-sky-pale/60",
-    accent: "#bdefc2",
-    stroke: "#3c6845",
-    label: "Low-Tox Home",
-  },
-  "gift-sets-bundles": {
-    bg: "from-blush/80 to-sand",
-    accent: "#ffb7b2",
-    stroke: "#874f4c",
-    label: "Thoughtful Gifts",
-  },
+  "feeding-bottles": { bg: "from-sky-pale to-sand", accent: "#bee1ff", stroke: "#40627b", label: "Clean Feeding" },
+  "non-toxic-toys": { bg: "from-blush/70 to-sand", accent: "#ffb7b2", stroke: "#874f4c", label: "Natural Play" },
+  "clean-skincare-bath": { bg: "from-sky-pale to-sage-pale", accent: "#bee1ff", stroke: "#3c6845", label: "Clean Bath & Skin" },
+  "natural-sleep-nursery": { bg: "from-sand to-sky-pale/80", accent: "#cae6ff", stroke: "#40627b", label: "Natural Sleep" },
+  "eco-clothing-gear": { bg: "from-sage-pale to-sand", accent: "#bdefc2", stroke: "#3c6845", label: "Organic Cotton & Gear" },
+  "healthy-snacks-pantry": { bg: "from-blush/60 to-sage-pale/70", accent: "#ffb7b2", stroke: "#874f4c", label: "Real-Food Snacks" },
+  "sustainable-household": { bg: "from-sage-pale to-sky-pale/60", accent: "#bdefc2", stroke: "#3c6845", label: "Low-Tox Home" },
+  "gift-sets-bundles": { bg: "from-blush/80 to-sand", accent: "#ffb7b2", stroke: "#874f4c", label: "Thoughtful Gifts" },
 };
 
 const style = paletteMap[category] ?? paletteMap["feeding-bottles"];
-const wrapperClass =
+const imgWrapperClass =
   size === "hero"
-    ? `relative overflow-hidden rounded-2xl bg-gradient-to-br ${style.bg} p-6 flex items-center justify-center h-36 sm:h-44 border border-oat/70`
-    : `relative overflow-hidden rounded-xl bg-gradient-to-br ${style.bg} px-4 py-4 flex items-center justify-between h-24 border border-oat/50`;
-const iconSize = size === "hero" ? "h-20 w-20" : "h-14 w-14";
+    ? "relative overflow-hidden rounded-2xl border border-oat/70 bg-cream aspect-[16/9] max-h-72 w-full"
+    : "relative overflow-hidden rounded-2xl border border-oat/60 bg-cream aspect-[16/9] w-full";
+
+const svgWrapperClass =
+  size === "hero"
+    ? `relative overflow-hidden rounded-2xl bg-gradient-to-br ${style.bg} p-6 flex items-center justify-center h-44 sm:h-52 border border-oat/70`
+    : `relative overflow-hidden rounded-2xl bg-gradient-to-br ${style.bg} px-4 py-4 flex items-center justify-between aspect-[16/9] border border-oat/50`;
+const iconSize = size === "hero" ? "h-24 w-24" : "h-16 w-16";
 ---
 
-<div class={wrapperClass} aria-hidden="true">
-  <div class="absolute -right-6 -top-6 h-24 w-24 rounded-full bg-white/40 blur-sm"></div>
-  <div class="absolute -left-6 -bottom-6 h-20 w-20 rounded-full bg-white/30 blur-sm"></div>
-
-  <svg
-    class={`${iconSize} relative z-10 shrink-0`}
-    viewBox="0 0 64 64"
-    fill="none"
-    xmlns="http://www.w3.org/2000/svg"
-  >
-    {category === "feeding-bottles" && (
-      <>
-        <rect x="20" y="18" width="24" height="36" rx="8" fill="#ffffff" stroke={style.stroke} stroke-width="2.5"/>
-        <rect x="23" y="13" width="18" height="6" rx="3" fill={style.accent} stroke={style.stroke} stroke-width="2.5"/>
-        <path d="M28 13C28 8.5 30 7 32 7C34 7 36 8.5 36 13" fill="#fff8f4" stroke={style.stroke} stroke-width="2.5"/>
-        <line x1="26" y1="28" x2="34" y2="28" stroke={style.stroke} stroke-width="2" stroke-linecap="round"/>
-        <line x1="26" y1="35" x2="32" y2="35" stroke={style.stroke} stroke-width="2" stroke-linecap="round"/>
-        <line x1="26" y1="42" x2="34" y2="42" stroke={style.stroke} stroke-width="2" stroke-linecap="round"/>
-      </>
-    )}
-    {category === "non-toxic-toys" && (
-      <>
-        <path d="M12 46C12 31.6 21 20 32 20C43 20 52 31.6 52 46" stroke={style.stroke} stroke-width="5" stroke-linecap="round"/>
-        <path d="M19 46C19 36 24.8 28 32 28C39.2 28 45 36 45 46" stroke="#ffb7b2" stroke-width="5" stroke-linecap="round"/>
-        <path d="M26 46C26 40.5 28.7 36 32 36C35.3 36 38 40.5 38 46" stroke="#a4d5aa" stroke-width="5" stroke-linecap="round"/>
-      </>
-    )}
-    {category === "clean-skincare-bath" && (
-      <>
-        <path d="M32 10C32 10 16 28 16 39C16 47.8 23.2 55 32 55C40.8 55 48 47.8 48 39C48 28 32 10 32 10Z" fill="#ffffff" stroke={style.stroke} stroke-width="2.5"/>
-        <path d="M25 40C25 44 28 47 32 47" stroke={style.accent} stroke-width="3.5" stroke-linecap="round"/>
-        <circle cx="47" cy="18" r="4" fill="#bdefc2" stroke={style.stroke} stroke-width="2"/>
-      </>
-    )}
-    {category === "natural-sleep-nursery" && (
-      <>
-        <path d="M40 16C30 16 22 24 22 34C22 44 30 52 40 52C43.5 52 46.8 51 49.5 49.2C42.5 48.5 37 42.6 37 35.5C37 28 42.8 21.8 50 21.2C47.2 18 43.8 16 40 16Z" fill="#ffffff" stroke={style.stroke} stroke-width="2.5" stroke-linejoin="round"/>
-        <circle cx="18" cy="20" r="3" fill="#ffb7b2"/>
-        <circle cx="48" cy="14" r="2.5" fill="#bdefc2"/>
-      </>
-    )}
-    {category === "eco-clothing-gear" && (
-      <>
-        <path d="M22 14L12 22L18 29L22 26V48C22 50.2 23.8 52 26 52H38C40.2 52 42 50.2 42 48V26L46 29L52 22L42 14H37C35.8 17 34 18.5 32 18.5C30 18.5 28.2 17 27 14H22Z" fill="#ffffff" stroke={style.stroke} stroke-width="2.5" stroke-linejoin="round"/>
-        <path d="M32 30C29 33 28 36 32 40C36 36 35 33 32 30Z" fill="#bdefc2" stroke={style.stroke} stroke-width="2"/>
-      </>
-    )}
-    {category === "healthy-snacks-pantry" && (
-      <>
-        <path d="M12 32H52C52 43 43 52 32 52C21 52 12 43 12 32Z" fill="#ffffff" stroke={style.stroke} stroke-width="2.5"/>
-        <circle cx="24" cy="24" r="5" fill="#ffb7b2" stroke={style.stroke} stroke-width="2"/>
-        <circle cx="35" cy="21" r="6" fill="#bdefc2" stroke={style.stroke} stroke-width="2"/>
-        <circle cx="44" cy="26" r="4" fill="#bee1ff" stroke={style.stroke} stroke-width="2"/>
-      </>
-    )}
-    {category === "sustainable-household" && (
-      <>
-        <path d="M14 31L32 15L50 31V50C50 51.7 48.7 53 47 53H17C15.3 53 14 51.7 14 50V31Z" fill="#ffffff" stroke={style.stroke} stroke-width="2.5" stroke-linejoin="round"/>
-        <path d="M32 45C32 45 24 39 24 33C24 29 27.5 26 32 26C36.5 26 40 29 40 33C40 39 32 45 32 45Z" fill="#bdefc2" stroke={style.stroke} stroke-width="2"/>
-      </>
-    )}
-    {category === "gift-sets-bundles" && (
-      <>
-        <rect x="14" y="26" width="36" height="26" rx="6" fill="#ffffff" stroke={style.stroke} stroke-width="2.5"/>
-        <rect x="11" y="20" width="42" height="8" rx="4" fill={style.accent} stroke={style.stroke} stroke-width="2.5"/>
-        <line x1="32" y1="20" x2="32" y2="52" stroke={style.stroke} stroke-width="2.5"/>
-        <path d="M32 20C32 14 24 11 22 15C20 19 27 20 32 20ZM32 20C32 14 40 11 42 15C44 19 37 20 32 20Z" fill="#fff8f4" stroke={style.stroke} stroke-width="2.2"/>
-      </>
-    )}
-  </svg>
-
-  {size === "card" && (
-    <span class="relative z-10 rounded-full bg-white/85 px-3 py-1 text-[11px] font-semibold tracking-wide text-espresso shadow-xs">
-      {style.label}
+{artwork ? (
+  <div class={imgWrapperClass}>
+    <img
+      src={artwork.src}
+      alt={product ? `${product.title} — ${artwork.label} illustration` : artwork.label}
+      width="720"
+      height="405"
+      loading={size === "hero" ? "eager" : "lazy"}
+      decoding="async"
+      class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+    />
+    <span class="absolute bottom-2.5 right-2.5 rounded-full bg-white/90 px-2.5 py-0.5 text-[11px] font-semibold text-espresso shadow-xs backdrop-blur-xs">
+      {artwork.label}
     </span>
-  )}
-</div>
+  </div>
+) : (
+  <div class={svgWrapperClass} aria-hidden="true">
+    <div class="absolute -right-6 -top-6 h-24 w-24 rounded-full bg-white/40 blur-sm"></div>
+    <div class="absolute -left-6 -bottom-6 h-20 w-20 rounded-full bg-white/30 blur-sm"></div>
+    <svg class={`${iconSize} relative z-10 shrink-0`} viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+      {category === "healthy-snacks-pantry" ? (
+        <>
+          <path d="M12 32H52C52 43 43 52 32 52C21 52 12 43 12 32Z" fill="#ffffff" stroke={style.stroke} stroke-width="2.5"/>
+          <circle cx="24" cy="24" r="5" fill="#ffb7b2" stroke={style.stroke} stroke-width="2"/>
+          <circle cx="35" cy="21" r="6" fill="#bdefc2" stroke={style.stroke} stroke-width="2"/>
+          <circle cx="44" cy="26" r="4" fill="#bee1ff" stroke={style.stroke} stroke-width="2"/>
+        </>
+      ) : category === "sustainable-household" ? (
+        <>
+          <path d="M14 31L32 15L50 31V50C50 51.7 48.7 53 47 53H17C15.3 53 14 51.7 14 50V31Z" fill="#ffffff" stroke={style.stroke} stroke-width="2.5" stroke-linejoin="round"/>
+          <path d="M32 45C32 45 24 39 24 33C24 29 27.5 26 32 26C36.5 26 40 29 40 33C40 39 32 45 32 45Z" fill="#bdefc2" stroke={style.stroke} stroke-width="2"/>
+        </>
+      ) : (
+        <>
+          <path d="M40 16C30 16 22 24 22 34C22 44 30 52 40 52C43.5 52 46.8 51 49.5 49.2C42.5 48.5 37 42.6 37 35.5C37 28 42.8 21.8 50 21.2C47.2 18 43.8 16 40 16Z" fill="#ffffff" stroke={style.stroke} stroke-width="2.5" stroke-linejoin="round"/>
+          <circle cx="18" cy="20" r="3" fill="#ffb7b2"/>
+          <circle cx="48" cy="14" r="2.5" fill="#bdefc2"/>
+        </>
+      )}
+    </svg>
+    {size === "card" && (
+      <span class="relative z-10 rounded-full bg-white/85 px-3 py-1 text-[11px] font-semibold tracking-wide text-espresso shadow-xs">
+        {style.label}
+      </span>
+    )}
+  </div>
+)}

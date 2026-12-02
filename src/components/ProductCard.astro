@@ -30,7 +30,7 @@ const outboundUrl = buildTrackedOutboundPath(product.slug, source);
   <div>
     <!-- Compliant Illustrated Visual Header -->
     <a href={`/products/${product.slug}`} class="block focus:outline-none">
-      <CategoryVisual category={primaryCategorySlug} size="card" />
+      <CategoryVisual category={primaryCategorySlug} product={product} size="card" />
     </a>
 
     <!-- Mom-First Quick Pills: Budget + Age Stage -->

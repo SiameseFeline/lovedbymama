@@ -72,7 +72,7 @@ const jsonLd = [
 
     <!-- Header Card -->
     <header class="coastal-card rounded-3xl p-5 sm:p-9 space-y-6">
-      <CategoryVisual category={product.categories[0] ?? "feeding-bottles"} size="hero" />
+      <CategoryVisual category={product.categories[0] ?? "feeding-bottles"} product={product} size="hero" />
 
       <div class="flex flex-wrap items-center gap-2 text-xs sm:text-sm">
         <a
