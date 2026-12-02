@@ -1,3 +1,5 @@
+import fs from "node:fs";
+import path from "node:path";
 import type { Product } from "./schema";
 
 export type VisualArchetype =
@@ -31,13 +33,56 @@ export const AVAILABLE_ARCHETYPES: Record<VisualArchetype, { src: string; label:
   "sleep-sack": { src: "/images/archetypes/sleep-sack.webp", label: "Organic Textiles" },
 };
 
+const PRODUCT_IMAGES_DIR = path.resolve(process.cwd(), "public/images/products");
+
+function hasDedicatedProductImage(slug: string): boolean {
+  try {
+    return fs.existsSync(path.join(PRODUCT_IMAGES_DIR, `${slug}.webp`));
+  } catch {
+    return false;
+  }
+}
+
 /**
- * Maps each product to its most accurate bespoke editorial WebP illustration.
- * Returns null only when the SVG category visual is a better match (e.g., air purifiers or pantry snacks).
+ * Strips brand names from the visual description so generated artwork stays
+ * 100% original, trademark-free, and Amazon Associates compliant.
+ */
+export function buildProductIllustrationPrompt(
+  product: Pick<Product, "title" | "brand" | "materialsSummary" | "audienceLabel">,
+): string {
+  const escapedBrand = product.brand.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const genericTitle = product.title
+    .replace(new RegExp(escapedBrand, "ig"), "")
+    .replace(/\s+/g, " ")
+    .trim();
+
+  return [
+    `Minimalist warm editorial gouache illustration of ${genericTitle}.`,
+    `Materials and details: ${product.materialsSummary}`,
+    "Centered on a warm sandy cream (#fff8f4) paper background with subtle soft pastel coastal shadows and accents in muted coral (#ffb7b2), coastal sky (#bee1ff), and soft sage (#bdefc2).",
+    "Kinfolk boutique magazine editorial style, generous clean negative space, gentle studio daylight.",
+    "Strictly NO text, NO words, NO brand logos, NO packaging labels, NO watermarks.",
+  ].join(" ");
+}
+
+/**
+ * 3-tier compliant visual waterfall:
+ * 1. Dedicated 1-to-1 product WebP (/images/products/{slug}.webp) if generated
+ * 2. Product-matched archetype WebP (/images/archetypes/{archetype}.webp)
+ * 3. Null (renders graceful Coastal Breeze SVG in CategoryVisual.astro)
  */
 export function resolveProductVisual(
   product: Pick<Product, "slug" | "title" | "categories" | "tags">,
-): { src: string; label: string } | null {
+  options?: { checkDisk?: boolean },
+): { src: string; label: string; isDedicated?: boolean } | null {
+  if (options?.checkDisk !== false && hasDedicatedProductImage(product.slug)) {
+    return {
+      src: `/images/products/${product.slug}.webp`,
+      label: "Vetted Pick",
+      isDedicated: true,
+    };
+  }
+
   const s = `${product.slug} ${product.title} ${product.tags.join(" ")}`.toLowerCase();
 
   if (s.includes("breast-pump") || s.includes("breast pump")) return AVAILABLE_ARCHETYPES["breast-pump"];
