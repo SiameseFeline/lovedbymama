@@ -108,7 +108,72 @@ https://lovedbymama.com/guides/crunchy-stocking-stuffers-under-15
 
 ---
 
-## 6. Regenerating Pin Graphics
+## 6. Facebook Groups (Highest-Intent Mom Communities — Zero Ad Spend)
+
+Facebook Groups convert fast because moms actively ask for product recommendations every hour. Follow two non-negotiable rules so you stay compliant and never get flagged by admins:
+
+1. **Amazon Associates Rule:** **Never** paste raw `amazon.com` or `amzn.to` affiliate links inside private/closed Facebook Groups (Amazon's Operating Agreement prohibits affiliate links behind logins/private groups). Always link to your **public `lovedbymama.com` page**, which carries your visible affiliate disclosure and sends visitors cleanly to Amazon.
+2. **Group Moderation Rule:** Never cold-drop a link. Give the full, genuinely helpful answer in the post or comment first (including real trade-offs), and either:
+   - Drop your clean `lovedbymama.com` link only when the group allows helpful links (or on **Self-Promo / Small Business Friday** threads), **or**
+   - End with *"Happy to share the full budget-sorted list I put together if anyone wants it!"* and reply with the link when moms ask.
+
+### Best Group Niches to Target
+- **Due-Date Month ("Bumper") Groups** (e.g., *Spring/Summer 2027 Babies*) — huge demand for clean registries & glass bottles
+- **Low-Tox / Crunchy / Holistic Moms** — highest trust & click-through on material-vetted picks
+- **Montessori at Home / Wooden Toys** — peak Q4 spend on heirloom gifts & 1st birthdays
+- **Baby-Led Weaning (BLW) & Clean Feeding** — daily questions about silicone soap taste, glass bottles & stainless cups
+
+### Copy-Paste Templates (Clean Canonical Links)
+
+**Template A — Comment Reply: "What non-toxic Christmas gifts are you getting?"**
+```text
+We skipped battery plastic this year and stuck to solid wood + beeswax. A few favorites that actually hold up:
+• Pure beeswax crayons (Honeysticks) — safe for mouthing, though they're shorter/chubbier so older kids sometimes want regular pencils too.
+• Wooden rainbow stacker or unit blocks — gets used for years, just heavier if a toddler throws them.
+• Foldable Pikler climber (if grandparents want a big-morning gift).
+
+I actually put all our vetted non-toxic picks sorted by budget ($15 to $150) with the honest pros/cons on one page if it's helpful:
+https://lovedbymama.com/guides/non-toxic-christmas-gifts-for-kids
+```
+
+**Template B — Comment Reply: "Need non-toxic stocking stuffer ideas!"**
+```text
+We do useful clean upgrades instead of dollar-bin plastic that breaks by Dec 26:
+• Sealed no-hole natural rubber bath ducks (no mold inside)
+• Unfinished German beechwood rattle or roller
+• EWG-verified mineral sunscreen stick or calendula balm
+• Real-ingredient snacks (Simple Mills crackers, etc.)
+
+Here's the quick under-$15 list I put together with material notes on each:
+https://lovedbymama.com/guides/crunchy-stocking-stuffers-under-15
+```
+
+**Template C — Comment Reply (Expecting / Registry Groups): "Minimalist non-toxic baby registry?"**
+```text
+You honestly don't need 200 items — focus on the 3 things that touch baby longest every day:
+1. Feeding: borosilicate glass bottles (heavier than plastic, so grab silicone sleeves, but zero microplastics when warming).
+2. Sleep: GOTS organic cotton crib sheets + a 4-season merino wool or organic cotton sleep sack.
+3. Bath: fragrance-free EWG-verified wash + a sealed no-hole bath toy.
+
+If you want a short, budget-sorted checklist without the registry fluff:
+https://lovedbymama.com/guides/non-toxic-baby-essentials
+```
+
+**Template D — Self-Promo / Small-Business Friday Post (Evergreen Under $30)**
+```text
+Hi mamas! For Small Business Friday, I recently rebuilt LovedByMama.com — a free, ad-free guide to non-toxic baby & kids essentials sorted by budget ($15, $30, $50, $100, $150).
+
+Every pick lists the actual materials (borosilicate glass, 18/8 stainless, GOTS cotton, FSC wood) plus honest "what worked / what didn't" trade-offs so you don't waste hours reading labels on Amazon.
+
+Our most popular section is the Under $30 aisle (25 everyday swaps):
+https://lovedbymama.com/under-30
+
+(Note: links to Amazon are affiliate links at no extra cost to you — thank you for supporting a mama-run project!)
+```
+
+---
+
+## 7. Regenerating Pin Graphics
 
 Whenever you update copy or add new guides, re-render all `1000×1500` Pinterest Pin PNGs in one command:
 
