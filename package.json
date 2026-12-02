@@ -17,6 +17,7 @@
     "catalog:ingest": "tsx scripts/catalog-seed.ts ingest",
     "catalog:resolve": "tsx scripts/catalog-seed.ts resolve",
     "catalog:generate-visuals": "tsx scripts/generate-visuals.ts",
+    "distribution:pins": "tsx scripts/generate-pins.ts",
     "check": "pnpm run typecheck && pnpm run catalog:validate && pnpm run test && pnpm run build"
   },
   "dependencies": {
