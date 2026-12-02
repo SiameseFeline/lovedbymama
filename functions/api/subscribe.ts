@@ -157,7 +157,7 @@ export async function handleSubscribe(
 
   const kvKey = `sub:${parsed.data.email}`;
   let existingSent = false;
-  if (env.SUBSCRIBERS && typeof env.SUBSCRIBERS.get === "function") {
+  if (env.SUBSCRIBERS) {
     try {
       const existingRaw = await env.SUBSCRIBERS.get(kvKey);
       if (existingRaw) {
@@ -165,7 +165,7 @@ export async function handleSubscribe(
         existingSent = Boolean(existing.welcomeEmailSent);
       }
     } catch {
-      // Ignore malformed legacy KV entries.
+      // Ignore malformed legacy KV entries or transient read failures.
     }
   }
 
@@ -182,8 +182,12 @@ export async function handleSubscribe(
 
   let persisted = false;
   if (env.SUBSCRIBERS) {
-    await env.SUBSCRIBERS.put(kvKey, JSON.stringify(record));
-    persisted = true;
+    try {
+      await env.SUBSCRIBERS.put(kvKey, JSON.stringify(record));
+      persisted = true;
+    } catch {
+      // Non-fatal: still deliver instant Cheat Sheet CTA on screen.
+    }
   }
 
   if (env.NEWSLETTER_WEBHOOK_URL) {
@@ -213,5 +217,13 @@ export async function handleSubscribe(
 }
 
 export const onRequestPost: PagesFunction<SubscribeEnv> = async (context) => {
-  return handleSubscribe(context.request, context.env);
+  try {
+    return await handleSubscribe(context.request, context.env);
+  } catch (err) {
+    console.error("[/api/subscribe] unhandled error:", err);
+    return jsonResponse(
+      { ok: false, error: "Could not process signup right now. Please try again." },
+      500,
+    );
+  }
 };
