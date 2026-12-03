@@ -8,6 +8,7 @@ import { SITE_CONFIG } from "@engine/config";
 import { loadCatalogBundle } from "@engine/data-loader";
 import { getActiveProducts, getRelatedProducts } from "@engine/catalog";
 import { buildBreadcrumbJsonLd, buildProductJsonLd } from "@engine/seo";
+import { resolveProductVisual } from "@engine/visuals";
 import type { Product } from "@engine/schema";
 
 export function getStaticPaths() {
@@ -40,8 +41,9 @@ const breadcrumbs = [
   { name: product.title, path: `/products/${product.slug}` },
 ];
 
+const productArtwork = resolveProductVisual(product);
 const jsonLd = [
-  buildProductJsonLd(product, primaryCat?.name ?? "Baby & Kids"),
+  buildProductJsonLd(product, primaryCat?.name ?? "Baby & Kids", undefined, productArtwork?.src),
   buildBreadcrumbJsonLd(breadcrumbs),
 ];
 ---

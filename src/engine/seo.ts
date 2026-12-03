@@ -50,21 +50,65 @@ export function buildWebsiteOrganizationJsonLd(siteUrl?: string): Record<string,
 
 /**
  * Amazon-compliant Product JSON-LD:
- * Includes product identity, category, materials note, and PeopleAudience age range.
- * Intentionally omits scraped Amazon review counts/text and static prices.
+ * Includes product identity, image, category, materials, PeopleAudience age range,
+ * and LovedByMama's own original editorial review (pros & cons via positiveNotes/negativeNotes)
+ * to satisfy Google Search Console's Product Snippet requirement without static Amazon prices
+ * or scraped/fabricated star ratings.
  */
 export function buildProductJsonLd(
   product: Product,
   categoryName: string,
   siteUrl?: string,
+  imagePath?: string,
 ): Record<string, unknown> {
+  const base = getSiteUrl(siteUrl);
   const minYears = Math.round((product.audienceMinAgeMonths / 12) * 10) / 10;
   const maxYears = Math.round((product.audienceMaxAgeMonths / 12) * 10) / 10;
+  const resolvedImage = imagePath
+    ? imagePath.startsWith("http")
+      ? imagePath
+      : `${base}${imagePath.startsWith("/") ? imagePath : `/${imagePath}`}`
+    : `${base}/og-default.png`;
+
+  const editorialReview: Record<string, unknown> = {
+    "@type": "Review",
+    name: `${product.title} — Materials & Parent Trade-Offs Review`,
+    author: {
+      "@type": "Organization",
+      name: SITE_CONFIG.name,
+      url: base,
+    },
+    datePublished: product.updatedAt,
+    reviewBody: product.blurb,
+  };
+
+  if (product.whyMamasLoveIt.length > 0) {
+    editorialReview.positiveNotes = {
+      "@type": "ItemList",
+      itemListElement: product.whyMamasLoveIt.map((note, idx) => ({
+        "@type": "ListItem",
+        position: idx + 1,
+        name: note,
+      })),
+    };
+  }
+
+  if (product.tradeoffs.length > 0) {
+    editorialReview.negativeNotes = {
+      "@type": "ItemList",
+      itemListElement: product.tradeoffs.map((note, idx) => ({
+        "@type": "ListItem",
+        position: idx + 1,
+        name: note,
+      })),
+    };
+  }
 
   return {
     "@context": "https://schema.org",
     "@type": "Product",
     name: product.title,
+    image: resolvedImage,
     brand: {
       "@type": "Brand",
       name: product.brand,
@@ -80,6 +124,7 @@ export function buildProductJsonLd(
       suggestedMinAge: minYears,
       suggestedMaxAge: maxYears,
     },
+    review: editorialReview,
   };
 }
 

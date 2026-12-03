@@ -129,14 +129,24 @@ describe("LovedByMama Backend Engine", () => {
     expect(uniqueTitles.size).toBe(indexable.length);
   });
 
-  it("generates Amazon-compliant JSON-LD without scraped review ratings or static prices", () => {
+  it("generates Amazon-compliant Product JSON-LD with editorial pros/cons review and no ratings or static prices", () => {
     const product = bundle.products[0]!;
-    const productLd = buildProductJsonLd(product, "Feeding & Bottles", "https://lovedbymama.com");
+    const productLd = buildProductJsonLd(
+      product,
+      "Feeding & Bottles",
+      "https://lovedbymama.com",
+      "/images/archetypes/glass-bottle.webp",
+    );
     expect(productLd["@type"]).toBe("Product");
     expect(productLd["sku"]).toBe(product.asin);
+    expect(productLd["image"]).toBe("https://lovedbymama.com/images/archetypes/glass-bottle.webp");
     expect(productLd).not.toHaveProperty("aggregateRating");
-    expect(productLd).not.toHaveProperty("review");
     expect(productLd).not.toHaveProperty("offers");
+    const review = productLd["review"] as Record<string, unknown>;
+    expect(review["@type"]).toBe("Review");
+    expect(review).not.toHaveProperty("reviewRating");
+    expect(review).toHaveProperty("positiveNotes");
+    expect(review).toHaveProperty("negativeNotes");
 
     const orgLd = buildWebsiteOrganizationJsonLd("https://lovedbymama.com");
     expect(orgLd["@graph"]).toHaveLength(2);
