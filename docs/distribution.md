@@ -181,3 +181,20 @@ Whenever you update copy or add new guides, re-render all `1000×1500` Pinterest
 ```bash
 pnpm run distribution:pins
 ```
+
+---
+
+## 8. 2–4 Week Measurement & GSC Re-Check Plan
+
+Track all off-site posts in `docs/distribution-tracker.csv` and run this review every 14 days:
+
+1. **Google Search Console (`sc-domain:lovedbymama.com`):**
+   - **Shopping → Product Snippets:** Confirm `Either "offers", "review", or "aggregateRating" should be specified` moves from *Validation Started* → **Passed** (0 invalid items) and Pros & Cons rich snippets appear.
+   - **Indexing → Pages & Sitemaps:** Confirm `https://lovedbymama.com/cheat-sheet` and all 9 pillar guides are indexed (`Submitted and indexed`).
+   - **Performance (28d):** Sort pages by Impressions with low CTR (`< 2%`) and high-impression queries at positions 8–20 — use those exact queries to expand the catalog (60 → 100+ products) or add targeted FAQ entries.
+2. **Cloudflare Web Analytics & KV (`SUBSCRIBERS` / `CLICK_EVENTS`):**
+   - Identify top referring domains (`pinterest.com`, `l.facebook.com`, `t.co`, `google.com`) and top outbound product slugs.
+3. **Resend & Amazon Associates Central:**
+   - Monitor Resend delivery/bounce rate (`< 1%` bounce) and track qualifying Amazon orders toward the **3–10 sales milestone** that unlocks official Amazon PA-API 5.0 / Creators API product imagery.
+4. **Entity Graph (`Organization.sameAs`):**
+   - Once your public Facebook Group, Pinterest, Instagram, and X URLs are finalized, add them to `SITE_CONFIG.sameAs` in `src/engine/config.ts` so `Organization` JSON-LD links your verified brand entities site-wide.
