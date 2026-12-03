@@ -336,5 +336,119 @@
     ],
     "relatedGuideSlugs": ["best-natural-toys-by-age", "non-toxic-christmas-gifts-for-kids", "organic-baby-shower-gifts"],
     "updatedAt": "2026-12-01"
+  },
+  {
+    "slug": "best-non-toxic-toddler-snacks",
+    "title": "Best Clean & Non-Toxic Toddler Snacks (2026)",
+    "shortTitle": "Clean Toddler Snacks",
+    "metaDescription": "Dye-free, seed-oil-free, low-sugar toddler snacks on Amazon — grain-free puffs, 2-ingredient fruit bars, coconut-oil popcorn, and grass-fed meat sticks.",
+    "quickAnswer": "Skip rice-heavy puffs and artificial dyes. Start with Serenity Kids grain-free avocado-oil puffs, That's It 2-ingredient mini fruit bars, Simple Mills almond flour crackers, LesserEvil coconut-oil popcorn, and Chomps mini grass-fed beef sticks.",
+    "intro": "Most grocery-aisle toddler snacks hide refined seed oils, added cane sugar, or artificial dyes behind organic-looking packaging. Every pantry pick below is hand-checked for short, recognizable ingredients and honest texture/age trade-offs.",
+    "icon": "🍎",
+    "sections": [
+      {
+        "heading": "Under $15 & $30: Everyday Diaper-Bag Staples",
+        "body": "Shelf-stable, real-ingredient snacks with zero artificial dyes or refined seed oils — easy to keep in the car or diaper bag.",
+        "filter": { "categories": ["healthy-snacks-pantry"], "budgetMax": 30 }
+      },
+      {
+        "heading": "Clean Snack Containers & Cups to Pair Them With",
+        "body": "Stainless steel bento boxes and spill-resistant straw cups so clean snacks never sit in scratched plastic.",
+        "filter": { "categories": ["feeding-bottles", "sustainable-household"], "ageStages": ["toddlers", "preschoolers"], "budgetMax": 50 }
+      }
+    ],
+    "filters": { "categories": ["healthy-snacks-pantry"] },
+    "faqs": [
+      {
+        "q": "What are the cleanest store-bought puffs for babies and toddlers?",
+        "a": "Look for grain-free cassava or chickpea puffs made with avocado or olive oil instead of rice flour and canola oil — Serenity Kids puffs are a top mama pick with zero added sugar."
+      },
+      {
+        "q": "Which toddler snacks have zero added sugar and zero food dyes?",
+        "a": "That's It Mini Fruit Bars (just 2 ingredients: real fruit), Cerebelly veggie-first pouches, and Chomps grass-fed mini beef sticks all skip added sugar and synthetic dyes."
+      },
+      {
+        "q": "When is popcorn safe for kids?",
+        "a": "Popcorn is a choking hazard for children under 4 years old. Save LesserEvil coconut-oil popcorn for preschoolers and big kids (4+)."
+      }
+    ],
+    "relatedGuideSlugs": ["clean-feeding-and-bottles", "crunchy-stocking-stuffers-under-15", "best-by-budget"],
+    "updatedAt": "2026-12-03"
+  },
+  {
+    "slug": "clean-baby-bath-and-skincare",
+    "title": "Clean Baby Wash, Sunscreen & Bath Guide (2026)",
+    "shortTitle": "Clean Bath & Skincare",
+    "metaDescription": "EWG-verified fragrance-free baby wash, non-nano zinc mineral sunscreen, organic calendula balm, and mold-free natural rubber bath toys — vetted by mamas.",
+    "quickAnswer": "Prioritize fragrance-free, EWG-verified formulas and sealed bath toys: ATTITUDE Unscented Baby Wash, Pipette Squalane Lotion, Earth Mama Organic Diaper Balm, Badger or Babo non-nano zinc sunscreen, and a sealed no-hole HEVEA natural rubber duck.",
+    "intro": "A baby's skin barrier is thinner and absorbs topical ingredients faster than adult skin. We stripped out hidden 'fragrance/parfum', chemical UV filters, and holey bath toys that trap black mold inside.",
+    "icon": "🫧",
+    "sections": [
+      {
+        "heading": "Under $15: Easy Clean Bath & Sunscreen Swaps",
+        "body": "Affordable, EWG-verified everyday staples and mold-free natural rubber bath toys you can swap in one order.",
+        "filter": { "categories": ["clean-skincare-bath"], "budgetTier": 15 }
+      },
+      {
+        "heading": "Under $30: Value Multi-Packs & Sensitive-Skin Favorites",
+        "body": "Fragrance-free squalane lotion, organic Castile soap, and gentle everyday bath essentials for eczema-prone skin.",
+        "filter": { "categories": ["clean-skincare-bath"], "budgetTier": 30 }
+      }
+    ],
+    "filters": { "categories": ["clean-skincare-bath"] },
+    "faqs": [
+      {
+        "q": "Why should baby bath products be fragrance-free instead of 'unscented'?",
+        "a": "'Unscented' products can still contain masking fragrances. Look for explicitly fragrance-free, EWG Verified formulas with full ingredient disclosure."
+      },
+      {
+        "q": "How do I prevent black mold inside baby bath toys?",
+        "a": "Skip any rubber duck or squirter with a bottom hole. Choose one-piece sealed natural rubber toys like the HEVEA bath duck so water can never enter."
+      },
+      {
+        "q": "What is the safest sunscreen for babies over 6 months?",
+        "a": "Choose a non-nano zinc oxide mineral cream or stick (like Badger Baby SPF 40 or Babo Botanicals Sheer Zinc Stick) rather than chemical aerosol sprays."
+      }
+    ],
+    "relatedGuideSlugs": ["non-toxic-baby-essentials", "crunchy-stocking-stuffers-under-15", "non-toxic-nursery-sleep-guide"],
+    "updatedAt": "2026-12-03"
+  },
+  {
+    "slug": "plastic-free-kitchen-laundry-swaps",
+    "title": "Plastic-Free Kitchen & Laundry Swaps (2026)",
+    "shortTitle": "Clean Kitchen & Laundry",
+    "metaDescription": "Ditch synthetic dryer sheets, scented detergents, and single-use plastic wrap. Practical non-toxic laundry and kitchen swaps under $30–$50.",
+    "quickAnswer": "Make the biggest indoor-air and skin impact first: swap scented detergent for Molly's Suds Unscented Powder, replace dryer sheets with 100% New Zealand wool dryer balls, and store baby food in tempered glass jars or Bee's Wrap.",
+    "intro": "Non-toxic living doesn't require an expensive home overhaul. These high-impact kitchen and laundry swaps cut synthetic fragrance residue and plastic food contact in a single afternoon — mostly under $30.",
+    "icon": "🧺",
+    "sections": [
+      {
+        "heading": "Under $30: High-Impact Laundry & Storage Swaps",
+        "body": "Unscented mineral laundry powder, reusable wool dryer balls, organic beeswax wraps, and tempered glass baby food jars.",
+        "filter": { "categories": ["sustainable-household"], "budgetMax": 30 }
+      },
+      {
+        "heading": "Under $50 & $100: Everyday Kitchen & Nursery Air Upgrades",
+        "body": "Stainless bento boxes, glass pitchers, and ozone-free true-HEPA air purifiers built for busy family homes.",
+        "filter": { "categories": ["sustainable-household"], "budgetMax": 100 }
+      }
+    ],
+    "filters": { "categories": ["sustainable-household"] },
+    "faqs": [
+      {
+        "q": "Do wool dryer balls really replace fabric softener and dryer sheets?",
+        "a": "Yes — 6 dense New Zealand wool balls lift and separate laundry to soften fabrics and cut drying time without coating clothes in synthetic fragrance. They last 1,000+ loads."
+      },
+      {
+        "q": "Can beeswax food wraps go in the dishwasher or microwave?",
+        "a": "No — heat melts the beeswax coating. Rinse them in cool water with mild fragrance-free dish soap and air-dry."
+      },
+      {
+        "q": "What is the easiest first non-toxic swap for a baby's laundry?",
+        "a": "Switch to a fragrance-free, dye-free mineral powder like Molly's Suds Unscented — it eliminates synthetic scent residue that sits against baby's skin all day and night."
+      }
+    ],
+    "relatedGuideSlugs": ["clean-feeding-and-bottles", "non-toxic-nursery-sleep-guide", "best-by-budget"],
+    "updatedAt": "2026-12-03"
   }
 ]

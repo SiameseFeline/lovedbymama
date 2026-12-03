@@ -3,6 +3,8 @@ import { buildTrackedOutboundPath } from "@engine/amazon";
 import BaseLayout from "@layouts/BaseLayout.astro";
 import ProductCard from "@components/ProductCard.astro";
 import DisclosureBanner from "@components/DisclosureBanner.astro";
+import NewsletterBox from "@components/NewsletterBox.astro";
+import { SITE_CONFIG } from "@engine/config";
 import { loadCatalogBundle } from "@engine/data-loader";
 import { filterProducts, getActiveProducts, sortProducts } from "@engine/catalog";
 import {
@@ -232,5 +234,26 @@ const jsonLd = [
         </div>
       </section>
     )}
+
+    <!-- Community Callout -->
+    <section class="rounded-3xl border border-oat bg-sky-pale/45 p-6 sm:p-7 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+      <div class="space-y-1">
+        <p class="text-xs font-bold uppercase tracking-wider text-sky-ink">Free Crunchy Moms Community</p>
+        <h2 class="font-serif text-xl font-bold text-espresso">Have a specific swap question?</h2>
+        <p class="text-sm text-espresso-muted">
+          Join our zero-judgment Facebook Group for real-mom trade-offs, clean gift ideas, and budget swaps.
+        </p>
+      </div>
+      <a
+        href={SITE_CONFIG.facebookGroupUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="shrink-0 inline-flex items-center justify-center rounded-full bg-espresso px-5 py-3 text-sm font-semibold text-cream hover:bg-terracotta transition-colors min-h-[46px]"
+      >
+        Join the Facebook Group →
+      </a>
+    </section>
+
+    <NewsletterBox source={`guide-${guide.slug}`} />
   </article>
 </BaseLayout>

@@ -108,6 +108,12 @@ const allJsonLd = [baseGraph, ...jsonLd];
             ))}
             <span class="mx-1 h-4 w-px bg-oat" aria-hidden="true"></span>
             <a
+              href="/cheat-sheet"
+              class="rounded-full bg-sage-pale/80 px-3.5 py-2 text-forest font-semibold hover:bg-sage/30 transition-colors"
+            >
+              Cheat Sheet
+            </a>
+            <a
               href="/guides"
               class="rounded-full px-3.5 py-2 text-espresso-muted hover:bg-sand hover:text-espresso transition-colors"
             >
@@ -140,6 +146,12 @@ const allJsonLd = [baseGraph, ...jsonLd];
           aria-label="Budget aisles"
           class="flex md:hidden items-center gap-2 overflow-x-auto pb-3 pt-0.5 -mx-1 px-1 text-sm font-semibold"
         >
+          <a
+            href="/cheat-sheet"
+            class="shrink-0 inline-flex items-center min-h-[40px] rounded-full border border-sage bg-sage-pale px-4 py-1.5 text-forest"
+          >
+            Cheat Sheet
+          </a>
           {taxonomy.budgetTiers.map((tier) => (
             <a
               href={`/${tier.slug}`}

@@ -6,7 +6,7 @@ import { loadCatalogBundle } from "../engine/data-loader";
 import { getActiveProducts } from "../engine/catalog";
 import { buildTrackedOutboundPath } from "../engine/amazon";
 import { buildBreadcrumbJsonLd, buildFaqJsonLd } from "../engine/seo";
-import { getSiteUrl } from "../engine/config";
+import { SITE_CONFIG, getSiteUrl } from "../engine/config";
 import type { Product } from "../engine/schema";
 
 const bundle = loadCatalogBundle();
@@ -399,8 +399,27 @@ const structuredData = [
       </div>
     </section>
 
+    <!-- Community Callout -->
+    <section class="mt-10 rounded-3xl border border-oat bg-sky-pale/45 p-6 sm:p-7 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 print:hidden">
+      <div class="space-y-1">
+        <p class="text-xs font-bold uppercase tracking-wider text-sky-ink">Free Crunchy Moms Community</p>
+        <h2 class="font-serif text-xl font-bold text-espresso">Want feedback on a specific product?</h2>
+        <p class="text-sm text-espresso-muted">
+          Ask inside our zero-judgment Facebook Group — real moms sharing honest non-toxic swaps by budget.
+        </p>
+      </div>
+      <a
+        href={SITE_CONFIG.facebookGroupUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="shrink-0 inline-flex items-center justify-center rounded-full bg-espresso px-5 py-3 text-sm font-semibold text-cream hover:bg-terracotta transition-colors min-h-[46px]"
+      >
+        Join the Facebook Group →
+      </a>
+    </section>
+
     <!-- Email Capture -->
-    <div class="mt-10 print:hidden">
+    <div class="mt-8 print:hidden">
       <NewsletterBox source="cheat_sheet" />
     </div>
   </article>
