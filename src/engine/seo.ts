@@ -12,8 +12,24 @@ export function buildCanonicalUrl(path: string, siteUrl?: string): string {
   return normalized === "/" ? base : `${base}${normalized}`;
 }
 
-export function buildWebsiteOrganizationJsonLd(siteUrl?: string): Record<string, unknown> {
+export function buildWebsiteOrganizationJsonLd(
+  siteUrl?: string,
+  sameAs: readonly string[] = SITE_CONFIG.sameAs,
+): Record<string, unknown> {
   const base = getSiteUrl(siteUrl);
+  const organization: Record<string, unknown> = {
+    "@type": "Organization",
+    "@id": `${base}/#organization`,
+    name: SITE_CONFIG.name,
+    url: base,
+    logo: `${base}/og-default.png`,
+    email: SITE_CONFIG.contactEmail,
+    publishingPrinciples: `${base}/about#how-we-choose`,
+    description: SITE_CONFIG.affiliateDisclosureFull,
+  };
+  if (sameAs.length > 0) {
+    organization.sameAs = [...sameAs];
+  }
   return {
     "@context": "https://schema.org",
     "@graph": [
@@ -34,16 +50,7 @@ export function buildWebsiteOrganizationJsonLd(siteUrl?: string): Record<string,
           "query-input": "required name=search_term_string",
         },
       },
-      {
-        "@type": "Organization",
-        "@id": `${base}/#organization`,
-        name: SITE_CONFIG.name,
-        url: base,
-        logo: `${base}/og-default.png`,
-        email: SITE_CONFIG.contactEmail,
-        publishingPrinciples: `${base}/about#how-we-choose`,
-        description: SITE_CONFIG.affiliateDisclosureFull,
-      },
+      organization,
     ],
   };
 }

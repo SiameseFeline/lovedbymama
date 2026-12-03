@@ -6,6 +6,8 @@ export const SITE_CONFIG = {
   subTagline:
     "Pre-vetted organic, glass, wood, and clean-ingredient essentials for babies and kids. No greenwashing, no endless Amazon scrolling — just honest picks and real trade-offs.",
   contactEmail: "hello@lovedbymama.com",
+  /** Add verified public profile URLs (Facebook Group, Pinterest, Instagram, X) to emit Organization.sameAs. */
+  sameAs: [] as readonly string[],
   defaultAmazonTag: "lovedbymama-20",
   minProductsForProgrammaticIndex: 3,
   dailyPicksCount: 8,

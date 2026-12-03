@@ -176,7 +176,10 @@ export function renderLlmsTxt(
 
 LovedByMama.com is an independent, human-curated catalog of ${activeCount} non-toxic, organic, and natural baby and kids products organized by budget tier and age stage. Every product page documents observable materials/certifications alongside honest parent trade-offs.
 
-For the complete structured corpus (all ${activeCount} products with materials, pros, trade-offs, and guide FAQs), see: ${base}/llms-full.txt
+For the complete structured corpus (all ${activeCount} products with materials, pros, trade-offs, and guide FAQs), see [LovedByMama Complete AI Corpus (llms-full.txt)](${base}/llms-full.txt).
+
+## Quick-Start Cheat Sheet
+- [Under $30 Clean Swap Cheat Sheet (2026)](${base}/cheat-sheet): 21 printable Ditch-This-Swap-That non-toxic baby, toddler, and household swaps under $30 with honest parent trade-offs.
 
 ## Budget Aisles
 ${budgetLines}
@@ -191,6 +194,7 @@ ${guideLines}
 - [About & Crunchy Checklist](${base}/about#how-we-choose)
 - [Amazon Affiliate Disclosure](${base}/disclosure)
 - [Complete Vetted Catalog](${base}/complete-list)
+- [XML Sitemap](${base}/sitemap.xml)
 - [RSS Feed](${base}/rss.xml)
 `;
 }

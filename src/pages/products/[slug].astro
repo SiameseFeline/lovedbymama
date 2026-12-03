@@ -46,10 +46,20 @@ const jsonLd = [
   buildProductJsonLd(product, primaryCat?.name ?? "Baby & Kids", undefined, productArtwork?.src),
   buildBreadcrumbJsonLd(breadcrumbs),
 ];
+const compactTitle =
+  product.title.length <= 48
+    ? product.title
+    : product.title
+        .replace(/\s*\([^)]*\)\s*/g, " ")
+        .replace(/\s+/g, " ")
+        .trim()
+        .slice(0, 48)
+        .replace(/\s+\S*$/, "");
+const seoTitle = `${compactTitle} | LovedByMama`;
 ---
 
 <BaseLayout
-  title={`${product.title} — Materials, Pros & Trade-Offs | LovedByMama`}
+  title={seoTitle}
   description={`${product.blurb} Typically under $${product.budgetTier}. Vetted materials and honest parent trade-offs.`}
   canonicalPath={`/products/${product.slug}`}
   jsonLd={jsonLd}
