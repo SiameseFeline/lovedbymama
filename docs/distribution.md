@@ -111,6 +111,8 @@ https://lovedbymama.com/guides/crunchy-stocking-stuffers-under-15
 
 ## 6. Facebook Groups (Highest-Intent Mom Communities — Zero Ad Spend)
 
+**Owned Community:** `https://www.facebook.com/groups/2550191405391215/` *(linked in site footer and `Organization.sameAs` JSON-LD).*
+
 Facebook Groups convert fast because moms actively ask for product recommendations every hour. Follow two non-negotiable rules so you stay compliant and never get flagged by admins:
 
 1. **Amazon Associates Rule:** **Never** paste raw `amazon.com` or `amzn.to` affiliate links inside private/closed Facebook Groups (Amazon's Operating Agreement prohibits affiliate links behind logins/private groups). Always link to your **public `lovedbymama.com` page**, which carries your visible affiliate disclosure and sends visitors cleanly to Amazon.
