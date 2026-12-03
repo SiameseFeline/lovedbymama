@@ -11,7 +11,7 @@ import {
 
 export function handleSearchRequest(request: Request): Response {
   const url = new URL(request.url);
-  const q = (url.searchParams.get("q") ?? "").trim();
+  const q = (url.searchParams.get("q") ?? "").trim().slice(0, 120);
   const budgetParam = Number(url.searchParams.get("budget"));
   const categoryParam = url.searchParams.get("category") ?? "";
   const stageParam = url.searchParams.get("stage") ?? "";
@@ -60,6 +60,7 @@ export function handleSearchRequest(request: Request): Response {
       headers: {
         "content-type": "application/json; charset=utf-8",
         "cache-control": "public, max-age=300",
+        "x-robots-tag": "noindex, nofollow",
       },
     },
   );

@@ -46,6 +46,7 @@ const iconSize = size === "hero" ? "h-24 w-24" : "h-16 w-16";
       width="720"
       height="405"
       loading={size === "hero" ? "eager" : "lazy"}
+      fetchpriority={size === "hero" ? "high" : undefined}
       decoding="async"
       class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
     />
