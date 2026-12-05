@@ -58,6 +58,27 @@ All 5 vertical `1000×1500` PNGs are generated locally via `pnpm run distributio
 - **Pin Description:** You don't need 200 registry items. Start with what touches baby longest: borosilicate glass bottles, GOTS organic cotton sleep essentials, and fragrance-free EWG bath care — sorted by budget.
 - **Suggested Board:** Minimalist Non-Toxic Baby Registry
 
+### Pin 6 — Best Clean & Non-Toxic Toddler Snacks (2026)
+- **Graphic:** `public/images/pins/pin-clean-toddler-snacks.png` (`https://lovedbymama.com/images/pins/pin-clean-toddler-snacks.png`)
+- **Destination URL:** `https://lovedbymama.com/guides/best-non-toxic-toddler-snacks`
+- **Pin Title:** Best Clean & Non-Toxic Toddler Snacks (Dye-Free & Seed-Oil-Free)
+- **Pin Description:** Real-ingredient toddler snacks on Amazon without refined seed oils or artificial dyes — grain-free avocado-oil puffs, 2-ingredient fruit bars, almond flour crackers & grass-fed meat sticks.
+- **Suggested Board:** Healthy Non-Toxic Toddler Snacks
+
+### Pin 7 — Clean Baby Wash, Sunscreen & Bath Guide (2026)
+- **Graphic:** `public/images/pins/pin-clean-baby-bath.png` (`https://lovedbymama.com/images/pins/pin-clean-baby-bath.png`)
+- **Destination URL:** `https://lovedbymama.com/guides/clean-baby-bath-and-skincare`
+- **Pin Title:** Clean Baby Wash, Mineral Sunscreen & Mold-Free Bath Guide (2026)
+- **Pin Description:** EWG-verified fragrance-free baby wash, non-nano zinc mineral sunscreen sticks, organic calendula balm, and sealed no-hole natural rubber bath ducks — vetted by mamas.
+- **Suggested Board:** Non-Toxic Baby Bath & Skincare
+
+### Pin 8 — Plastic-Free Kitchen & Laundry Swaps (2026)
+- **Graphic:** `public/images/pins/pin-plastic-free-kitchen-laundry.png` (`https://lovedbymama.com/images/pins/pin-plastic-free-kitchen-laundry.png`)
+- **Destination URL:** `https://lovedbymama.com/guides/plastic-free-kitchen-laundry-swaps`
+- **Pin Title:** Easy Plastic-Free Kitchen & Laundry Swaps Under $30 (2026)
+- **Pin Description:** Ditch synthetic dryer sheets, scented detergents, and plastic wrap in one afternoon — unscented mineral laundry powder, 100% NZ wool dryer balls, beeswax wraps & tempered glass jars.
+- **Suggested Board:** Non-Toxic Home & Kitchen Swaps
+
 ---
 
 ## 3. Instagram Stories & Reels Hooks
